@@ -131,26 +131,18 @@ export default function AshaPatients() {
         }
         const firstMessage = callMessage.trim() || FIRST_MSGS[callType]
 
-        const dispatchBody = {
-          agent_id:    parseInt(import.meta.env.VITE_OMNIDIM_ASHA_AGENT_ID ?? "149113"),
-          to_number:   toPhone,
-          call_context: {
-            first_message: firstMessage,
-            patient_name:  patient.name,
-            patient_phone: toPhone,
-            asha_name:     ashaName,
-            asha_phone:    user?.phone ? (user.phone.startsWith("+") ? user.phone : `+91${user.phone.replace(/\D/g, "").slice(-10)}`) : "",
-            call_type:     callType,
-            lang:          "en",
-          },
-        }
-
-        const resp = await fetch("/api/call-dispatch", {
-          method:  "POST",
-          headers: { "Content-Type": "application/json" },
-          body:    JSON.stringify(dispatchBody),
-        })
-        const data = await resp.json().catch(() => ({}))
+        const ashaPhone = user?.phone
+          ? (user.phone.startsWith("+") ? user.phone : `+91${user.phone.replace(/\D/g, "").slice(-10)}`)
+          : ""
+        const result = await triggerAshaCall(
+          patient.id, callType, ashaName, "en",
+          firstMessage,
+          ashaPhone || undefined,
+          toPhone,
+          patient.name,
+        )
+        const resp = { ok: result.success }
+        const data = result
 
         // Log locally for dashboard regardless of Omnidim response
         const TYPE_LABELS: Record<CallType, string> = {
@@ -195,6 +187,7 @@ export default function AshaPatients() {
           callMessage.trim() || undefined,
           user?.phone || undefined,
           toPhone,
+          patient.name,
         )
         if (result.success) {
           toast.success(

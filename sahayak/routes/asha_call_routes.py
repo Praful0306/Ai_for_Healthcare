@@ -670,7 +670,7 @@ async def asha_trigger_outbound_call(request: Request):
     direct_phone = (body.get("patient_phone") or "").strip()
     direct_name  = (body.get("patient_name")  or "Patient").strip()
 
-    if direct_phone and not patient_id:
+    if direct_phone:
         # Phone supplied directly — normalise and skip DB lookup
         if not direct_phone.startswith("+"):
             direct_phone = "+91" + direct_phone.lstrip("0")

@@ -389,6 +389,7 @@ export const triggerAshaCall = (
   message?: string,
   ashaPhone?: string,
   patientPhone?: string,
+  patientName?: string,
 ) =>
   post<TriggerCallResult>("/asha/call-patient", {
     patient_id: patientId,
@@ -396,6 +397,7 @@ export const triggerAshaCall = (
     asha_name:  ashaName,
     asha_phone: ashaPhone,
     patient_phone: patientPhone,
+    patient_name: patientName,
     lang,
     message,
   })
