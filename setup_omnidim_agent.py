@@ -10,7 +10,7 @@ from omnidimension import Client
 
 API_KEY  = os.getenv("OMNIDIM_API_KEY", "")
 AGENT_ID = 149113
-BASE_URL = "https://dreamalpha-for-amd.onrender.com"
+BASE_URL = os.getenv("PUBLIC_API_URL", "https://sahayak-clinic.onrender.com")
 WEBHOOK  = f"{BASE_URL}/omnidim/asha-health-call"
 
 c = Client(API_KEY)

@@ -130,7 +130,7 @@ _ALLOWED_ORIGINS = list(set([
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_ALLOWED_ORIGINS,
-    allow_origin_regex=r"https://(.*\.vercel\.app|.*\.omnidim\.io|app\.omnidim\.io)",
+    allow_origin_regex=r"https://(.*\.vercel\.app|.*\.onrender\.com|.*\.omnidim\.io|app\.omnidim\.io)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -198,6 +198,7 @@ def _save_call_log(
     visit_requested: bool = False,
     urgency: str = "normal",
     omnidim_call_id: str = "",
+    asha_phone: str = "",
 ) -> int:
     """Insert a row into asha_call_logs and return its id."""
     try:
@@ -205,13 +206,14 @@ def _save_call_log(
             result = conn.execute(
                 text(
                     "INSERT INTO asha_call_logs "
-                    "(direction, call_type, patient_id, patient_phone, asha_id, "
+                    "(direction, call_type, patient_id, patient_phone, asha_id, asha_phone, "
                     " omnidim_call_id, health_update, symptoms, visit_requested, urgency, created_at) "
-                    "VALUES (:dir, :ct, :pid, :pp, :aid, :oid, :hu, :sy, :vr, :urg, :now)"
+                    "VALUES (:dir, :ct, :pid, :pp, :aid, :ap, :oid, :hu, :sy, :vr, :urg, :now)"
                 ),
                 {
                     "dir": direction, "ct": call_type, "pid": patient_id,
-                    "pp": patient_phone, "aid": asha_id, "oid": omnidim_call_id,
+                    "pp": patient_phone, "aid": asha_id, "ap": asha_phone or None,
+                    "oid": omnidim_call_id,
                     "hu": health_update, "sy": symptoms,
                     "vr": 1 if visit_requested else 0, "urg": urgency,
                     "now": dt.utcnow().isoformat(),
@@ -488,6 +490,29 @@ async def _get_patient_for_asha(args: dict, call: dict) -> str:
     return f"Hello {name}! {msg}"
 
 
+def _latest_asha_phone(patient_phone: str) -> str:
+    """Phone the ASHA worker used on the most recent outbound call to this patient."""
+    tail = _tail(patient_phone)
+    if not tail:
+        return ""
+    try:
+        with engine.connect() as conn:
+            row = conn.execute(
+                text(
+                    "SELECT asha_phone FROM asha_call_logs "
+                    "WHERE patient_phone LIKE :pat "
+                    "AND asha_phone IS NOT NULL AND asha_phone != '' "
+                    "ORDER BY id DESC LIMIT 1"
+                ),
+                {"pat": f"%{tail}"},
+            ).fetchone()
+        if row and row[0]:
+            return _e164(row[0])
+    except Exception as exc:
+        logger.error("_latest_asha_phone: %s", exc)
+    return ""
+
+
 # ── Tool: transfer_to_asha ────────────────────────────────────────────────────
 
 async def _transfer_to_asha(args: dict, call: dict) -> dict:
@@ -504,6 +529,9 @@ async def _transfer_to_asha(args: dict, call: dict) -> dict:
     p = _get_patient_by_phone(phone) if phone else None
     asha_name = (args.get("asha_name") or (p or {}).get("asha_name") or "your ASHA worker")
     asha_phone = _e164(str(args.get("asha_phone") or ""))
+
+    if not asha_phone and phone:
+        asha_phone = _latest_asha_phone(phone)
 
     if not asha_phone and p and p.get("asha_worker_id"):
         try:
@@ -531,8 +559,11 @@ async def _transfer_to_asha(args: dict, call: dict) -> dict:
                 visit_requested=True,
                 urgency="urgent",
             )
+        spoken = f"Please hold. I am connecting you to {asha_name} now."
         return {
-            "result": f"Please hold, connecting you to {asha_name} now. TRANSFER_PHONE: {asha_phone}",
+            "result": spoken,
+            "__omni_transfer_number": asha_phone,
+            "__omni_transfer_message": spoken,
             "transfer_to": asha_phone,
             "phone": asha_phone,
             "transfer_number": asha_phone,
@@ -561,10 +592,17 @@ async def get_transfer_number(request: Request):
         body = {}
 
     direct = _e164(str(body.get("asha_phone") or (body.get("call_context") or {}).get("asha_phone") or ""))
-    if direct:
-        return _cors_response({"phone": direct, "name": body.get("asha_name") or "ASHA Worker", "transfer_to": direct})
-
     phone = (body.get("phone") or body.get("patient_phone") or "").strip()
+    if not direct and phone:
+        direct = _latest_asha_phone(phone)
+    if direct:
+        return _cors_response({
+            "phone": direct,
+            "name": body.get("asha_name") or "ASHA Worker",
+            "transfer_to": direct,
+            "__omni_transfer_number": direct,
+            "__omni_transfer_message": "Connecting you to your ASHA worker now.",
+        })
     logger.info("transfer-number called: phone=%s", phone)
 
     p = _get_patient_by_phone(phone) if phone else None
@@ -580,7 +618,9 @@ async def get_transfer_number(request: Request):
                 return _cors_response({
                     "phone":       asha_phone,
                     "name":        row[0] or "ASHA Worker",
-                    "transfer_to": asha_phone,   # alias
+                    "transfer_to": asha_phone,
+                    "__omni_transfer_number": asha_phone,
+                    "__omni_transfer_message": "Connecting you to your ASHA worker now.",
                 })
         except Exception as exc:
             logger.error("transfer-number DB error: %s", exc)
@@ -630,7 +670,7 @@ async def asha_trigger_outbound_call(request: Request):
     direct_phone = (body.get("patient_phone") or "").strip()
     direct_name  = (body.get("patient_name")  or "Patient").strip()
 
-    if direct_phone and not patient_id:
+    if direct_phone:
         # Phone supplied directly — normalise and skip DB lookup
         if not direct_phone.startswith("+"):
             direct_phone = "+91" + direct_phone.lstrip("0")
@@ -765,6 +805,7 @@ async def asha_trigger_outbound_call(request: Request):
                 call_type=call_type,
                 health_update=custom_msg,
                 omnidim_call_id=call_id,
+                asha_phone=asha_phone,
             )
 
             if resp.status_code < 300:
