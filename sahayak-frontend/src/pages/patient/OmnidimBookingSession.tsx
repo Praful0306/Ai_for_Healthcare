@@ -98,30 +98,30 @@ export default function OmnidimBookingSession({ onClose, reasonLabel }: Props) {
   /* ── Done state ── */
   if (phase === "done") return (
     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-      className="rounded-3xl border border-blue-500/25 bg-gradient-to-br from-blue-600/10 to-transparent overflow-hidden">
+      className="rounded-3xl border border-role-500/25 bg-gradient-to-br from-role-600/10 to-transparent overflow-hidden">
       <div className="pt-10 pb-6 text-center px-6">
         <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 280, damping: 14 }}
-          className="w-20 h-20 rounded-full bg-blue-500/20 border-2 border-blue-500/40 flex items-center justify-center mx-auto mb-5">
-          <CheckCircle2 className="w-10 h-10 text-blue-400" />
+          className="w-20 h-20 rounded-full bg-role-500/20 border-2 border-role-500/40 flex items-center justify-center mx-auto mb-5">
+          <CheckCircle2 className="w-10 h-10 text-role-400" />
         </motion.div>
-        <h2 className="text-2xl font-bold text-white">Appointment Booked!</h2>
-        <p className="text-gray-400 text-sm mt-2">
+        <h2 className="text-2xl font-bold text-ink">Appointment Booked!</h2>
+        <p className="text-ink-3 text-sm mt-2">
           Your appointment has been confirmed by the AI agent and saved to the Doctor's Dashboard automatically.
         </p>
 
-        <div className="mt-5 rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4 flex items-center gap-3 text-left">
-          <Calendar className="w-5 h-5 text-blue-400 shrink-0" />
+        <div className="mt-5 rounded-2xl border border-role-500/20 bg-role-500/5 p-4 flex items-center gap-3 text-left">
+          <Calendar className="w-5 h-5 text-role-400 shrink-0" />
           <div>
-            <p className="text-sm font-semibold text-white">Synced to Doctor Dashboard</p>
-            <p className="text-xs text-gray-400 mt-0.5">Doctor can see your appointment under Appointments → Today/Upcoming</p>
+            <p className="text-sm font-semibold text-ink">Synced to Doctor Dashboard</p>
+            <p className="text-xs text-ink-3 mt-0.5">Doctor can see your appointment under Appointments → Today/Upcoming</p>
           </div>
         </div>
       </div>
 
       <div className="px-5 pb-6">
         <button onClick={onClose}
-          className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-all">
+          className="w-full py-3.5 rounded-xl bg-role-600 hover:bg-role-700 text-white font-semibold text-sm transition-all">
           Done
         </button>
       </div>
@@ -131,16 +131,16 @@ export default function OmnidimBookingSession({ onClose, reasonLabel }: Props) {
   /* ── Demo done state ── */
   if (phase === "demo_done") return (
     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-      className="rounded-3xl border border-green-500/25 bg-green-500/5 p-8 text-center space-y-4">
-      <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto">
-        <CheckCircle2 className="w-8 h-8 text-green-400" />
+      className="rounded-3xl border border-emerald-500/25 bg-emerald-500/5 p-8 text-center space-y-4">
+      <div className="w-16 h-16 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto">
+        <CheckCircle2 className="w-8 h-8 text-emerald-600" />
       </div>
       <div>
-        <h3 className="text-xl font-bold text-white">Demo Appointment Booked!</h3>
-        <p className="text-sm text-gray-400 mt-1.5">Visible on Doctor Dashboard → Appointments</p>
+        <h3 className="text-xl font-bold text-ink">Demo Appointment Booked!</h3>
+        <p className="text-sm text-ink-3 mt-1.5">Visible on Doctor Dashboard → Appointments</p>
       </div>
       <button onClick={onClose}
-        className="px-6 py-2.5 rounded-xl bg-green-600/20 hover:bg-green-600/30 text-green-400 border border-green-500/30 text-sm font-medium transition-all">
+        className="px-6 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-600 border border-emerald-500/30 text-sm font-medium transition-all">
         Done
       </button>
     </motion.div>
@@ -149,16 +149,16 @@ export default function OmnidimBookingSession({ onClose, reasonLabel }: Props) {
   /* ── Ready state ── */
   if (phase === "ready") return (
     <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
-      className="rounded-3xl border border-blue-500/25 bg-[#0d1117] overflow-hidden">
+      className="rounded-3xl border border-role-500/25 bg-canvas overflow-hidden">
 
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-blue-600/25 to-transparent border-b border-blue-500/20">
-        <button onClick={onClose} className="flex items-center gap-1.5 text-gray-400 hover:text-white text-sm transition-colors">
+      <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-role-600/25 to-transparent border-b border-role-500/20">
+        <button onClick={onClose} className="flex items-center gap-1.5 text-ink-3 hover:text-ink text-sm transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back
         </button>
         <div className="text-center">
-          <p className="text-sm font-bold text-white">AI Voice Booking</p>
-          <p className="text-xs text-blue-400 mt-0.5">Powered by Omnidim Agent</p>
+          <p className="text-sm font-bold text-ink">AI Voice Booking</p>
+          <p className="text-xs text-role-400 mt-0.5">Powered by Omnidim Agent</p>
         </div>
         <div className="w-16" />
       </div>
@@ -169,25 +169,25 @@ export default function OmnidimBookingSession({ onClose, reasonLabel }: Props) {
         <div className="flex flex-col items-center gap-4 py-4">
           <div className="relative">
             {[1.4, 1.9, 2.4].map((scale, i) => (
-              <span key={i} className="absolute inset-0 rounded-full bg-blue-500 animate-ping"
+              <span key={i} className="absolute inset-0 rounded-full bg-role-500 animate-ping"
                 style={{ transform: `scale(${scale})`, opacity: 0.08, animationDelay: `${i * 0.2}s` }} />
             ))}
-            <div className="w-20 h-20 rounded-full bg-blue-500/20 border-2 border-blue-500/40 flex items-center justify-center relative z-10"
+            <div className="w-20 h-20 rounded-full bg-role-500/20 border-2 border-role-500/40 flex items-center justify-center relative z-10"
               style={{ boxShadow: "0 0 40px rgba(59,130,246,0.2)" }}>
-              <Mic className="w-9 h-9 text-blue-400" />
+              <Mic className="w-9 h-9 text-role-600" />
             </div>
           </div>
           <div className="text-center">
-            <h3 className="text-lg font-bold text-white">AI Appointment Assistant</h3>
-            <p className="text-sm text-gray-400 mt-1">
+            <h3 className="text-lg font-bold text-ink">AI Appointment Assistant</h3>
+            <p className="text-sm text-ink-3 mt-1">
               Our AI will ask for your name, age, phone and preferred time — then book instantly.
             </p>
           </div>
         </div>
 
         {/* How it works */}
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 space-y-3">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">How it works</p>
+        <div className="rounded-2xl border border-line bg-surface-2/60 p-4 space-y-3">
+          <p className="text-xs font-semibold text-ink-3 uppercase tracking-wider">How it works</p>
           {[
             { step: "1", text: "Tap \"Start Booking\" below" },
             { step: "2", text: "A chat/voice window opens — speak naturally" },
@@ -195,29 +195,29 @@ export default function OmnidimBookingSession({ onClose, reasonLabel }: Props) {
             { step: "4", text: "Doctor Dashboard updates automatically" },
           ].map(({ step, text }) => (
             <div key={step} className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center shrink-0">
-                <span className="text-[11px] font-bold text-blue-400">{step}</span>
+              <div className="w-6 h-6 rounded-full bg-role-500/20 border border-role-500/30 flex items-center justify-center shrink-0">
+                <span className="text-[11px] font-bold text-role-600">{step}</span>
               </div>
-              <p className="text-sm text-gray-300">{text}</p>
+              <p className="text-sm text-ink-2">{text}</p>
             </div>
           ))}
         </div>
 
         {/* Reason chip */}
-        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 w-fit mx-auto">
-          <Calendar className="w-3.5 h-3.5 text-blue-400" />
-          <span className="text-xs font-semibold text-blue-300">{reasonLabel}</span>
+        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-role-500/10 border border-role-500/20 w-fit mx-auto">
+          <Calendar className="w-3.5 h-3.5 text-role-600" />
+          <span className="text-xs font-semibold text-role-700">{reasonLabel}</span>
         </div>
 
         {/* CTA */}
         <button onClick={handleStart}
           className="w-full flex items-center justify-center gap-3 py-4 rounded-2xl font-bold text-white text-base transition-all active:scale-[0.98] hover:brightness-110"
-          style={{ background: "linear-gradient(135deg, #2563eb, #3b82f6)", boxShadow: "0 8px 32px rgba(59,130,246,0.35)" }}>
+          style={{ background: "linear-gradient(135deg, #2563eb, #2F4ECB)", boxShadow: "0 8px 32px rgba(59,130,246,0.35)" }}>
           <PhoneCall className="w-5 h-5" />
           Start AI Voice Booking
         </button>
 
-        <p className="text-center text-xs text-gray-600">
+        <p className="text-center text-xs text-ink-3">
           Speak in English · Hindi · Kannada
         </p>
       </div>
@@ -227,16 +227,16 @@ export default function OmnidimBookingSession({ onClose, reasonLabel }: Props) {
   /* ── Active / Checking states ── */
   return (
     <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
-      className="rounded-3xl border border-blue-500/25 bg-[#0d1117] overflow-hidden">
+      className="rounded-3xl border border-role-500/25 bg-canvas overflow-hidden">
 
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-blue-600/25 to-transparent border-b border-blue-500/20">
-        <button onClick={onClose} className="flex items-center gap-1.5 text-gray-400 hover:text-white text-sm transition-colors">
+      <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-role-600/25 to-transparent border-b border-role-500/20">
+        <button onClick={onClose} className="flex items-center gap-1.5 text-ink-3 hover:text-ink text-sm transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back
         </button>
         <div className="text-center">
-          <p className="text-sm font-bold text-white">AI Booking Active</p>
-          <p className="text-xs text-blue-400 mt-0.5">{String(Math.floor(pollSecs/60)).padStart(2,"0")}:{String(pollSecs%60).padStart(2,"0")}</p>
+          <p className="text-sm font-bold text-ink">AI Booking Active</p>
+          <p className="text-xs text-role-400 mt-0.5">{String(Math.floor(pollSecs/60)).padStart(2,"0")}:{String(pollSecs%60).padStart(2,"0")}</p>
         </div>
         <div className="w-16" />
       </div>
@@ -246,23 +246,23 @@ export default function OmnidimBookingSession({ onClose, reasonLabel }: Props) {
         <div className="flex flex-col items-center gap-4 py-6">
           <div className="relative">
             {[1.3, 1.7, 2.2].map((scale, i) => (
-              <span key={i} className="absolute inset-0 rounded-full bg-blue-500 animate-ping"
+              <span key={i} className="absolute inset-0 rounded-full bg-role-500 animate-ping"
                 style={{ transform: `scale(${scale})`, opacity: 0.1, animationDelay: `${i * 0.25}s` }} />
             ))}
-            <div className="w-24 h-24 rounded-full bg-blue-500/20 border-2 border-blue-400/50 flex items-center justify-center relative z-10"
+            <div className="w-24 h-24 rounded-full bg-role-500/20 border-2 border-role-400/50 flex items-center justify-center relative z-10"
               style={{ boxShadow: "0 0 60px rgba(59,130,246,0.3)" }}>
               {phase === "checking"
-                ? <Loader2 className="w-10 h-10 text-blue-400 animate-spin" />
-                : <Mic className="w-10 h-10 text-blue-400" />
+                ? <Loader2 className="w-10 h-10 text-role-600 animate-spin" />
+                : <Mic className="w-10 h-10 text-role-600" />
               }
             </div>
           </div>
 
           <div className="text-center space-y-1.5">
-            <p className="text-lg font-bold text-white">
+            <p className="text-lg font-bold text-ink">
               {phase === "checking" ? "Verifying your booking…" : "AI Agent is Active"}
             </p>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-ink-3">
               {phase === "checking"
                 ? "Checking the Doctor Dashboard for your appointment…"
                 : "Complete the conversation in the chat window, then tap 'I'm Done' below."
@@ -275,11 +275,11 @@ export default function OmnidimBookingSession({ onClose, reasonLabel }: Props) {
         <AnimatePresence>
           {phase === "active" && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4 flex items-start gap-3">
-              <ExternalLink className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+              className="rounded-2xl border border-role-500/20 bg-role-500/5 p-4 flex items-start gap-3">
+              <ExternalLink className="w-4 h-4 text-role-600 shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-white">Chat window opened</p>
-                <p className="text-xs text-gray-400 mt-0.5">
+                <p className="text-sm font-semibold text-ink">Chat window opened</p>
+                <p className="text-xs text-ink-3 mt-0.5">
                   Talk to the AI assistant — it will ask for your name, age, phone and preferred time.
                   The appointment is saved automatically when you finish.
                 </p>
@@ -293,12 +293,12 @@ export default function OmnidimBookingSession({ onClose, reasonLabel }: Props) {
           <div className="space-y-3">
             <button onClick={handleDone}
               className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-white text-sm transition-all active:scale-[0.98]"
-              style={{ background: "linear-gradient(135deg, #16a34a, #22c55e)", boxShadow: "0 4px 20px rgba(34,197,94,0.25)" }}>
+              style={{ background: "linear-gradient(135deg, #16a34a, #16A34A)", boxShadow: "0 4px 20px rgba(34,197,94,0.25)" }}>
               <CheckCircle2 className="w-5 h-5" />
               I'm Done — Appointment Booked
             </button>
             <button onClick={() => { openOmnidimWidget(); toast.info("Re-opening chat widget…") }}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-blue-500/25 text-blue-400 hover:text-blue-300 text-sm transition-all">
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-role-500/25 text-role-600 hover:text-role-700 text-sm transition-all">
               <RefreshCw className="w-4 h-4" />
               Reopen Chat Widget
             </button>

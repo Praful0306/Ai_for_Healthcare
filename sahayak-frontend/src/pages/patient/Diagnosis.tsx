@@ -105,23 +105,23 @@ export default function PatientDiagnosis() {
   return (
     <div className="p-6 max-w-3xl mx-auto space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-white">AI Diagnosis</h2>
-        <p className="text-gray-500 mt-0.5">Describe your symptoms — voice or text</p>
+        <h2 className="text-2xl font-bold text-ink">AI Diagnosis</h2>
+        <p className="text-ink-3 mt-0.5">Describe your symptoms — voice or text</p>
       </div>
 
       {/* Input area */}
-      <Card className="bg-[#1a1a22] border-[#2a2a35]">
+      <Card className="bg-surface border-line">
         <CardContent className="p-6 space-y-5">
           {/* Language selector */}
           <div>
-            <Label className="text-gray-400 text-xs mb-1.5 block">Language / ಭಾಷೆ / भाषा</Label>
+            <Label className="text-ink-3 text-xs mb-1.5 block">Language / ಭಾಷೆ / भाषा</Label>
             <Select value={lang} onValueChange={setLang} disabled={isLoading}>
-              <SelectTrigger className="bg-white/5 border-white/10 text-white h-10">
+              <SelectTrigger className="bg-surface-2 border-line text-ink h-10">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-[#1a1a22] border-[#2a2a35]">
+              <SelectContent className="bg-surface border-line">
                 {LANG_OPTIONS.map(l => (
-                  <SelectItem key={l.value} value={l.value} className="text-white focus:bg-white/10">
+                  <SelectItem key={l.value} value={l.value} className="text-ink focus:bg-surface-3">
                     {l.label}
                   </SelectItem>
                 ))}
@@ -138,7 +138,7 @@ export default function PatientDiagnosis() {
             value={symptoms}
             onChange={(e) => setSymptoms(e.target.value)}
             placeholder="Describe symptoms in detail, e.g. 'I have had fever for 3 days, headache, body aches and joint pain…'"
-            className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 min-h-[120px] resize-none focus:border-brand-500/50"
+            className="bg-surface-2 border-line text-ink placeholder:text-ink-3 min-h-[120px] resize-none focus:border-brand-500/50"
             disabled={isLoading}
           />
 
@@ -152,7 +152,7 @@ export default function PatientDiagnosis() {
               {isLoading ? "Analysing…" : "Get Diagnosis"}
             </Button>
             {result && (
-              <Button variant="outline" className="border-white/10 text-gray-400 hover:text-white" onClick={reset}>
+              <Button variant="outline" className="border-line text-ink-3 hover:text-ink" onClick={reset}>
                 <RotateCcw className="w-4 h-4" />
               </Button>
             )}
@@ -174,21 +174,21 @@ export default function PatientDiagnosis() {
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
           >
-            <Card className="bg-[#1a1a22] border-[#2a2a35]">
+            <Card className="bg-surface border-line">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg font-bold text-white">
+                  <CardTitle className="text-lg font-bold text-ink">
                     {result.disease_name ?? result.diagnosis ?? "Diagnosis Result"}
                   </CardTitle>
                   <div className="flex items-center gap-2 flex-wrap">
                     <RiskBadge level={result.risk_level} />
                     {result.confidence_pct != null && (
-                      <span className="text-xs text-gray-500 bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
+                      <span className="text-xs text-ink-3 bg-surface-2 px-2 py-0.5 rounded-full border border-line">
                         {result.confidence_pct}% confidence
                       </span>
                     )}
                     {localModel && (
-                      <span className="text-xs text-purple-300 bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="text-xs text-role-700 bg-role-500/10 border border-role-500/25 px-2 py-0.5 rounded-full flex items-center gap-1">
                         <Cpu className="w-3 h-3" /> AMD NPU · {localModel}
                       </span>
                     )}
@@ -198,20 +198,20 @@ export default function PatientDiagnosis() {
               <CardContent className="space-y-5">
                 {/* Summary */}
                 {result.clinical_summary && (
-                  <div className="bg-white/[0.03] rounded-xl p-4 border border-white/8">
+                  <div className="bg-surface-2/60 rounded-xl p-4 border border-line">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Clinical Summary</span>
+                      <span className="text-xs font-semibold text-ink-3 uppercase tracking-wider">Clinical Summary</span>
                       <Button
                         variant="ghost" size="sm"
-                        className="h-7 text-xs text-gray-500 hover:text-white gap-1.5"
+                        className="h-7 text-xs text-ink-3 hover:text-ink gap-1.5"
                         onClick={handleSpeak}
                         disabled={speaking}
                       >
-                        <Volume2 className={`w-3 h-3 ${speaking ? "text-brand-400 animate-pulse" : ""}`} />
+                        <Volume2 className={`w-3 h-3 ${speaking ? "text-brand-600 animate-pulse" : ""}`} />
                         {speaking ? "Speaking…" : "Listen"}
                       </Button>
                     </div>
-                    <p className="text-sm text-gray-300 leading-relaxed">{result.clinical_summary}</p>
+                    <p className="text-sm text-ink-2 leading-relaxed">{result.clinical_summary}</p>
                   </div>
                 )}
 
@@ -220,13 +220,13 @@ export default function PatientDiagnosis() {
                   {result.recommendations?.length ? (
                     <div>
                       <div className="flex items-center gap-1.5 mb-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-green-500" />
-                        <span className="text-sm font-semibold text-white">Recommendations</span>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                        <span className="text-sm font-semibold text-ink">Recommendations</span>
                       </div>
                       <ul className="space-y-1.5">
                         {result.recommendations.map((r, i) => (
-                          <li key={i} className="text-sm text-gray-400 flex gap-2">
-                            <span className="text-green-500 shrink-0">•</span>{r}
+                          <li key={i} className="text-sm text-ink-3 flex gap-2">
+                            <span className="text-emerald-500 shrink-0">•</span>{r}
                           </li>
                         ))}
                       </ul>
@@ -237,13 +237,13 @@ export default function PatientDiagnosis() {
                   {result.medications_suggested?.length ? (
                     <div>
                       <div className="flex items-center gap-1.5 mb-2.5">
-                        <Pill className="w-4 h-4 text-blue-400" />
-                        <span className="text-sm font-semibold text-white">Possible Medications</span>
+                        <Pill className="w-4 h-4 text-role-600" />
+                        <span className="text-sm font-semibold text-ink">Possible Medications</span>
                       </div>
                       <ul className="space-y-1.5">
                         {result.medications_suggested.map((m, i) => (
-                          <li key={i} className="text-sm text-gray-400 flex gap-2">
-                            <span className="text-blue-400 shrink-0">•</span>{m}
+                          <li key={i} className="text-sm text-ink-3 flex gap-2">
+                            <span className="text-role-600 shrink-0">•</span>{m}
                           </li>
                         ))}
                       </ul>
@@ -255,12 +255,12 @@ export default function PatientDiagnosis() {
                 {result.warning_signs?.length ? (
                   <div className="bg-red-500/10 rounded-xl p-4 border border-red-500/20">
                     <div className="flex items-center gap-1.5 mb-2.5">
-                      <AlertCircle className="w-4 h-4 text-red-400" />
-                      <span className="text-sm font-semibold text-red-300">Warning Signs</span>
+                      <AlertCircle className="w-4 h-4 text-red-600" />
+                      <span className="text-sm font-semibold text-red-700">Warning Signs</span>
                     </div>
                     <ul className="space-y-1.5">
                       {result.warning_signs.map((w, i) => (
-                        <li key={i} className="text-sm text-red-300/80 flex gap-2">
+                        <li key={i} className="text-sm text-red-700/80 flex gap-2">
                           <span className="shrink-0">⚠</span>{w}
                         </li>
                       ))}
@@ -268,10 +268,10 @@ export default function PatientDiagnosis() {
                   </div>
                 ) : null}
 
-                <Separator className="bg-white/5" />
+                <Separator className="bg-surface-2" />
 
                 {/* Footer meta */}
-                <div className="flex flex-wrap gap-4 text-xs text-gray-500">
+                <div className="flex flex-wrap gap-4 text-xs text-ink-3">
                   {result.followup_days != null && (
                     <span className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" />
@@ -279,7 +279,7 @@ export default function PatientDiagnosis() {
                     </span>
                   )}
                   {result.community_alert && (
-                    <span className="flex items-center gap-1 text-orange-400">
+                    <span className="flex items-center gap-1 text-saffron-600">
                       <Users className="w-3.5 h-3.5" />
                       {result.community_alert}
                     </span>
@@ -291,7 +291,7 @@ export default function PatientDiagnosis() {
 
                 <Button
                   variant="outline"
-                  className="w-full border-white/10 text-gray-400 hover:text-white gap-2"
+                  className="w-full border-line text-ink-3 hover:text-ink gap-2"
                 >
                   <Download className="w-4 h-4" /> Save to Records
                 </Button>

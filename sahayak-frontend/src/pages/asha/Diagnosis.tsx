@@ -193,23 +193,23 @@ export default function AshaDiagnosis() {
   return (
     <div className="p-6 max-w-3xl mx-auto space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-white">AI Diagnosis</h2>
-        <p className="text-gray-500 mt-0.5">Voice-first diagnosis with ICMR clinical validation</p>
+        <h2 className="text-2xl font-bold text-ink">AI Diagnosis</h2>
+        <p className="text-ink-3 mt-0.5">Voice-first diagnosis with ICMR clinical validation</p>
       </div>
 
-      <Card className="bg-[#1a1a22] border-[#2a2a35]">
+      <Card className="bg-surface border-line">
         <CardContent className="p-6 space-y-5">
           {/* Patient + language selectors */}
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <Label className="text-gray-400 text-xs mb-1.5 block">Patient (optional)</Label>
+              <Label className="text-ink-3 text-xs mb-1.5 block">Patient (optional)</Label>
               <Select value={patientId} onValueChange={setPatientId}>
-                <SelectTrigger className="bg-white/5 border-white/10 text-white h-10">
+                <SelectTrigger className="bg-surface-2 border-line text-ink h-10">
                   <SelectValue placeholder="Select patient…" />
                 </SelectTrigger>
-                <SelectContent className="bg-[#1a1a22] border-[#2a2a35]">
+                <SelectContent className="bg-surface border-line">
                   {patients.map(p => (
-                    <SelectItem key={p.id} value={p.id.toString()} className="text-white focus:bg-white/10">
+                    <SelectItem key={p.id} value={p.id.toString()} className="text-ink focus:bg-surface-3">
                       {p.name} · {p.age}y
                     </SelectItem>
                   ))}
@@ -217,13 +217,13 @@ export default function AshaDiagnosis() {
               </Select>
             </div>
             <div>
-              <Label className="text-gray-400 text-xs mb-1.5 block">Language / ಭಾಷೆ / भाषा</Label>
+              <Label className="text-ink-3 text-xs mb-1.5 block">Language / ಭಾಷೆ / भाषा</Label>
               <Select value={lang} onValueChange={setLang}>
-                <SelectTrigger className="bg-white/5 border-white/10 text-white h-10">
+                <SelectTrigger className="bg-surface-2 border-line text-ink h-10">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[#1a1a22] border-[#2a2a35]">
-                  {LANG_OPTIONS.map(l => <SelectItem key={l.value} value={l.value} className="text-white focus:bg-white/10">{l.label}</SelectItem>)}
+                <SelectContent className="bg-surface border-line">
+                  {LANG_OPTIONS.map(l => <SelectItem key={l.value} value={l.value} className="text-ink focus:bg-surface-3">{l.label}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
@@ -238,7 +238,7 @@ export default function AshaDiagnosis() {
             value={symptoms}
             onChange={(e) => setSymptoms(e.target.value)}
             placeholder="Describe symptoms… e.g. 'Bukhar 3 din se hai, sir dard, body pain, haath pair mein dard'"
-            className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 min-h-[100px] resize-none"
+            className="bg-surface-2 border-line text-ink placeholder:text-ink-3 min-h-[100px] resize-none"
             disabled={isLoading}
           />
 
@@ -246,7 +246,7 @@ export default function AshaDiagnosis() {
             value={vitals}
             onChange={(e) => setVitals(e.target.value)}
             placeholder="Vitals (optional): BP 130/85, Temp 38.5°C, SpO2 96%, HR 88…"
-            className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 min-h-[60px] resize-none text-sm"
+            className="bg-surface-2 border-line text-ink placeholder:text-ink-3 min-h-[60px] resize-none text-sm"
             disabled={isLoading}
           />
 
@@ -260,7 +260,7 @@ export default function AshaDiagnosis() {
               {isLoading ? "Analysing…" : "Diagnose"}
             </Button>
             {result && (
-              <Button variant="outline" className="border-white/10 text-gray-400 hover:text-white" onClick={() => { setResult(null); setStep("idle") }}>
+              <Button variant="outline" className="border-line text-ink-3 hover:text-ink" onClick={() => { setResult(null); setStep("idle") }}>
                 <RotateCcw className="w-4 h-4" />
               </Button>
             )}
@@ -277,21 +277,21 @@ export default function AshaDiagnosis() {
       <AnimatePresence>
         {result && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-            <Card className={`bg-[#1a1a22] border-[#2a2a35] ${result.risk_level === "EMERGENCY" ? "border-red-500/40" : result.risk_level === "HIGH" ? "border-orange-500/30" : ""}`}>
+            <Card className={`bg-surface border-line ${result.risk_level === "EMERGENCY" ? "border-red-500/40" : result.risk_level === "HIGH" ? "border-saffron-500/30" : ""}`}>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between flex-wrap gap-3">
-                  <CardTitle className="text-lg font-bold text-white">
+                  <CardTitle className="text-lg font-bold text-ink">
                     {result.disease_name ?? result.diagnosis ?? "Diagnosis"}
                   </CardTitle>
                   <div className="flex items-center gap-2 flex-wrap">
                     <RiskBadge level={result.risk_level} />
                     {result.confidence_pct != null && (
-                      <span className="text-xs text-gray-500 bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
+                      <span className="text-xs text-ink-3 bg-surface-2 px-2 py-0.5 rounded-full border border-line">
                         {result.confidence_pct}% confidence
                       </span>
                     )}
                     {localModel && (
-                      <span className="text-xs text-purple-300 bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="text-xs text-role-700 bg-role-500/10 border border-role-500/25 px-2 py-0.5 rounded-full flex items-center gap-1">
                         <Cpu className="w-3 h-3" /> AMD NPU · {localModel}
                       </span>
                     )}
@@ -300,15 +300,15 @@ export default function AshaDiagnosis() {
               </CardHeader>
               <CardContent className="space-y-5">
                 {result.clinical_summary && (
-                  <div className="bg-white/[0.03] rounded-xl p-4 border border-white/8">
+                  <div className="bg-surface-2/60 rounded-xl p-4 border border-line">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{labels.summary}</span>
-                      <Button variant="ghost" size="sm" className="h-7 text-xs gap-1.5 text-gray-500 hover:text-white" onClick={handleSpeak} disabled={speaking}>
-                        <Volume2 className={`w-3 h-3 ${speaking ? "text-brand-400 animate-pulse" : ""}`} />
+                      <span className="text-xs font-semibold text-ink-3 uppercase tracking-wider">{labels.summary}</span>
+                      <Button variant="ghost" size="sm" className="h-7 text-xs gap-1.5 text-ink-3 hover:text-ink" onClick={handleSpeak} disabled={speaking}>
+                        <Volume2 className={`w-3 h-3 ${speaking ? "text-brand-600 animate-pulse" : ""}`} />
                         {speaking ? labels.speaking : labels.speak}
                       </Button>
                     </div>
-                    <p className="text-sm text-gray-300 leading-relaxed">{result.clinical_summary}</p>
+                    <p className="text-sm text-ink-2 leading-relaxed">{result.clinical_summary}</p>
                   </div>
                 )}
 
@@ -316,13 +316,13 @@ export default function AshaDiagnosis() {
                   {result.recommendations?.length ? (
                     <div>
                       <div className="flex items-center gap-1.5 mb-2">
-                        <CheckCircle2 className="w-4 h-4 text-green-500" />
-                        <span className="text-sm font-semibold text-white">{labels.actions}</span>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                        <span className="text-sm font-semibold text-ink">{labels.actions}</span>
                       </div>
                       <ul className="space-y-1.5">
                         {result.recommendations.map((r, i) => (
-                          <li key={i} className="text-sm text-gray-400 flex gap-2">
-                            <span className="text-green-500 shrink-0">•</span>{r}
+                          <li key={i} className="text-sm text-ink-3 flex gap-2">
+                            <span className="text-emerald-500 shrink-0">•</span>{r}
                           </li>
                         ))}
                       </ul>
@@ -332,13 +332,13 @@ export default function AshaDiagnosis() {
                   {result.medications_suggested?.length ? (
                     <div>
                       <div className="flex items-center gap-1.5 mb-2">
-                        <Pill className="w-4 h-4 text-blue-400" />
-                        <span className="text-sm font-semibold text-white">{labels.medications}</span>
+                        <Pill className="w-4 h-4 text-role-600" />
+                        <span className="text-sm font-semibold text-ink">{labels.medications}</span>
                       </div>
                       <ul className="space-y-1.5">
                         {result.medications_suggested.map((m, i) => (
-                          <li key={i} className="text-sm text-gray-400 flex gap-2">
-                            <span className="text-blue-400 shrink-0">•</span>{m}
+                          <li key={i} className="text-sm text-ink-3 flex gap-2">
+                            <span className="text-role-600 shrink-0">•</span>{m}
                           </li>
                         ))}
                       </ul>
@@ -349,12 +349,12 @@ export default function AshaDiagnosis() {
                 {result.warning_signs?.length ? (
                   <div className="bg-red-500/10 rounded-xl p-4 border border-red-500/20">
                     <div className="flex items-center gap-1.5 mb-2">
-                      <AlertCircle className="w-4 h-4 text-red-400" />
-                      <span className="text-sm font-semibold text-red-300">{labels.redFlags}</span>
+                      <AlertCircle className="w-4 h-4 text-red-600" />
+                      <span className="text-sm font-semibold text-red-700">{labels.redFlags}</span>
                     </div>
                     <ul className="space-y-1">
                       {result.warning_signs.map((w, i) => (
-                        <li key={i} className="text-sm text-red-300/80 flex gap-2">
+                        <li key={i} className="text-sm text-red-700/80 flex gap-2">
                           <span className="shrink-0">⚠</span>{w}
                         </li>
                       ))}
@@ -363,21 +363,21 @@ export default function AshaDiagnosis() {
                 ) : null}
 
                 {result.community_alert && (
-                  <div className="bg-orange-500/10 rounded-xl p-3 border border-orange-500/20">
-                    <div className="flex items-center gap-2 text-sm text-orange-300">
+                  <div className="bg-saffron-500/10 rounded-xl p-3 border border-saffron-500/20">
+                    <div className="flex items-center gap-2 text-sm text-saffron-700">
                       <Users className="w-4 h-4 shrink-0" />
                       <strong>{labels.community}</strong> {result.community_alert}
                     </div>
                   </div>
                 )}
 
-                <Separator className="bg-white/5" />
+                <Separator className="bg-surface-2" />
 
                 <div className="flex flex-wrap gap-3">
                   {patientId && (
                     <Button
                       variant="outline"
-                      className="gap-2 border-red-500/30 text-red-400 hover:bg-red-500/10"
+                      className="gap-2 border-red-500/30 text-red-600 hover:bg-red-500/10"
                       onClick={handleReferral}
                       disabled={referring}
                     >
@@ -385,7 +385,7 @@ export default function AshaDiagnosis() {
                       {referring ? "Generating…" : "Create Referral"}
                     </Button>
                   )}
-                  <Button variant="outline" className="gap-2 border-white/10 text-gray-400 hover:text-white" onClick={handleSaveReport}>
+                  <Button variant="outline" className="gap-2 border-line text-ink-3 hover:text-ink" onClick={handleSaveReport}>
                     <Download className="w-4 h-4" /> {labels.saveReport}
                   </Button>
                 </div>
@@ -451,7 +451,7 @@ function downloadDiagnosisReport(args: {
   <title>Sahayak AI Report - ${escapeHtml(title)}</title>
   <style>
     body { font-family: system-ui, -apple-system, "Nirmala UI", "Segoe UI", sans-serif; margin: 32px; color: #172033; line-height: 1.5; }
-    .header { border-bottom: 3px solid #f97316; padding-bottom: 12px; margin-bottom: 20px; }
+    .header { border-bottom: 3px solid #F05A26; padding-bottom: 12px; margin-bottom: 20px; }
     h1 { margin: 0 0 6px; font-size: 24px; }
     h2 { margin-top: 22px; font-size: 16px; color: #334155; }
     .meta { color: #64748b; font-size: 13px; }

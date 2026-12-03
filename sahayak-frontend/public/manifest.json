@@ -1,9 +1,9 @@
 {
-  "name": "Sahayak AI — Rural Health Assistant",
+  "name": "Sahayak AI · Care that works offline",
   "short_name": "Sahayak",
-  "description": "Voice-first, offline AI medical assistant for ASHA workers powered by AMD Ryzen AI NPU",
-  "theme_color": "#e35a2c",
-  "background_color": "#0f0f13",
+  "description": "Voice-first clinical assistant for ASHA workers, patients and doctors. Works online and offline.",
+  "theme_color": "#0B7C71",
+  "background_color": "#F5F7F6",
   "display": "standalone",
   "orientation": "portrait-primary",
   "start_url": "/",
@@ -11,7 +11,6 @@
   "categories": ["health", "medical"],
   "lang": "en-IN",
   "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }

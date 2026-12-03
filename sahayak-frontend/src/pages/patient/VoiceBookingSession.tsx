@@ -689,21 +689,21 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
     <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
       className="rounded-3xl border border-amber-500/25 bg-amber-500/5 p-10 text-center space-y-4">
       <div className="w-14 h-14 rounded-2xl bg-amber-500/15 flex items-center justify-center mx-auto">
-        <PhoneCall className="w-7 h-7 text-amber-400" />
+        <PhoneCall className="w-7 h-7 text-amber-700" />
       </div>
       <div>
-        <h3 className="text-lg font-bold text-white">
+        <h3 className="text-lg font-bold text-ink">
           {errMsg ? "Session Error" : "No Doctor Linked"}
         </h3>
-        <p className="text-sm text-gray-400 mt-1.5 max-w-xs mx-auto leading-relaxed">
+        <p className="text-sm text-ink-3 mt-1.5 max-w-xs mx-auto leading-relaxed">
           {errMsg
             ? errMsg
-            : <>Share your patient code with your doctor first using the <strong className="text-white">Share Access</strong> page, then come back to book.</>
+            : <>Share your patient code with your doctor first using the <strong className="text-ink">Share Access</strong> page, then come back to book.</>
           }
         </p>
       </div>
       <button onClick={onClose}
-        className="px-6 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 text-sm font-medium transition-all">
+        className="px-6 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 border border-amber-500/30 text-sm font-medium transition-all">
         Go Back
       </button>
     </motion.div>
@@ -712,38 +712,38 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
   /* ── Init loading ── */
   if (step === "init") return (
     <div className="flex flex-col items-center justify-center py-16 gap-3">
-      <Loader2 className="w-8 h-8 animate-spin text-blue-400" />
-      <p className="text-sm text-gray-500">Setting up your booking session…</p>
+      <Loader2 className="w-8 h-8 animate-spin text-role-600" />
+      <p className="text-sm text-ink-3">Setting up your booking session…</p>
     </div>
   )
 
   /* ── Success / Done ── */
   if (step === "done" && result) return (
     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-      className="rounded-3xl border border-blue-500/25 bg-gradient-to-br from-blue-600/10 via-indigo-600/5 to-transparent overflow-hidden">
+      className="rounded-3xl border border-role-500/25 bg-gradient-to-br from-role-600/10 via-role-600/5 to-transparent overflow-hidden">
 
       {/* Checkmark header */}
       <div className="pt-8 pb-4 text-center">
         <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 280, damping: 14 }}
-          className="w-20 h-20 rounded-full bg-blue-500/20 border-2 border-blue-500/40 flex items-center justify-center mx-auto mb-4">
-          <CheckCircle2 className="w-10 h-10 text-blue-400" />
+          className="w-20 h-20 rounded-full bg-role-500/20 border-2 border-role-500/40 flex items-center justify-center mx-auto mb-4">
+          <CheckCircle2 className="w-10 h-10 text-role-400" />
         </motion.div>
-        <h2 className="text-2xl font-bold text-white">Appointment Confirmed!</h2>
-        <p className="text-gray-400 text-sm mt-1">Your booking is complete</p>
+        <h2 className="text-2xl font-bold text-ink">Appointment Confirmed!</h2>
+        <p className="text-ink-3 text-sm mt-1">Your booking is complete</p>
       </div>
 
       {/* Token */}
-      <div className="mx-5 mb-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 p-5 text-center">
-        <p className="text-[11px] font-bold text-blue-400 uppercase tracking-widest mb-1">Your Token Number</p>
-        <p className="text-4xl font-black text-white tracking-widest">{result.token}</p>
-        <p className="text-xs text-gray-500 mt-1.5 flex items-center gap-1 justify-center">
+      <div className="mx-5 mb-4 rounded-2xl bg-role-500/10 border border-role-500/20 p-5 text-center">
+        <p className="text-[11px] font-bold text-role-400 uppercase tracking-widest mb-1">Your Token Number</p>
+        <p className="text-4xl font-black text-ink tracking-widest">{result.token}</p>
+        <p className="text-xs text-ink-3 mt-1.5 flex items-center gap-1 justify-center">
           <Shield className="w-3 h-3" /> Show at hospital reception to verify your appointment
         </p>
       </div>
 
       {/* Details */}
-      <div className="mx-5 mb-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 space-y-3">
+      <div className="mx-5 mb-4 rounded-2xl border border-line bg-surface-2/60 p-4 space-y-3">
         {([
           { icon: User,     label: "Name",   val: result.name },
           { icon: Calendar, label: "Date",   val: result.date === new Date().toISOString().slice(0,10) ? "Today" : result.date },
@@ -751,12 +751,12 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
           { icon: PhoneCall,label: "Doctor", val: result.doctorName },
         ] as const).map(({ icon: Icon, label, val }) => (
           <div key={label} className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-blue-500/10 flex items-center justify-center shrink-0">
-              <Icon className="w-3.5 h-3.5 text-blue-400" />
+            <div className="w-8 h-8 rounded-xl bg-role-500/10 flex items-center justify-center shrink-0">
+              <Icon className="w-3.5 h-3.5 text-role-600" />
             </div>
             <div>
-              <p className="text-[10px] text-gray-500 uppercase tracking-wider">{label}</p>
-              <p className="text-sm font-semibold text-white">{val}</p>
+              <p className="text-[10px] text-ink-3 uppercase tracking-wider">{label}</p>
+              <p className="text-sm font-semibold text-ink">{val}</p>
             </div>
           </div>
         ))}
@@ -765,11 +765,11 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
       {/* Actions */}
       <div className="px-5 pb-6 flex gap-3">
         <button onClick={() => downloadReceipt(result)}
-          className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-all active:scale-95">
+          className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-role-600 hover:bg-role-700 text-white font-semibold text-sm transition-all active:scale-95">
           <Download className="w-4 h-4" /> Download Receipt
         </button>
         <button onClick={onClose}
-          className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl border border-white/10 text-gray-400 hover:text-white text-sm transition-all">
+          className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl border border-white/10 text-ink-3 hover:text-ink text-sm transition-all">
           Done
         </button>
       </div>
@@ -783,18 +783,18 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
 
   return (
     <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
-      className="rounded-3xl border border-blue-500/25 bg-[#0d1117] overflow-hidden flex flex-col"
+      className="rounded-3xl border border-role-500/25 bg-canvas overflow-hidden flex flex-col"
       style={{ minHeight: 520 }}>
 
       {/* ── Header ── */}
-      <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-blue-600/25 via-indigo-600/15 to-transparent border-b border-blue-500/20">
+      <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-role-600/25 via-role-600/15 to-transparent border-b border-role-500/20">
         <button onClick={() => { cancelCurrentAudio(); recRef.current?.stop(); onClose() }}
-          className="flex items-center gap-1.5 text-gray-400 hover:text-white text-sm transition-colors">
+          className="flex items-center gap-1.5 text-ink-3 hover:text-ink text-sm transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back
         </button>
         <div className="text-center">
-          <p className="text-sm font-bold text-white">Book Appointment</p>
-          <p className="text-xs text-blue-400 mt-0.5">{docName} · {reasonLabel}</p>
+          <p className="text-sm font-bold text-ink">Book Appointment</p>
+          <p className="text-xs text-role-400 mt-0.5">{docName} · {reasonLabel}</p>
         </div>
         {/* Language selector */}
         <div className="flex gap-1">
@@ -802,8 +802,8 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
             <button key={l.code} onClick={() => setLang(l.code)}
               className={cn("px-2 py-1 rounded-lg text-xs font-bold transition-all",
                 lang === l.code
-                  ? "bg-blue-500/30 text-blue-200 border border-blue-500/40"
-                  : "text-gray-500 hover:text-gray-300"
+                  ? "bg-role-500/30 text-role-200 border border-role-500/40"
+                  : "text-ink-3 hover:text-ink-4"
               )}>
               {l.label}
             </button>
@@ -817,16 +817,16 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
           <div key={lbl} className="flex items-center gap-2">
             <div className={cn(
               "flex items-center justify-center w-6 h-6 rounded-full text-[10px] font-bold transition-all",
-              i < stepIdx      ? "bg-blue-600 text-white"
-              : i === stepIdx  ? "bg-blue-500/30 border border-blue-400 text-blue-300"
-                               : "bg-white/5 text-gray-600"
+              i < stepIdx      ? "bg-role-600 text-white"
+              : i === stepIdx  ? "bg-role-500/30 border border-role-400 text-role-700"
+                               : "bg-surface-2 text-ink-3"
             )}>
               {i < stepIdx ? "✓" : i + 1}
             </div>
             <span className={cn("text-[10px] hidden sm:block",
-              i === stepIdx ? "text-blue-400 font-semibold" : "text-gray-600"
+              i === stepIdx ? "text-role-600 font-semibold" : "text-ink-3"
             )}>{lbl}</span>
-            {i < 3 && <div className={cn("w-4 h-px", i < stepIdx ? "bg-blue-600" : "bg-white/10")} />}
+            {i < 3 && <div className={cn("w-4 h-px", i < stepIdx ? "bg-role-600" : "bg-surface-3")} />}
           </div>
         ))}
       </div>
@@ -837,27 +837,27 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
           {(speaking || listening) && [1.5, 2.0, 2.6].map((scale, i) => (
             <span key={i} className={cn(
               "absolute inset-0 rounded-full animate-ping",
-              listening ? "bg-red-500" : "bg-blue-500"
+              listening ? "bg-red-500" : "bg-role-500"
             )}
               style={{ transform: `scale(${scale})`, opacity: 0.12, animationDelay: `${i * 0.15}s` }} />
           ))}
           <div className={cn(
             "w-16 h-16 rounded-full flex items-center justify-center relative z-10 transition-all duration-300",
-            speaking   ? "bg-blue-500/30 border-2 border-blue-400/70 shadow-lg shadow-blue-500/20"
+            speaking   ? "bg-role-500/30 border-2 border-role-400/70 shadow-lg shadow-role-500/20"
             : listening ? "bg-red-500/20  border-2 border-red-400/50  shadow-lg shadow-red-500/10"
-                        : "bg-blue-500/10 border-2 border-blue-500/20"
+                        : "bg-role-500/10 border-2 border-role-500/20"
           )}>
             {step === "booking"
-              ? <Loader2 className="w-7 h-7 text-blue-400 animate-spin" />
-              : <PhoneCall className={cn("w-7 h-7", listening ? "text-red-400" : "text-blue-400")} />
+              ? <Loader2 className="w-7 h-7 text-role-600 animate-spin" />
+              : <PhoneCall className={cn("w-7 h-7", listening ? "text-red-600" : "text-role-600")} />
             }
           </div>
         </div>
         <p className={cn("text-xs font-medium transition-colors",
-          speaking    ? "text-blue-400"
-          : listening  ? "text-red-400"
-          : step === "booking" ? "text-blue-400"
-                       : "text-amber-400"
+          speaking    ? "text-role-600"
+          : listening  ? "text-red-600"
+          : step === "booking" ? "text-role-600"
+                       : "text-amber-700"
         )}>
           {speaking    ? "AI is speaking… wait, then tap 🎤"
           : listening  ? "🎤 Listening… speak now, then wait"
@@ -871,11 +871,11 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
         {step === "slot_pick" && slots.length > 0 && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }}
             className="px-5 pb-3">
-            <p className="text-xs text-gray-500 text-center mb-2.5">Tap a slot to select:</p>
+            <p className="text-xs text-ink-3 text-center mb-2.5">Tap a slot to select:</p>
             <div className="flex flex-wrap gap-2 justify-center">
               {slots.map(s => (
                 <button key={s} onClick={() => pickSlot(s)}
-                  className="px-4 py-2 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 text-sm font-semibold transition-all active:scale-95">
+                  className="px-4 py-2 rounded-xl border border-role-500/30 bg-role-500/10 hover:bg-role-500/20 text-role-700 text-sm font-semibold transition-all active:scale-95">
                   {fmt(s)}
                 </button>
               ))}
@@ -892,15 +892,15 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
           <motion.div key={m.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
             className={cn("flex", m.role === "ai" ? "justify-start" : "justify-end")}>
             {m.role === "ai" && (
-              <div className="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0 mr-2 mt-0.5">
-                <PhoneCall className="w-3 h-3 text-blue-400" />
+              <div className="w-6 h-6 rounded-full bg-role-500/20 flex items-center justify-center shrink-0 mr-2 mt-0.5">
+                <PhoneCall className="w-3 h-3 text-role-600" />
               </div>
             )}
             <div className={cn(
               "max-w-[78%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed",
               m.role === "ai"
-                ? "bg-[#1a2744] border border-blue-500/20 text-white rounded-tl-sm"
-                : "bg-white/[0.08] border border-white/10 text-gray-200 rounded-tr-sm"
+                ? "bg-[#1a2744] border border-role-500/20 text-ink rounded-tl-sm"
+                : "bg-surface-3 border border-line text-ink rounded-tr-sm"
             )}>
               {m.text}
             </div>
@@ -910,7 +910,7 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
         {/* Interim transcript */}
         {interim && (
           <div className="flex justify-end">
-            <div className="max-w-[78%] rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm bg-white/[0.04] border border-white/[0.06] text-gray-400 italic">
+            <div className="max-w-[78%] rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm bg-surface-2 border border-line text-ink-3 italic">
               {interim}…
             </div>
           </div>
@@ -918,7 +918,7 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
 
         {step === "booking" && (
           <div className="flex justify-center">
-            <div className="flex items-center gap-2 text-xs text-blue-400 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-2">
+            <div className="flex items-center gap-2 text-xs text-role-600 bg-role-500/10 border border-role-500/20 rounded-full px-4 py-2">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               Booking your appointment…
             </div>
@@ -927,7 +927,7 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
       </div>
 
       {/* ── Input row ── */}
-      <div className="px-4 pb-5 pt-3 border-t border-white/[0.06] space-y-3">
+      <div className="px-4 pb-5 pt-3 border-t border-line space-y-3">
 
         {/* Big mic button — always visible (hidden only during API booking call) */}
         {step !== "booking" && (
@@ -935,10 +935,10 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
             className={cn(
               "w-full flex items-center justify-center gap-3 py-3.5 rounded-xl font-semibold text-sm transition-all active:scale-95",
               listening
-                ? "bg-red-500/20 border-2 border-red-500/60 text-red-300 shadow-lg shadow-red-500/15"
+                ? "bg-red-500/20 border-2 border-red-500/60 text-red-700 shadow-lg shadow-red-500/15"
                 : speaking
-                ? "bg-blue-500/10 border border-blue-500/30 text-blue-300 hover:bg-blue-500/20"
-                : "bg-blue-600/90 hover:bg-blue-600 text-white shadow-lg shadow-blue-500/20"
+                ? "bg-role-500/10 border border-role-500/30 text-role-700 hover:bg-role-500/20"
+                : "bg-role-600/90 hover:bg-role-600 text-white shadow-lg shadow-role-500/20"
             )}>
             {listening
               ? <><MicOff className="w-5 h-5" /> Stop — submit answer</>
@@ -961,18 +961,18 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
               : "Or type your answer here…"
             }
             disabled={inputLocked}
-            className="flex-1 bg-[#161b27] border border-[#1e2d4a] text-white placeholder:text-gray-600 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500/40 disabled:opacity-40 transition-colors"
+            className="flex-1 bg-[#161b27] border border-[#1e2d4a] text-ink placeholder:text-ink-3 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-role-500/40 disabled:opacity-40 transition-colors"
           />
           {textInput.trim() && (
             <button onClick={handleSend} disabled={inputLocked}
-              className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-all disabled:opacity-40 active:scale-95">
+              className="px-4 py-2.5 rounded-xl bg-role-600 hover:bg-role-700 text-white text-sm font-semibold transition-all disabled:opacity-40 active:scale-95">
               Send
             </button>
           )}
         </div>
 
-        <p className="text-center text-[10px] text-gray-600">
-          Speak in <span className="text-gray-500">English</span>, <span className="text-gray-500">Hindi</span> or <span className="text-gray-500">Kannada</span> · Select language above
+        <p className="text-center text-[10px] text-ink-3">
+          Speak in <span className="text-ink-3">English</span>, <span className="text-ink-3">Hindi</span> or <span className="text-ink-3">Kannada</span> · Select language above
         </p>
       </div>
     </motion.div>

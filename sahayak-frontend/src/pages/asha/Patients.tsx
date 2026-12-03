@@ -449,10 +449,10 @@ export default function AshaPatients() {
   )
 
   const inputCls = (field: string) =>
-    `bg-white/5 border text-white h-9 transition-colors ${
+    `bg-surface-2 border text-ink h-9 transition-colors ${
       aiFilledFields.has(field)
         ? "border-brand-500/60 bg-brand-500/5 shadow-[0_0_0_1px_rgba(234,88,12,0.2)]"
-        : "border-white/10"
+        : "border-line"
     }`
 
   // ── Render ───────────────────────────────────────────────────────────────────
@@ -462,8 +462,8 @@ export default function AshaPatients() {
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-white">My Patients</h2>
-          <p className="text-gray-500 text-sm mt-0.5">{patients.length} registered</p>
+          <h2 className="text-2xl font-bold text-ink">My Patients</h2>
+          <p className="text-ink-3 text-sm mt-0.5">{patients.length} registered</p>
         </div>
         <Button className="gap-2 bg-brand-600 hover:bg-brand-700 text-white" onClick={() => setOpen(true)}>
           <Plus className="w-4 h-4" /> Register Patient
@@ -472,25 +472,25 @@ export default function AshaPatients() {
 
       {/* Search */}
       <div className="relative">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name or village…"
-          className="pl-10 bg-[#1a1a22] border-[#2a2a35] text-white placeholder:text-gray-600 h-11"
+          className="pl-10 bg-surface border-line text-ink placeholder:text-ink-3 h-11"
         />
       </div>
 
       {/* Patient list */}
       {loading ? (
         <div className="space-y-3">
-          {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-16 bg-white/5 rounded-xl" />)}
+          {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-16 bg-surface-2 rounded-xl" />)}
         </div>
       ) : filtered.length === 0 ? (
         <div className="py-16 flex flex-col items-center gap-3 text-center">
-          <Users className="w-12 h-12 text-gray-600" />
-          <p className="text-white font-medium">No patients found</p>
-          <p className="text-gray-500 text-sm">Register your first patient to get started</p>
+          <Users className="w-12 h-12 text-ink-3" />
+          <p className="text-ink font-medium">No patients found</p>
+          <p className="text-ink-3 text-sm">Register your first patient to get started</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -500,7 +500,7 @@ export default function AshaPatients() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
-              className="flex items-center justify-between p-4 rounded-xl border border-[#2a2a35] bg-[#1a1a22] hover:border-brand-500/20 transition-all"
+              className="flex items-center justify-between p-4 rounded-xl border border-line bg-surface hover:border-brand-500/20 transition-all"
             >
               {/* Patient info — clicking navigates to diagnose */}
               <button
@@ -514,19 +514,19 @@ export default function AshaPatients() {
                 }`}>
                   <User className={`w-5 h-5 ${
                     p.risk_level === "EMERGENCY" || p.risk_level === "HIGH"
-                      ? "text-red-400"
-                      : "text-brand-400"
+                      ? "text-red-600"
+                      : "text-brand-600"
                   }`} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-white truncate">
+                  <p className="text-sm font-semibold text-ink truncate">
                     {p.name}
-                    {p.is_pregnant && <span className="ml-2 text-pink-400 text-[10px] font-bold">● PREGNANT</span>}
+                    {p.is_pregnant && <span className="ml-2 text-saffron-600 text-[10px] font-bold">● PREGNANT</span>}
                   </p>
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-xs text-ink-3 mt-0.5">
                     {p.age}y · {p.gender} · {p.village ?? p.district ?? "—"}
                     {(p as any).phone && (
-                      <span className="ml-1.5 text-gray-600">· {(p as any).phone}</span>
+                      <span className="ml-1.5 text-ink-3">· {(p as any).phone}</span>
                     )}
                   </p>
                 </div>
@@ -550,14 +550,14 @@ export default function AshaPatients() {
                   title={`Call ${p.name}`}
                   className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all active:scale-95 ${
                     (p as any).phone
-                      ? "bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400"
-                      : "bg-white/5 text-gray-600 cursor-not-allowed"
+                      ? "bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600"
+                      : "bg-surface-2 text-ink-3 cursor-not-allowed"
                   }`}
                 >
                   <Phone className="w-3.5 h-3.5" />
                 </button>
 
-                <ChevronRight className="w-4 h-4 text-gray-600" />
+                <ChevronRight className="w-4 h-4 text-ink-3" />
               </div>
             </motion.div>
           ))}
@@ -569,29 +569,29 @@ export default function AshaPatients() {
         open={!!callModal?.open}
         onOpenChange={(v) => { if (!v) { setCallModal(null); setCallMessage(""); setCallType("health_check") } }}
       >
-        <DialogContent className="bg-[#1a1a22] border-[#2a2a35] text-white max-w-md">
+        <DialogContent className="bg-surface border-line text-ink max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center">
-                <PhoneCall className="w-4.5 h-4.5 text-emerald-400" />
+                <PhoneCall className="w-4.5 h-4.5 text-emerald-600" />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">Call Patient via AI Agent</p>
-                <p className="text-xs text-gray-500 font-normal">{callModal?.patient.name}</p>
+                <p className="text-sm font-bold text-ink">Call Patient via AI Agent</p>
+                <p className="text-xs text-ink-3 font-normal">{callModal?.patient.name}</p>
               </div>
             </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 mt-1">
             {/* How it works */}
-            <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-3 text-xs text-gray-400 leading-relaxed">
-              <span className="text-white font-semibold">How it works: </span>
+            <div className="rounded-xl bg-surface-2/60 border border-line p-3 text-xs text-ink-3 leading-relaxed">
+              <span className="text-ink font-semibold">How it works: </span>
               Omnidim AI calls the patient's phone · conducts a health check · saves the update to their record · you get notified.
             </div>
 
             {/* Call type */}
             <div className="space-y-2">
-              <Label className="text-xs text-gray-400 uppercase tracking-wide">Call Type</Label>
+              <Label className="text-xs text-ink-3 uppercase tracking-wide">Call Type</Label>
               <div className="grid grid-cols-2 gap-2">
                 {([
                   { value: "health_check", label: "Health Check",  icon: Heart,          color: "emerald" },
@@ -605,7 +605,7 @@ export default function AshaPatients() {
                     className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold transition-all ${
                       callType === value
                         ? `bg-${color}-500/20 border-${color}-500/40 text-${color}-300`
-                        : "bg-white/[0.03] border-white/[0.06] text-gray-400 hover:border-white/10"
+                        : "bg-surface-2/60 border-line text-ink-3 hover:border-line"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -617,22 +617,22 @@ export default function AshaPatients() {
 
             {/* Optional custom message */}
             <div className="space-y-2">
-              <Label className="text-xs text-gray-400 uppercase tracking-wide">
-                Custom Message <span className="normal-case text-gray-600">(optional)</span>
+              <Label className="text-xs text-ink-3 uppercase tracking-wide">
+                Custom Message <span className="normal-case text-ink-3">(optional)</span>
               </Label>
               <Input
                 value={callMessage}
                 onChange={(e) => setCallMessage(e.target.value)}
                 placeholder={`e.g. "Please check if you took your iron tablets today"`}
-                className="bg-white/5 border-white/10 text-white text-sm placeholder:text-gray-600 h-9"
+                className="bg-surface-2 border-line text-ink text-sm placeholder:text-ink-3 h-9"
               />
             </div>
 
             {/* Patient phone preview */}
             {callModal?.patient && (p => p ? (
-              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.025] border border-white/[0.04] text-xs text-gray-400">
-                <Phone className="w-3 h-3 text-emerald-400 shrink-0" />
-                <span>Calling <strong className="text-white">{callModal.patient.name}</strong> at <strong className="text-emerald-300">{(callModal.patient as any).phone}</strong></span>
+              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-2/60 border border-line text-xs text-ink-3">
+                <Phone className="w-3 h-3 text-emerald-600 shrink-0" />
+                <span>Calling <strong className="text-ink">{callModal.patient.name}</strong> at <strong className="text-emerald-700">{(callModal.patient as any).phone}</strong></span>
               </div>
             ) : null)(callModal?.patient)}
 
@@ -640,7 +640,7 @@ export default function AshaPatients() {
             <div className="flex gap-2.5 pt-1">
               <Button
                 variant="outline"
-                className="flex-1 border-white/10 text-gray-400 hover:text-white bg-transparent h-10"
+                className="flex-1 border-line text-ink-3 hover:text-ink bg-transparent h-10"
                 onClick={() => { setCallModal(null); setCallMessage(""); setCallType("health_check") }}
                 disabled={calling}
               >
@@ -661,7 +661,7 @@ export default function AshaPatients() {
 
       {/* ── Register Dialog ──────────────────────────────────────────────────── */}
       <Dialog open={open} onOpenChange={(v) => { if (!v) resetDialog(); setOpen(v) }}>
-        <DialogContent className="bg-[#1a1a22] border-[#2a2a35] text-white max-w-2xl max-h-[92vh] overflow-y-auto">
+        <DialogContent className="bg-surface border-line text-ink max-w-2xl max-h-[92vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold">Register New Patient</DialogTitle>
           </DialogHeader>
@@ -671,13 +671,13 @@ export default function AshaPatients() {
             {/* ── Voice Input Panel ──────────────────────────────────────── */}
             <div className="rounded-xl border border-dashed border-brand-500/40 bg-brand-500/5 p-4">
               <div className="flex items-center gap-2 mb-3">
-                <Volume2 className="w-4 h-4 text-brand-400" />
-                <span className="text-sm font-semibold text-brand-300">Speak Patient Details</span>
-                <span className="text-xs text-gray-500 ml-1">AI will auto-fill the form</span>
+                <Volume2 className="w-4 h-4 text-brand-600" />
+                <span className="text-sm font-semibold text-brand-700">Speak Patient Details</span>
+                <span className="text-xs text-ink-3 ml-1">AI will auto-fill the form</span>
               </div>
 
-              <p className="text-xs text-gray-500 mb-3">
-                Example: <span className="text-gray-400 italic">"Priya Devi, 28 years, female, Rampur village. BP 140/90, haemoglobin 9.2, she has fever and anaemia."</span>
+              <p className="text-xs text-ink-3 mb-3">
+                Example: <span className="text-ink-3 italic">"Priya Devi, 28 years, female, Rampur village. BP 140/90, haemoglobin 9.2, she has fever and anaemia."</span>
               </p>
 
               <div className="flex items-center gap-3">
@@ -689,7 +689,7 @@ export default function AshaPatients() {
                   className={`relative w-14 h-14 rounded-full flex items-center justify-center transition-all focus:outline-none ${{
                     recording:  "bg-red-500 shadow-lg shadow-red-500/40",
                     processing: "bg-brand-600/50 cursor-not-allowed",
-                    done:       "bg-green-600 shadow-green-600/30",
+                    done:       "bg-emerald-600 shadow-emerald-600/30",
                     idle:       "bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-600/30",
                   }[voiceStep]}`}
                 >
@@ -710,40 +710,40 @@ export default function AshaPatients() {
 
                 <div className="flex-1">
                   {voiceStep === "idle" && (
-                    <p className="text-sm text-gray-400">Tap mic to start speaking in Hindi, Kannada, or English</p>
+                    <p className="text-sm text-ink-3">Tap mic to start speaking in Hindi, Kannada, or English</p>
                   )}
                   {voiceStep === "recording" && (
                     <div>
-                      <p className="text-sm text-red-400 font-medium animate-pulse">Recording… Tap to stop</p>
-                      <p className="text-xs text-gray-500 mt-0.5">Speak clearly — name, age, village, symptoms, vitals</p>
+                      <p className="text-sm text-red-600 font-medium animate-pulse">Recording… Tap to stop</p>
+                      <p className="text-xs text-ink-3 mt-0.5">Speak clearly — name, age, village, symptoms, vitals</p>
                     </div>
                   )}
                   {voiceStep === "processing" && (
                     <div>
-                      <p className="text-sm text-brand-400 font-medium">AI processing…</p>
-                      <p className="text-xs text-gray-500 mt-0.5">Transcribing and extracting patient details</p>
+                      <p className="text-sm text-brand-600 font-medium">AI processing…</p>
+                      <p className="text-xs text-ink-3 mt-0.5">Transcribing and extracting patient details</p>
                     </div>
                   )}
                   {voiceStep === "done" && voiceTranscript && (
                     <div>
-                      <p className="text-xs text-gray-500 mb-1">Heard:</p>
-                      <p className="text-sm text-gray-300 italic leading-snug line-clamp-2">"{voiceTranscript}"</p>
+                      <p className="text-xs text-ink-3 mb-1">Heard:</p>
+                      <p className="text-sm text-ink-2 italic leading-snug line-clamp-2">"{voiceTranscript}"</p>
                       <button
                         type="button"
                         onClick={() => { setVoiceStep("idle"); setVoiceTranscript("") }}
-                        className="text-xs text-brand-400 hover:text-brand-300 mt-1 flex items-center gap-1"
+                        className="text-xs text-brand-600 hover:text-brand-700 mt-1 flex items-center gap-1"
                       >
                         <RefreshCw className="w-3 h-3" /> Record again
                       </button>
                     </div>
                   )}
                   {voiceError && (
-                    <p className="text-xs text-red-400 mt-1">{voiceError}</p>
+                    <p className="text-xs text-red-600 mt-1">{voiceError}</p>
                   )}
                 </div>
 
                 {aiFilledFields.size > 0 && (
-                  <Badge className="bg-brand-500/20 text-brand-300 border-brand-500/30 text-xs whitespace-nowrap">
+                  <Badge className="bg-brand-500/20 text-brand-700 border-brand-500/30 text-xs whitespace-nowrap">
                     <Sparkles className="w-3 h-3 mr-1" />
                     {aiFilledFields.size} AI-filled
                   </Badge>
@@ -757,8 +757,8 @@ export default function AshaPatients() {
                 dragOver
                   ? "border-brand-400 bg-brand-500/10"
                   : uploadFile
-                  ? "border-green-500/40 bg-green-500/5"
-                  : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                  ? "border-emerald-500/40 bg-emerald-500/5"
+                  : "border-line bg-surface-2/60 hover:border-line-strong"
               }`}
               onDragOver={e => { e.preventDefault(); setDragOver(true) }}
               onDragLeave={() => setDragOver(false)}
@@ -774,33 +774,33 @@ export default function AshaPatients() {
               />
               <div className="flex items-center gap-3">
                 <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                  uploadFile ? "bg-green-500/20" : "bg-white/5"
+                  uploadFile ? "bg-emerald-500/20" : "bg-surface-2"
                 }`}>
                   {uploading ? (
-                    <Loader2 className="w-5 h-5 text-brand-400 animate-spin" />
+                    <Loader2 className="w-5 h-5 text-brand-600 animate-spin" />
                   ) : uploadFile ? (
-                    <FileText className="w-5 h-5 text-green-400" />
+                    <FileText className="w-5 h-5 text-emerald-600" />
                   ) : (
-                    <Upload className="w-5 h-5 text-gray-500" />
+                    <Upload className="w-5 h-5 text-ink-3" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
                   {uploadFile ? (
                     <div>
-                      <p className="text-sm text-white font-medium truncate">{uploadFile.name}</p>
+                      <p className="text-sm text-ink font-medium truncate">{uploadFile.name}</p>
                       {uploading ? (
                         <div className="mt-1.5">
                           <Progress value={uploadProgress} className="h-1.5" />
-                          <p className="text-xs text-gray-500 mt-1">AI extracting patient data…</p>
+                          <p className="text-xs text-ink-3 mt-1">AI extracting patient data…</p>
                         </div>
                       ) : (
-                        <p className="text-xs text-green-400 mt-0.5">Extraction complete</p>
+                        <p className="text-xs text-emerald-600 mt-0.5">Extraction complete</p>
                       )}
                     </div>
                   ) : (
                     <div>
-                      <p className="text-sm text-gray-400 font-medium">Upload Patient Report (optional)</p>
-                      <p className="text-xs text-gray-600 mt-0.5">PDF or image — AI will extract all fields automatically</p>
+                      <p className="text-sm text-ink-3 font-medium">Upload Patient Report (optional)</p>
+                      <p className="text-xs text-ink-3 mt-0.5">PDF or image — AI will extract all fields automatically</p>
                     </div>
                   )}
                 </div>
@@ -808,7 +808,7 @@ export default function AshaPatients() {
                   <button
                     type="button"
                     onClick={e => { e.stopPropagation(); setUploadFile(null); setUploadProgress(0) }}
-                    className="p-1 rounded hover:bg-white/10 text-gray-500 hover:text-white"
+                    className="p-1 rounded hover:bg-surface-3 text-ink-3 hover:text-ink"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -819,15 +819,15 @@ export default function AshaPatients() {
             {/* ── Form Fields ────────────────────────────────────────────── */}
             <div className="space-y-1">
               <div className="flex items-center gap-2 mb-3">
-                <div className="h-px flex-1 bg-white/5" />
-                <span className="text-xs text-gray-600 px-2">Patient Details</span>
-                <div className="h-px flex-1 bg-white/5" />
+                <div className="h-px flex-1 bg-surface-2" />
+                <span className="text-xs text-ink-3 px-2">Patient Details</span>
+                <div className="h-px flex-1 bg-surface-2" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 {/* Name */}
                 <div>
-                  <Label className="text-gray-400 text-xs mb-1.5 block">
+                  <Label className="text-ink-3 text-xs mb-1.5 block">
                     Full Name *
                     {aiFilledFields.has("name") && <AiBadge />}
                   </Label>
@@ -841,7 +841,7 @@ export default function AshaPatients() {
 
                 {/* Age */}
                 <div>
-                  <Label className="text-gray-400 text-xs mb-1.5 block">
+                  <Label className="text-ink-3 text-xs mb-1.5 block">
                     Age *
                     {aiFilledFields.has("age") && <AiBadge />}
                   </Label>
@@ -856,7 +856,7 @@ export default function AshaPatients() {
 
                 {/* Gender */}
                 <div>
-                  <Label className="text-gray-400 text-xs mb-1.5 block">
+                  <Label className="text-ink-3 text-xs mb-1.5 block">
                     Gender
                     {aiFilledFields.has("gender") && <AiBadge />}
                   </Label>
@@ -867,7 +867,7 @@ export default function AshaPatients() {
                     <SelectTrigger className={inputCls("gender")}>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-[#1a1a22] border-[#2a2a35]">
+                    <SelectContent className="bg-surface border-line">
                       <SelectItem value="Female">Female</SelectItem>
                       <SelectItem value="Male">Male</SelectItem>
                       <SelectItem value="Other">Other</SelectItem>
@@ -877,7 +877,7 @@ export default function AshaPatients() {
 
                 {/* Phone */}
                 <div>
-                  <Label className="text-gray-400 text-xs mb-1.5 block">
+                  <Label className="text-ink-3 text-xs mb-1.5 block">
                     Phone
                     {aiFilledFields.has("phone") && <AiBadge />}
                   </Label>
@@ -891,7 +891,7 @@ export default function AshaPatients() {
 
                 {/* Village */}
                 <div>
-                  <Label className="text-gray-400 text-xs mb-1.5 block">
+                  <Label className="text-ink-3 text-xs mb-1.5 block">
                     Village
                     {aiFilledFields.has("village") && <AiBadge />}
                   </Label>
@@ -905,7 +905,7 @@ export default function AshaPatients() {
 
                 {/* District */}
                 <div>
-                  <Label className="text-gray-400 text-xs mb-1.5 block">
+                  <Label className="text-ink-3 text-xs mb-1.5 block">
                     District
                     {aiFilledFields.has("district") && <AiBadge />}
                   </Label>
@@ -919,12 +919,12 @@ export default function AshaPatients() {
 
                 {/* Blood Group */}
                 <div>
-                  <Label className="text-gray-400 text-xs mb-1.5 block">Blood Group</Label>
+                  <Label className="text-ink-3 text-xs mb-1.5 block">Blood Group</Label>
                   <Select value={form.blood_group} onValueChange={v => setField("blood_group", v)}>
-                    <SelectTrigger className="bg-white/5 border-white/10 text-white h-9">
+                    <SelectTrigger className="bg-surface-2 border-line text-ink h-9">
                       <SelectValue placeholder="Select…" />
                     </SelectTrigger>
-                    <SelectContent className="bg-[#1a1a22] border-[#2a2a35]">
+                    <SelectContent className="bg-surface border-line">
                       {["A+","A-","B+","B-","O+","O-","AB+","AB-"].map(g => (
                         <SelectItem key={g} value={g}>{g}</SelectItem>
                       ))}
@@ -934,7 +934,7 @@ export default function AshaPatients() {
 
                 {/* Pregnant */}
                 <div className="flex items-end pb-2">
-                  <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-400 hover:text-white">
+                  <label className="flex items-center gap-2 cursor-pointer text-sm text-ink-3 hover:text-ink">
                     <input
                       type="checkbox"
                       checked={form.is_pregnant}
@@ -948,7 +948,7 @@ export default function AshaPatients() {
 
               {/* Medical History */}
               <div>
-                <Label className="text-gray-400 text-xs mb-1.5 block">
+                <Label className="text-ink-3 text-xs mb-1.5 block">
                   Medical History / Vitals
                   {aiFilledFields.has("medical_history") && <AiBadge />}
                 </Label>
@@ -984,7 +984,7 @@ export default function AshaPatients() {
 
 function AiBadge() {
   return (
-    <span className="ml-1.5 inline-flex items-center gap-0.5 text-[10px] text-brand-400 font-medium">
+    <span className="ml-1.5 inline-flex items-center gap-0.5 text-[10px] text-brand-600 font-medium">
       <Sparkles className="w-2.5 h-2.5" />AI
     </span>
   )

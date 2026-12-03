@@ -112,7 +112,7 @@ function MessageContent({ text }: { text: string }) {
     const parts = str.split(/(\*\*[^*]+\*\*)/)
     return parts.map((p, i) =>
       p.startsWith("**") && p.endsWith("**")
-        ? <strong key={i} className="text-white font-semibold">{p.slice(2, -2)}</strong>
+        ? <strong key={i} className="text-ink font-semibold">{p.slice(2, -2)}</strong>
         : <span key={i}>{p}</span>
     )
   }
@@ -147,7 +147,7 @@ function MessageContent({ text }: { text: string }) {
       {blocks.map((block, bi) => {
         if (block.type === "heading") {
           return (
-            <p key={bi} className="text-sm font-bold text-white/90 mt-1">
+            <p key={bi} className="text-sm font-bold text-ink mt-1">
               {renderInline(block.text)}
             </p>
           )
@@ -157,17 +157,17 @@ function MessageContent({ text }: { text: string }) {
             <ol key={bi} className="space-y-1.5">
               {block.items.map((item, ii) => (
                 <li key={ii} className="flex gap-2.5 text-sm leading-relaxed">
-                  <span className="shrink-0 w-5 h-5 rounded-full bg-brand-500/20 text-brand-400 text-[10px] font-bold flex items-center justify-center mt-0.5">
+                  <span className="shrink-0 w-5 h-5 rounded-full bg-brand-500/20 text-brand-600 text-[10px] font-bold flex items-center justify-center mt-0.5">
                     {ii + 1}
                   </span>
-                  <span className="text-gray-200">{renderInline(item)}</span>
+                  <span className="text-ink">{renderInline(item)}</span>
                 </li>
               ))}
             </ol>
           )
         }
         return (
-          <p key={bi} className="text-sm leading-relaxed text-gray-200">
+          <p key={bi} className="text-sm leading-relaxed text-ink">
             {renderInline(block.text)}
           </p>
         )
@@ -179,7 +179,7 @@ function MessageContent({ text }: { text: string }) {
 /* ── Voice selector toggle ───────────────────────────────────────────────── */
 function VoiceToggle({ gender, onChange }: { gender: VoiceGender; onChange: (g: VoiceGender) => void }) {
   return (
-    <div className="flex items-center gap-1 bg-white/[0.05] border border-white/10 rounded-xl p-0.5">
+    <div className="flex items-center gap-1 bg-surface-2 border border-line rounded-xl p-0.5">
       {(["female", "male"] as VoiceGender[]).map(g => (
         <button
           key={g}
@@ -188,9 +188,9 @@ function VoiceToggle({ gender, onChange }: { gender: VoiceGender; onChange: (g: 
             "px-3 py-1 rounded-lg text-xs font-semibold transition-all",
             gender === g
               ? g === "female"
-                ? "bg-pink-500/20 text-pink-300 border border-pink-500/30"
-                : "bg-blue-500/20 text-blue-300 border border-blue-500/30"
-              : "text-gray-500 hover:text-gray-300"
+                ? "bg-saffron-500/20 text-saffron-700 border border-saffron-500/30"
+                : "bg-role-500/20 text-role-700 border border-role-500/30"
+              : "text-ink-3 hover:text-ink-2"
           )}
         >
           {g === "female" ? "♀ Female" : "♂ Male"}
@@ -310,15 +310,15 @@ export default function Chatbot() {
     <div className="flex flex-col h-full max-h-[calc(100vh-4rem)]">
 
       {/* ── Header ── */}
-      <div className="px-6 py-3 border-b border-[#2a2a35] flex items-center gap-3 flex-wrap">
+      <div className="px-6 py-3 border-b border-line flex items-center gap-3 flex-wrap">
         <div className="w-9 h-9 rounded-xl bg-brand-500/15 flex items-center justify-center shrink-0">
-          <Bot className="w-5 h-5 text-brand-400" />
+          <Bot className="w-5 h-5 text-brand-600" />
         </div>
         <div className="flex-1 min-w-0">
-          <h2 className="text-base font-bold text-white">Health Chat</h2>
-          <p className="text-xs text-gray-500 flex flex-wrap gap-2 items-center">
+          <h2 className="text-base font-bold text-ink">Health Chat</h2>
+          <p className="text-xs text-ink-3 flex flex-wrap gap-2 items-center">
             {localModel ? (
-              <span className="text-purple-400 flex items-center gap-1 bg-purple-500/10 px-1.5 py-0.5 rounded">
+              <span className="text-role-600 flex items-center gap-1 bg-role-500/10 px-1.5 py-0.5 rounded">
                 <Cpu className="w-3 h-3" /> AMD NPU · {localModel}
               </span>
             ) : (
@@ -330,12 +330,12 @@ export default function Chatbot() {
         
         {/* Language selector */}
         <Select value={lang} onValueChange={(v) => { setLang(v); window.speechSynthesis.cancel(); setSpeaking(null) }}>
-          <SelectTrigger className="w-[140px] h-8 bg-white/5 border-white/10 text-white text-xs">
+          <SelectTrigger className="w-[140px] h-8 bg-surface-2 border-line text-ink text-xs">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="bg-[#1a1a22] border-[#2a2a35]">
+          <SelectContent className="bg-surface border-line">
             {LANG_OPTIONS.map(l => (
-              <SelectItem key={l.value} value={l.value} className="text-white focus:bg-white/10 text-xs">
+              <SelectItem key={l.value} value={l.value} className="text-ink focus:bg-surface-3 text-xs">
                 {l.label}
               </SelectItem>
             ))}
@@ -345,8 +345,8 @@ export default function Chatbot() {
         {/* Voice selector */}
         <VoiceToggle gender={gender} onChange={g => { setGender(g); window.speechSynthesis.cancel(); setSpeaking(null) }} />
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-          <span className="text-xs text-green-400">Online</span>
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-xs text-emerald-600">Online</span>
         </div>
       </div>
 
@@ -360,7 +360,7 @@ export default function Chatbot() {
               <button
                 key={p}
                 onClick={() => send(p)}
-                className="text-xs text-gray-400 bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1.5 rounded-full transition-colors"
+                className="text-xs text-ink-3 bg-surface-2 hover:bg-surface-3 border border-line px-3 py-1.5 rounded-full transition-colors"
               >
                 {p}
               </button>
@@ -378,11 +378,11 @@ export default function Chatbot() {
             {/* Avatar */}
             <div className={cn(
               "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5",
-              msg.role === "user" ? "bg-brand-500/15" : "bg-[#2a2a35]"
+              msg.role === "user" ? "bg-brand-500/15" : "bg-[#E1E7E5]"
             )}>
               {msg.role === "user"
-                ? <UserIcon className="w-4 h-4 text-brand-400" />
-                : <Bot className="w-4 h-4 text-gray-400" />
+                ? <UserIcon className="w-4 h-4 text-brand-600" />
+                : <Bot className="w-4 h-4 text-ink-3" />
               }
             </div>
 
@@ -391,7 +391,7 @@ export default function Chatbot() {
               "rounded-2xl px-4 py-3",
               msg.role === "user"
                 ? "bg-brand-600 text-white rounded-tr-sm text-sm leading-relaxed"
-                : "bg-[#1a1a22] border border-[#2a2a35] text-gray-200 rounded-tl-sm"
+                : "bg-surface border border-line text-ink rounded-tl-sm"
             )}>
               {msg.role === "user"
                 ? msg.content
@@ -406,7 +406,7 @@ export default function Chatbot() {
                     "mt-3 flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full border transition-all",
                     speaking === i
                       ? "bg-brand-500/15 border-brand-500/30 text-brand-400"
-                      : "bg-white/[0.04] border-white/10 text-gray-500 hover:text-gray-300 hover:border-white/20"
+                      : "bg-surface-2 border-line text-ink-3 hover:text-ink-2 hover:border-line-strong"
                   )}
                 >
                   {speaking === i
@@ -422,12 +422,12 @@ export default function Chatbot() {
         {/* Typing indicator */}
         {loading && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex gap-3 max-w-[88%]">
-            <div className="w-8 h-8 rounded-xl bg-[#2a2a35] flex items-center justify-center shrink-0">
-              <Bot className="w-4 h-4 text-gray-400" />
+            <div className="w-8 h-8 rounded-xl bg-[#E1E7E5] flex items-center justify-center shrink-0">
+              <Bot className="w-4 h-4 text-ink-3" />
             </div>
-            <div className="bg-[#1a1a22] border border-[#2a2a35] rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5">
+            <div className="bg-surface border border-line rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5">
               {[0,1,2].map(d => (
-                <motion.span key={d} className="w-1.5 h-1.5 rounded-full bg-gray-500"
+                <motion.span key={d} className="w-1.5 h-1.5 rounded-full bg-ink-4"
                   animate={{ y: [0, -4, 0] }} transition={{ duration: 0.6, delay: d * 0.15, repeat: Infinity }} />
               ))}
             </div>
@@ -438,7 +438,7 @@ export default function Chatbot() {
       </div>
 
       {/* ── Input ── */}
-      <div className="px-4 sm:px-6 py-4 border-t border-[#2a2a35] bg-[#0f0f13]">
+      <div className="px-4 sm:px-6 py-4 border-t border-line bg-canvas">
         <div className="flex gap-3 items-end">
           <VoiceButton onResult={send} compact className="shrink-0" />
           <div className="flex-1 flex gap-2">
@@ -447,7 +447,7 @@ export default function Chatbot() {
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => e.key === "Enter" && !e.shiftKey && send(input)}
               placeholder="Type a health question…"
-              className="flex-1 bg-[#1a1a22] border-[#2a2a35] text-white placeholder:text-gray-600 focus:border-brand-500/50"
+              className="flex-1 bg-surface border-line text-ink placeholder:text-ink-3 focus:border-brand-500/50"
             />
             <Button
               onClick={() => send(input)}

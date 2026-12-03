@@ -43,36 +43,36 @@ export default function GovReport() {
   return (
     <div className="p-6 max-w-3xl mx-auto space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-white">Government Report</h2>
-        <p className="text-gray-500 mt-0.5">Monthly HMIS / MCTS submission ready</p>
+        <h2 className="text-2xl font-bold text-ink">Government Report</h2>
+        <p className="text-ink-3 mt-0.5">Monthly HMIS / MCTS submission ready</p>
       </div>
 
       {/* Config */}
-      <Card className="bg-[#1a1a22] border-[#2a2a35]">
+      <Card className="bg-surface border-line">
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-semibold text-gray-400 uppercase tracking-wider">Report Parameters</CardTitle>
+          <CardTitle className="text-sm font-semibold text-ink-3 uppercase tracking-wider">Report Parameters</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label className="text-gray-400 text-xs mb-1.5 block">Month</Label>
+              <Label className="text-ink-3 text-xs mb-1.5 block">Month</Label>
               <Select value={month} onValueChange={setMonth}>
-                <SelectTrigger className="bg-white/5 border-white/10 text-white h-10">
+                <SelectTrigger className="bg-surface-2 border-line text-ink h-10">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[#1a1a22] border-[#2a2a35]">
-                  {MONTHS.map(m => <SelectItem key={m} value={m} className="text-white focus:bg-white/10">{m}</SelectItem>)}
+                <SelectContent className="bg-surface border-line">
+                  {MONTHS.map(m => <SelectItem key={m} value={m} className="text-ink focus:bg-surface-3">{m}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
             <div>
-              <Label className="text-gray-400 text-xs mb-1.5 block">Year</Label>
+              <Label className="text-ink-3 text-xs mb-1.5 block">Year</Label>
               <Select value={year} onValueChange={setYear}>
-                <SelectTrigger className="bg-white/5 border-white/10 text-white h-10">
+                <SelectTrigger className="bg-surface-2 border-line text-ink h-10">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[#1a1a22] border-[#2a2a35]">
-                  {years.map(y => <SelectItem key={y} value={y} className="text-white focus:bg-white/10">{y}</SelectItem>)}
+                <SelectContent className="bg-surface border-line">
+                  {years.map(y => <SelectItem key={y} value={y} className="text-ink focus:bg-surface-3">{y}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
@@ -92,9 +92,9 @@ export default function GovReport() {
       </Card>
 
       {/* Coverage summary */}
-      <Card className="bg-[#1a1a22] border-[#2a2a35]">
+      <Card className="bg-surface border-line">
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-semibold text-white">Coverage Summary — {month} {year}</CardTitle>
+          <CardTitle className="text-sm font-semibold text-ink">Coverage Summary — {month} {year}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {REPORT_SECTIONS.map((s, i) => (
@@ -105,14 +105,14 @@ export default function GovReport() {
               transition={{ delay: i * 0.07 }}
             >
               <div className="flex justify-between text-sm mb-1.5">
-                <span className="text-gray-400">{s.label}</span>
-                <span className={`font-medium ${s.value >= 90 ? "text-green-400" : s.value >= 75 ? "text-yellow-400" : "text-red-400"}`}>
+                <span className="text-ink-3">{s.label}</span>
+                <span className={`font-medium ${s.value >= 90 ? "text-emerald-600" : s.value >= 75 ? "text-amber-700" : "text-red-600"}`}>
                   {s.value}%
                 </span>
               </div>
               <Progress
                 value={s.value}
-                className="h-2 bg-white/10"
+                className="h-2 bg-surface-3"
               />
             </motion.div>
           ))}
@@ -122,20 +122,20 @@ export default function GovReport() {
       {/* Download section */}
       {generated && (
         <motion.div initial={{ opacity:0, scale:0.95 }} animate={{ opacity:1, scale:1 }}>
-          <Card className="bg-green-500/5 border-green-500/25">
+          <Card className="bg-emerald-500/5 border-emerald-500/25">
             <CardContent className="p-5">
               <div className="flex items-center gap-4 flex-wrap">
-                <CheckCircle2 className="w-8 h-8 text-green-500 shrink-0" />
+                <CheckCircle2 className="w-8 h-8 text-emerald-500 shrink-0" />
                 <div className="flex-1">
-                  <p className="font-semibold text-white">Report Ready</p>
-                  <p className="text-sm text-gray-400">ASHA Monthly Report — {month} {year}</p>
-                  <p className="text-xs text-gray-500 mt-0.5">Worker: {user?.name} · Includes HMIS & MCTS format</p>
+                  <p className="font-semibold text-ink">Report Ready</p>
+                  <p className="text-sm text-ink-3">ASHA Monthly Report — {month} {year}</p>
+                  <p className="text-xs text-ink-3 mt-0.5">Worker: {user?.name} · Includes HMIS & MCTS format</p>
                 </div>
                 <div className="flex gap-2 flex-wrap">
-                  <Button className="gap-2 bg-green-600 hover:bg-green-700 text-white h-9 text-sm">
+                  <Button className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white h-9 text-sm">
                     <Download className="w-4 h-4" /> Download PDF
                   </Button>
-                  <Button variant="outline" className="gap-2 border-white/10 text-gray-400 hover:text-white h-9 text-sm">
+                  <Button variant="outline" className="gap-2 border-line text-ink-3 hover:text-ink h-9 text-sm">
                     <Download className="w-4 h-4" /> Download CSV
                   </Button>
                 </div>

@@ -102,7 +102,7 @@ export function VAPICallButton({
       <Button
         variant="outline"
         size={compact ? "sm" : "default"}
-        className="border-dashed border-gray-600/50 text-gray-600 gap-2 cursor-default"
+        className="border-dashed border-line text-ink-3 gap-2 cursor-default"
         onClick={() => {
           setErrMsg("Add VITE_MAKECOM_VAPI_WEBHOOK to .env.local")
           setState("error")
@@ -139,7 +139,7 @@ export function VAPICallButton({
             <Button
               size={compact ? "sm" : "default"}
               onClick={handleCall}
-              className="bg-green-600 hover:bg-green-700 text-white gap-2 font-medium"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2 font-medium"
             >
               <Phone className="w-3.5 h-3.5" />
               {!compact && (
@@ -156,7 +156,7 @@ export function VAPICallButton({
 
         {state === "sending" && (
           <motion.div key="sending" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <Button size={compact ? "sm" : "default"} disabled className="bg-yellow-600/60 text-white gap-2">
+            <Button size={compact ? "sm" : "default"} disabled className="bg-amber-600/60 text-white gap-2">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               {!compact && "Dialing..."}
             </Button>
@@ -168,7 +168,7 @@ export function VAPICallButton({
             key="triggered"
             initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
           >
-            <Button size={compact ? "sm" : "default"} disabled className="bg-green-700/60 text-white gap-2">
+            <Button size={compact ? "sm" : "default"} disabled className="bg-emerald-700/60 text-white gap-2">
               <CheckCircle className="w-3.5 h-3.5" />
               {!compact && (patientPhone ? `Calling ${patientPhone}…` : "Call triggered!")}
             </Button>
@@ -180,7 +180,7 @@ export function VAPICallButton({
             <Button
               size={compact ? "sm" : "default"}
               variant="outline"
-              className="border-red-500/40 text-red-400 gap-2"
+              className="border-red-500/40 text-red-600 gap-2"
               onClick={() => setState("idle")}
             >
               <X className="w-3.5 h-3.5" />
@@ -195,7 +195,7 @@ export function VAPICallButton({
         {state === "triggered" && !compact && (
           <motion.p
             initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="text-[10px] text-green-500 pl-1"
+            className="text-[10px] text-emerald-500 pl-1"
           >
             VAPI call initiated via Make.com ✓
           </motion.p>

@@ -8,7 +8,6 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Progress } from "@/components/ui/progress"
 import { RiskBadge } from "@/components/shared/RiskBadge"
 import { useStore } from "@/store/useStore"
 import {
@@ -20,28 +19,11 @@ import { formatDate } from "@/lib/utils"
 import { isDemoMode, demoGet, demoCallLogs, onSync } from "@/lib/demoStore"
 import { triggerAlert, sendSMS } from "@/lib/makecom"
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts"
-import gsap from "gsap"
-import { useGSAP } from "@gsap/react"
-
-// ─── Animated Counter ────────────────────────────────────────────────────────
-function AnimatedCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const el  = useRef<HTMLSpanElement>(null)
-  const obj = useRef({ n: 0 })
-  useGSAP(() => {
-    gsap.to(obj.current, {
-      n: to,
-      duration: 1.8,
-      ease: "power3.out",
-      onUpdate: () => {
-        if (el.current) el.current.textContent = Math.round(obj.current.n) + suffix
-      },
-    })
-  }, [to])
-  return <span ref={el}>0{suffix}</span>
-}
+import { PageHero, StatCard, ActionTile, CountUp, riseGroup, rise } from "@/components/dashboard/kit"
+import { CHART_COLORS, CHART_TOOLTIP } from "@/lib/theme"
 
 // ─── Constants ───────────────────────────────────────────────────────────────
-const COLORS = ["#f97316", "#3b82f6", "#22c55e", "#eab308", "#ef4444", "#8b5cf6"]
+const COLORS = CHART_COLORS
 
 // ── Omnidim ASHA widget loader ────────────────────────────────────────────────
 function useOmnidimAshaWidget() {
@@ -92,29 +74,18 @@ const MOCK_STATS = {
 
 const MOCK_IMPACT = {
   impact_score: 847,
-  badges: ["First Diagnosis 🎉", "10 Patients 👥", "ASHA Champion 🏆", "Disease Detective 🔍"],
+  badges: ["First diagnosis", "10 patients", "ASHA champion", "Disease detective"],
   summary: "Outstanding community health work",
 }
 
 const QUICK = [
-  { label: "Diagnose Patient", icon: Mic,         href: "/asha/diagnose", gradient: "from-brand-600 to-orange-500" },
-  { label: "Add Patient",      icon: Users,        href: "/asha/patients", gradient: "from-blue-600 to-blue-400" },
-  { label: "Disease Map",      icon: Map,          href: "/asha/heatmap",  gradient: "from-purple-600 to-purple-400" },
-  { label: "My Tasks",         icon: CheckSquare,  href: "/asha/tasks",    gradient: "from-green-600 to-emerald-400" },
+  { label: "Start a voice diagnosis", sub: "Speak in Hindi or English", icon: Mic,        href: "/asha/diagnose" },
+  { label: "Add a patient",           sub: "Register a new household", icon: Users,       href: "/asha/patients" },
+  { label: "Disease map",             sub: "Cases around your villages", icon: Map,       href: "/asha/heatmap" },
+  { label: "Today's tasks",           sub: "Visits and follow-ups",     icon: CheckSquare, href: "/asha/tasks" },
 ]
 
-// ─── Animation variants ───────────────────────────────────────────────────────
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-}
-
-const fadeUp = {
-  hidden:  { opacity: 0, y: 22 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-}
-
-// ─── Glass card primitive ─────────────────────────────────────────────────────
+// ─── Card primitive ─────────────────────────────────────────────────────
 function GlassCard({
   children,
   className = "",
@@ -125,14 +96,14 @@ function GlassCard({
   glow?: "red" | "yellow" | "emerald" | "blue"
 }) {
   const glowMap = {
-    red:     "shadow-[0_0_40px_-12px_rgba(239,68,68,0.35)] border-red-500/20",
-    yellow:  "shadow-[0_0_40px_-12px_rgba(234,179,8,0.3)]  border-yellow-500/20",
-    emerald: "shadow-[0_0_40px_-12px_rgba(16,185,129,0.25)] border-emerald-500/20",
-    blue:    "shadow-[0_0_40px_-12px_rgba(59,130,246,0.25)] border-blue-500/20",
+    red:     "ring-1 ring-red-200",
+    yellow:  "",
+    emerald: "",
+    blue:    "",
   }
   return (
     <div
-      className={`rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/[0.07] ${
+      className={`rounded-[24px] bg-white border border-line shadow-soft ${
         glow ? glowMap[glow] : ""
       } ${className}`}
     >
@@ -152,7 +123,7 @@ function ImpactRing({ score, max = 1000 }: { score: number; max?: number }) {
   return (
     <svg width={140} height={140} className="block mx-auto -rotate-90">
       {/* Track */}
-      <circle cx={70} cy={70} r={radius} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={10} />
+      <circle cx={70} cy={70} r={radius} fill="none" stroke="#EEF2F1" strokeWidth={10} />
       {/* Progress */}
       <circle
         cx={70} cy={70} r={radius}
@@ -166,8 +137,8 @@ function ImpactRing({ score, max = 1000 }: { score: number; max?: number }) {
       />
       <defs>
         <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%"   stopColor="#f97316" />
-          <stop offset="100%" stopColor="#eab308" />
+          <stop offset="0%"   stopColor="#FB7A45" />
+          <stop offset="100%" stopColor="#D9431A" />
         </linearGradient>
       </defs>
     </svg>
@@ -249,27 +220,15 @@ export default function AshaDashboard() {
   }
 
   const statCards = [
-    { label: "My Patients",     value: patients.length,                          icon: Users,        color: "text-blue-400",   glow: "rgba(59,130,246,0.25)",   iconBg: "bg-blue-500/15" },
-    { label: "High Risk",       value: highRisk.length,                          icon: AlertTriangle,color: "text-red-400",    glow: "rgba(239,68,68,0.25)",    iconBg: "bg-red-500/15" },
-    { label: "Diagnoses Today", value: (stats?.diagnoses_today as number) ?? 0,  icon: Mic,          color: "text-brand-400",  glow: "rgba(249,115,22,0.25)",   iconBg: "bg-brand-500/15" },
-    { label: "Impact Score",    value: Math.round(impactScore),                  icon: Trophy,       color: "text-yellow-400", glow: "rgba(234,179,8,0.25)",    iconBg: "bg-yellow-500/15" },
+    { label: "My patients",     value: patients.length,                         icon: Users,         tone: "role" as const,    onClick: () => navigate("/asha/patients") },
+    { label: "High risk",       value: highRisk.length,                         icon: AlertTriangle, tone: "risk" as const,    onClick: () => navigate("/asha/patients") },
+    { label: "Diagnoses today", value: (stats?.diagnoses_today as number) ?? 0, icon: Mic,           tone: "neutral" as const, onClick: () => navigate("/asha/diagnose") },
+    { label: "Impact score",    value: Math.round(impactScore),                 icon: Trophy,        tone: "neutral" as const },
   ]
 
   return (
-    <div
-      className="min-h-screen relative"
-      style={{ background: "#080810" }}
-    >
-      {/* Orange glow blob top-right */}
-      <div
-        className="pointer-events-none fixed top-0 right-0 w-[520px] h-[420px] opacity-30"
-        style={{
-          background: "radial-gradient(ellipse at top right, rgba(249,115,22,0.45) 0%, transparent 70%)",
-          filter: "blur(60px)",
-        }}
-      />
-
-      <div className="relative z-10 p-6 max-w-6xl mx-auto space-y-6">
+    <div className="relative">
+      <div className="relative z-10 mx-auto max-w-6xl space-y-6 p-4 sm:p-6 lg:p-8">
 
         {/* Toast */}
         <AnimatePresence>
@@ -279,122 +238,62 @@ export default function AshaDashboard() {
               initial={{ opacity: 0, y: -16, scale: 0.96 }}
               animate={{ opacity: 1, y: 0,   scale: 1 }}
               exit={{   opacity: 0, y: -8,   scale: 0.96 }}
-              className="fixed top-5 right-5 z-50 flex items-center gap-2.5 bg-emerald-950/80 backdrop-blur-xl border border-emerald-500/30 text-emerald-300 text-sm px-5 py-3 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+              className="fixed top-5 right-5 z-50 flex items-center gap-2.5 bg-white/95 backdrop-blur-xl border border-emerald-200 text-emerald-800 text-sm px-5 py-3 rounded-2xl shadow-lift"
             >
-              <span className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-xs font-bold">✓</span>
+              <span className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-600 text-xs font-bold">✓</span>
               {toast}
             </motion.div>
           )}
         </AnimatePresence>
 
-        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
+        <motion.div variants={riseGroup} initial="hidden" animate="visible" className="space-y-6">
 
           {/* ── Header ──────────────────────────────────────────────────────── */}
-          <motion.div variants={fadeUp}>
-            <GlassCard className="p-6">
-              <div className="flex items-start justify-between gap-4 flex-wrap">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-400 bg-brand-500/10 border border-brand-500/20 px-2.5 py-1 rounded-full">
-                      <Heart className="w-3 h-3" /> Community Health Worker
-                    </span>
-                  </div>
-                  <h1 className="text-3xl font-extrabold text-white mt-2">
-                    Namaste,{" "}
-                    <span
-                      style={{
-                        background: "linear-gradient(135deg, #f97316 0%, #eab308 50%, #fb923c 100%)",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                        backgroundClip: "text",
-                      }}
-                    >
-                      {user?.name?.split(" ")[0] ?? "ASHA"}
-                    </span>
-                  </h1>
-                  <p className="text-sm text-white/40 mt-1.5 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5" />
-                    {formatDate(new Date())}
-                    <span className="text-white/20">·</span>
-                    Serving with care today
-                  </p>
-                </div>
-                <div className="shrink-0">
-                  <Button
-                    onClick={() => { setCallOpen(true); openOmnidimWidget() }}
-                    className="bg-green-600 hover:bg-green-700 text-white gap-2 font-medium px-4"
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                    AI Call
-                    {callOpen && <span className="text-[10px] opacity-70 ml-1">Active</span>}
-                  </Button>
-                </div>
-              </div>
-            </GlassCard>
-          </motion.div>
+          <PageHero
+            eyebrow={<><Heart className="h-3.5 w-3.5" /> ASHA worker · <span lang="hi" className="font-devanagari">आशा</span></>}
+            title="Namaste,"
+            highlight={user?.name?.split(" ")[0] ?? "ASHA"}
+            sub={<><Clock className="h-3.5 w-3.5" />{formatDate(new Date())}<span className="text-ink-4">·</span>{highRisk.length > 0 ? `${highRisk.length} patients need you first today` : "Everyone on your list is stable"}</>}
+            actions={
+              <button
+                onClick={() => { setCallOpen(true); openOmnidimWidget() }}
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-line-strong bg-white px-4 text-[14px] font-semibold text-ink shadow-soft transition-colors hover:bg-surface-2"
+              >
+                <Phone className="h-4 w-4 text-role-600" />
+                AI call
+                {callOpen && <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">LIVE</span>}
+              </button>
+            }
+          />
 
           {/* ── Stats ───────────────────────────────────────────────────────── */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <motion.div variants={riseGroup} className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {loading
               ? Array.from({ length: 4 }).map((_, i) => (
-                  <Skeleton key={i} className="h-32 rounded-2xl bg-white/[0.04]" />
+                  <Skeleton key={i} className="h-[158px] rounded-[22px] bg-surface-2" />
                 ))
-              : statCards.map((s, i) => {
-                  const Icon = s.icon
-                  return (
-                    <motion.div key={s.label} variants={fadeUp} custom={i}>
-                      <div
-                        className="rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/[0.07] p-5 transition-all duration-300 hover:bg-white/[0.07] hover:-translate-y-0.5 cursor-default"
-                        style={{ boxShadow: `0 0 32px -10px ${s.glow}` }}
-                      >
-                        <div className={`w-10 h-10 rounded-xl ${s.iconBg} flex items-center justify-center mb-4`}>
-                          <Icon className={`w-5 h-5 ${s.color}`} />
-                        </div>
-                        <p className={`text-3xl font-extrabold ${s.color}`}>
-                          <AnimatedCounter to={s.value} />
-                        </p>
-                        <p className="text-xs text-white/40 mt-1.5 font-medium">{s.label}</p>
-                      </div>
-                    </motion.div>
-                  )
-                })}
-          </div>
+              : statCards.map((s) => (
+                  <StatCard key={s.label} label={s.label} value={s.value} icon={s.icon} tone={s.tone} onClick={s.onClick} />
+                ))}
+          </motion.div>
 
           {/* ── Quick Actions ────────────────────────────────────────────────── */}
-          <motion.div variants={fadeUp}>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {QUICK.map((q) => {
-                const Icon = q.icon
-                return (
-                  <motion.button
-                    key={q.href}
-                    whileHover={{ scale: 1.03, y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                    onClick={() => navigate(q.href)}
-                    className={`h-24 flex flex-col items-center justify-center gap-2.5 rounded-2xl text-white font-semibold text-sm
-                      bg-gradient-to-br ${q.gradient}
-                      shadow-[0_4px_24px_rgba(0,0,0,0.4)]
-                      hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)]
-                      transition-shadow duration-300 cursor-pointer border-0 outline-none`}
-                  >
-                    <Icon className="w-7 h-7 opacity-90" />
-                    {q.label}
-                  </motion.button>
-                )
-              })}
-            </div>
+          <motion.div variants={riseGroup} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {QUICK.map((q, i) => (
+              <ActionTile key={q.href} label={q.label} sub={q.sub} icon={q.icon} primary={i === 0} onClick={() => navigate(q.href)} />
+            ))}
           </motion.div>
 
           {/* ── Charts + Impact ──────────────────────────────────────────────── */}
           <div className="grid lg:grid-cols-3 gap-4">
 
             {/* Disease distribution */}
-            <motion.div variants={fadeUp} className="lg:col-span-2">
+            <motion.div variants={rise} className="lg:col-span-2">
               <GlassCard className="p-6 h-full">
-                <p className="text-sm font-semibold text-white mb-5 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-brand-500 animate-pulse" />
-                  Disease Distribution
+                <p className="text-sm font-semibold text-ink mb-5 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-role-500" />
+                  Cases by condition
+                  
                 </p>
                 {diseaseDistrib.length > 0 ? (
                   <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -413,20 +312,10 @@ export default function AshaDashboard() {
                               <Cell
                                 key={i}
                                 fill={COLORS[i % COLORS.length]}
-                                opacity={0.9}
-                              />
+                                />
                             ))}
                           </Pie>
-                          <Tooltip
-                            contentStyle={{
-                              background: "rgba(15,15,20,0.92)",
-                              backdropFilter: "blur(12px)",
-                              border: "1px solid rgba(255,255,255,0.08)",
-                              borderRadius: 12,
-                              fontSize: 12,
-                              color: "#fff",
-                            }}
-                          />
+                          <Tooltip {...CHART_TOOLTIP} />
                         </PieChart>
                       </ResponsiveContainer>
                     </div>
@@ -437,19 +326,19 @@ export default function AshaDashboard() {
                         return (
                           <div key={d.name} className="space-y-1">
                             <div className="flex items-center justify-between text-xs">
-                              <span className="flex items-center gap-2 text-white/60">
+                              <span className="flex items-center gap-2 text-ink-2">
                                 <span
                                   className="w-2 h-2 rounded-full shrink-0"
                                   style={{ background: COLORS[i % COLORS.length] }}
                                 />
                                 {d.name}
                               </span>
-                              <span className="font-semibold text-white/80">{d.value}</span>
+                              <span className="num font-semibold text-ink">{d.value}</span>
                             </div>
-                            <div className="h-1 rounded-full bg-white/[0.05] overflow-hidden">
+                            <div className="h-1.5 rounded-full bg-surface-2 overflow-hidden">
                               <div
                                 className="h-full rounded-full transition-all duration-700"
-                                style={{ width: `${pct}%`, background: COLORS[i % COLORS.length], opacity: 0.7 }}
+                                style={{ width: `${pct}%`, background: COLORS[i % COLORS.length] }}
                               />
                             </div>
                           </div>
@@ -458,7 +347,7 @@ export default function AshaDashboard() {
                     </div>
                   </div>
                 ) : (
-                  <div className="h-44 flex flex-col items-center justify-center gap-2 text-white/25">
+                  <div className="h-44 flex flex-col items-center justify-center gap-2 text-ink-4">
                     <ClipboardList className="w-8 h-8" />
                     <p className="text-sm">No diagnosis data yet</p>
                   </div>
@@ -467,35 +356,35 @@ export default function AshaDashboard() {
             </motion.div>
 
             {/* Impact Score */}
-            <motion.div variants={fadeUp}>
+            <motion.div variants={rise}>
               <GlassCard className="p-6 h-full" glow="yellow">
-                <p className="text-sm font-semibold text-white mb-1 flex items-center gap-2">
-                  <Star className="w-4 h-4 text-yellow-400" />
-                  Impact Score
+                <p className="text-sm font-semibold text-ink mb-1 flex items-center gap-2">
+                  <Star className="w-4 h-4 text-role-600" />
+                  Impact score
                 </p>
-                <p className="text-xs text-white/35 mb-4">Community Health Points</p>
+                <p className="text-xs text-ink-3 mb-4">Community health points</p>
 
                 {/* SVG ring */}
                 <div className="relative flex items-center justify-center mb-2">
                   <ImpactRing score={impactScore} />
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <p className="text-3xl font-extrabold text-yellow-400 leading-none">
-                      <AnimatedCounter to={Math.round(impactScore)} />
+                    <p className="font-display text-[34px] font-semibold tracking-[-0.03em] text-ink leading-none">
+                      <CountUp to={Math.round(impactScore)} />
                     </p>
-                    <p className="text-[10px] text-white/30 mt-1">/ 1000</p>
+                    <p className="text-[10px] text-ink-3 mt-1">/ 1000</p>
                   </div>
                 </div>
 
                 {/* Level progress */}
                 <div className="mt-3 mb-4">
-                  <div className="flex justify-between text-[10px] text-white/35 mb-1.5">
+                  <div className="flex justify-between text-[10px] text-ink-3 mb-1.5">
                     <span>Next level</span>
                     <span>{Math.round(impactScore % 100)}/100 pts</span>
                   </div>
-                  <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                  <div className="h-1.5 rounded-full bg-surface-2 overflow-hidden">
                     <motion.div
                       className="h-full rounded-full"
-                      style={{ background: "linear-gradient(90deg, #f97316, #eab308)" }}
+                      style={{ background: "linear-gradient(90deg, #FB7A45, #D9431A)" }}
                       initial={{ width: 0 }}
                       animate={{ width: `${impactScore % 100}%` }}
                       transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
@@ -505,15 +394,15 @@ export default function AshaDashboard() {
 
                 {/* Badges */}
                 <div>
-                  <p className="text-[10px] text-white/30 mb-2 uppercase tracking-wide">Badges</p>
+                  <p className="eyebrow mb-2">Badges</p>
                   <div className="flex flex-wrap gap-1.5">
                     {(impact?.badges?.length
                       ? impact.badges
-                      : ["First Diagnosis 🎉", "10 Patients 👥", "ASHA Champion 🏆"]
+                      : ["First diagnosis", "10 patients", "ASHA champion"]
                     ).map((b) => (
                       <span
                         key={b}
-                        className="text-[10px] font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 px-2 py-0.5 rounded-full whitespace-nowrap"
+                        className="text-[11px] font-semibold bg-role-50 text-role-700 ring-1 ring-inset ring-role-200 px-2.5 py-1 rounded-full whitespace-nowrap"
                       >
                         {b}
                       </span>
@@ -526,26 +415,26 @@ export default function AshaDashboard() {
 
           {/* ── High-Risk Patients ───────────────────────────────────────────── */}
           {highRisk.length > 0 && (
-            <motion.div variants={fadeUp}>
+            <motion.div variants={rise}>
               <GlassCard glow="red" className="overflow-hidden">
                 {/* Card header */}
                 <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-red-500/10">
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-xl bg-red-500/15 flex items-center justify-center">
-                      <Zap className="w-4 h-4 text-red-400" />
+                      <Zap className="w-4 h-4 text-red-600" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-white">Immediate Attention Required</p>
-                      <p className="text-xs text-red-400/70">{highRisk.length} patients at high risk</p>
+                      <p className="text-sm font-semibold text-ink">Needs attention first</p>
+                      <p className="text-xs text-red-700">{highRisk.length} patients at high risk</p>
                     </div>
                   </div>
                   <Button
                     size="sm"
                     variant="outline"
-                    className="border-red-500/25 text-red-400 hover:bg-red-500/10 hover:border-red-500/40 gap-1.5 text-xs h-8 rounded-xl"
+                    className="border-red-500/25 text-red-600 hover:bg-red-500/10 hover:border-red-500/40 gap-1.5 text-xs h-8 rounded-xl"
                     onClick={() => highRisk.forEach(p => handleSendAlert(p))}
                   >
-                    <Bell className="w-3 h-3" /> Alert All
+                    <Bell className="w-3 h-3" /> Alert all
                   </Button>
                 </div>
 
@@ -564,12 +453,12 @@ export default function AshaDashboard() {
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         {/* Avatar */}
-                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-red-500/30 to-orange-500/20 flex items-center justify-center shrink-0 text-sm font-bold text-white/70">
+                        <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center shrink-0 text-sm font-bold text-red-700">
                           {p.name?.charAt(0) ?? "?"}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-white truncate">{p.name}</p>
-                          <p className="text-xs text-white/40 flex items-center gap-1 mt-0.5">
+                          <p className="text-sm font-semibold text-ink truncate">{p.name}</p>
+                          <p className="text-xs text-ink-3 flex items-center gap-1 mt-0.5">
                             <MapPin className="w-2.5 h-2.5 shrink-0" />
                             {p.age}y · {p.village ?? "—"} · {p.diagnosis ?? "—"}
                           </p>
@@ -581,7 +470,7 @@ export default function AshaDashboard() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="h-7 px-2 text-xs text-blue-400 hover:bg-blue-500/10 gap-1 rounded-lg"
+                          className="h-7 px-2 text-xs text-cobalt-600 hover:bg-cobalt-50 gap-1 rounded-lg"
                           onClick={() => handleSendSMS(p)}
                         >
                           <Send className="w-3 h-3" /> SMS
@@ -589,7 +478,7 @@ export default function AshaDashboard() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="h-7 px-2 text-xs text-red-400 hover:bg-red-500/10 gap-1 rounded-lg disabled:opacity-40"
+                          className="h-7 px-2 text-xs text-red-600 hover:bg-red-500/10 gap-1 rounded-lg disabled:opacity-40"
                           onClick={() => handleSendAlert(p)}
                           disabled={alerting[p.id]}
                         >
@@ -598,8 +487,7 @@ export default function AshaDashboard() {
                         </Button>
                         <Button
                           size="sm"
-                          className="h-7 text-xs rounded-lg"
-                          style={{ background: "linear-gradient(135deg,#ea580c,#f97316)" }}
+                          className="h-7 text-xs rounded-lg bg-role-600 text-white hover:bg-role-700"
                           onClick={() => navigate("/asha/diagnose")}
                         >
                           Diagnose
@@ -613,23 +501,23 @@ export default function AshaDashboard() {
           )}
 
           {/* ── Health Call Logs ─────────────────────────────────────────────── */}
-          <motion.div variants={fadeUp}>
+          <motion.div variants={rise}>
             <GlassCard glow="emerald">
               {/* Header */}
-              <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-white/[0.05]">
+              <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-line">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-xl bg-emerald-500/15 flex items-center justify-center">
-                    <UserCheck className="w-4 h-4 text-emerald-400" />
+                    <UserCheck className="w-4 h-4 text-emerald-600" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white">Health Call Activity</p>
-                    <p className="text-xs text-white/35">{callLogs.length} call{callLogs.length !== 1 ? "s" : ""} logged</p>
+                    <p className="text-sm font-semibold text-ink">Health call activity</p>
+                    <p className="text-xs text-ink-3">{callLogs.length} call{callLogs.length !== 1 ? "s" : ""} logged</p>
                   </div>
                 </div>
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="h-8 px-3 text-xs text-white/40 hover:text-white gap-1.5 rounded-xl"
+                  className="h-8 px-3 text-xs text-ink-3 hover:text-ink gap-1.5 rounded-xl"
                   onClick={() => navigate("/asha/patients")}
                 >
                   Call a patient
@@ -642,17 +530,17 @@ export default function AshaDashboard() {
                     <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/15 flex items-center justify-center">
                       <Heart className="w-7 h-7 text-emerald-500/40" />
                     </div>
-                    <p className="text-sm font-medium text-white/50">No health calls yet</p>
-                    <p className="text-xs text-white/25 max-w-xs leading-relaxed">
+                    <p className="text-sm font-medium text-ink-3">No health calls yet</p>
+                    <p className="text-xs text-ink-4 max-w-xs leading-relaxed">
                       When you call a patient via AI, or a patient calls the health line, their updates appear here.
                     </p>
                     <Button
                       size="sm"
                       className="mt-2 gap-1.5 text-xs rounded-xl"
-                      style={{ background: "rgba(16,185,129,0.7)" }}
+                      
                       onClick={() => navigate("/asha/patients")}
                     >
-                      <UserCheck className="w-3.5 h-3.5" /> Go to Patients
+                      <UserCheck className="w-3.5 h-3.5" /> Go to patients
                     </Button>
                   </div>
                 ) : (
@@ -685,15 +573,15 @@ export default function AshaDashboard() {
                           className={`flex items-start gap-3 p-3.5 rounded-xl border transition-colors ${
                             isUrgent
                               ? "bg-amber-500/[0.07] border-amber-500/20"
-                              : "bg-white/[0.025] border-white/[0.04] hover:bg-white/[0.05]"
+                              : "bg-surface-2/60 border-line hover:bg-surface-2"
                           }`}
                         >
                           {/* Direction icon */}
                           <div
                             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
                               isInbound
-                                ? "bg-blue-500/15 text-blue-400"
-                                : "bg-emerald-500/15 text-emerald-400"
+                                ? "bg-cobalt-50 text-cobalt-600"
+                                : "bg-emerald-500/15 text-emerald-600"
                             }`}
                           >
                             {isInbound
@@ -705,36 +593,36 @@ export default function AshaDashboard() {
                           {/* Content */}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <p className="text-sm font-semibold text-white truncate">
+                              <p className="text-sm font-semibold text-ink truncate">
                                 {log.patient_name || log.patient_phone}
                               </p>
                               <span
                                 className={`inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${
                                   log.call_type === "emergency"
-                                    ? "bg-red-500/15 text-red-400"
-                                    : "bg-white/[0.07] text-white/40"
+                                    ? "bg-red-500/15 text-red-600"
+                                    : "bg-surface-3 text-ink-3"
                                 }`}
                               >
                                 <TypeIcon className="w-2.5 h-2.5" />
                                 {typeLabel[log.call_type] ?? log.call_type}
                               </span>
                               {log.visit_requested && (
-                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/20">
+                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 border border-amber-500/20">
                                   VISIT REQUEST
                                 </span>
                               )}
                             </div>
 
                             {(log.health_update || log.symptoms) && (
-                              <p className="text-xs text-white/40 mt-0.5 line-clamp-2">
+                              <p className="text-xs text-ink-3 mt-0.5 line-clamp-2">
                                 {log.health_update || log.symptoms}
                               </p>
                             )}
 
-                            <p className="text-[10px] text-white/25 mt-1 flex items-center gap-1">
+                            <p className="text-[10px] text-ink-4 mt-1 flex items-center gap-1">
                               <Clock className="w-2.5 h-2.5" />
                               {log.created_at ? formatDate(log.created_at) : "—"}
-                              <span className="text-white/15">·</span>
+                              <span className="text-ink-4">·</span>
                               {isInbound ? "Patient called in" : "You called out"}
                             </p>
                           </div>
@@ -743,7 +631,7 @@ export default function AshaDashboard() {
                     })}
 
                     {callLogs.length > 8 && (
-                      <p className="text-xs text-white/25 text-center pt-2">
+                      <p className="text-xs text-ink-4 text-center pt-2">
                         + {callLogs.length - 8} more entries
                       </p>
                     )}

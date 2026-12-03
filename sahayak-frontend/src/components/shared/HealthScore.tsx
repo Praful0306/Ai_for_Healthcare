@@ -9,10 +9,10 @@ interface HealthScoreProps {
 }
 
 function scoreColor(score: number) {
-  if (score >= 80) return "#22c55e"
-  if (score >= 60) return "#eab308"
-  if (score >= 40) return "#f97316"
-  return "#ef4444"
+  if (score >= 80) return "#16A34A"
+  if (score >= 60) return "#D97706"
+  if (score >= 40) return "#F05A26"
+  return "#DC2626"
 }
 
 function scoreLabel(score: number) {
@@ -47,7 +47,7 @@ export function HealthScore({ score, size = 120, className }: HealthScoreProps) 
         {/* Track */}
         <circle
           cx={size / 2} cy={size / 2} r={radius}
-          fill="none" stroke="#2a2a35" strokeWidth={8}
+          fill="none" stroke="#E1E7E5" strokeWidth={8}
         />
         {/* Progress */}
         <motion.circle

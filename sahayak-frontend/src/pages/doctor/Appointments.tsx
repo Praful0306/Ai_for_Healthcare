@@ -113,11 +113,11 @@ function AddModal({ doctorId, onClose, onSaved }: AddModalProps) {
               <Plus className="w-4 h-4 text-brand-400" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">Add Priority Appointment</p>
-              <p className="text-[11px] text-gray-500">Blocks the slot — AI agent cannot book it</p>
+              <p className="text-sm font-semibold text-ink">Add Priority Appointment</p>
+              <p className="text-[11px] text-ink-3">Blocks the slot — AI agent cannot book it</p>
             </div>
           </div>
-          <button onClick={onClose} className="text-gray-500 hover:text-white transition-colors">
+          <button onClick={onClose} className="text-ink-3 hover:text-ink transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -125,30 +125,30 @@ function AddModal({ doctorId, onClose, onSaved }: AddModalProps) {
         <div className="p-5 space-y-4">
           {/* Patient name */}
           <div className="space-y-1.5">
-            <Label className="text-xs text-gray-500 uppercase tracking-wider">Patient Name *</Label>
+            <Label className="text-xs text-ink-3 uppercase tracking-wider">Patient Name *</Label>
             <Input value={name} onChange={e => setName(e.target.value)}
               placeholder="e.g. Priya Sharma"
-              className="bg-[#1a1a22] border-[#2a2a35] text-white placeholder:text-gray-600 rounded-xl h-10" />
+              className="bg-surface border-line text-ink placeholder:text-ink-3 rounded-xl h-10" />
           </div>
 
           {/* Phone */}
           <div className="space-y-1.5">
-            <Label className="text-xs text-gray-500 uppercase tracking-wider">Phone (optional)</Label>
+            <Label className="text-xs text-ink-3 uppercase tracking-wider">Phone (optional)</Label>
             <Input value={phone} onChange={e => setPhone(e.target.value)}
               placeholder="+91 98765 43210" type="tel"
-              className="bg-[#1a1a22] border-[#2a2a35] text-white placeholder:text-gray-600 rounded-xl h-10" />
+              className="bg-surface border-line text-ink placeholder:text-ink-3 rounded-xl h-10" />
           </div>
 
           {/* Date */}
           <div className="space-y-1.5">
-            <Label className="text-xs text-gray-500 uppercase tracking-wider">Date *</Label>
+            <Label className="text-xs text-ink-3 uppercase tracking-wider">Date *</Label>
             <div className="flex gap-2">
               {[today(), tomorrow()].map(d => (
                 <button key={d} onClick={() => setDate(d)}
                   className={cn("flex-1 h-10 rounded-xl border text-sm font-medium transition-all",
                     date === d
                       ? "bg-brand-500/20 border-brand-500/40 text-brand-300"
-                      : "border-[#2a2a35] bg-[#1a1a22] text-gray-500 hover:text-gray-300"
+                      : "border-line bg-surface text-ink-3 hover:text-ink-2"
                   )}>
                   {d === today() ? "Today" : "Tomorrow"}
                 </button>
@@ -158,9 +158,9 @@ function AddModal({ doctorId, onClose, onSaved }: AddModalProps) {
 
           {/* Time slot */}
           <div className="space-y-1.5">
-            <Label className="text-xs text-gray-500 uppercase tracking-wider">Time Slot *</Label>
+            <Label className="text-xs text-ink-3 uppercase tracking-wider">Time Slot *</Label>
             {loadingSlots ? (
-              <div className="flex items-center gap-2 text-xs text-gray-500 py-2">
+              <div className="flex items-center gap-2 text-xs text-ink-3 py-2">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" /> Loading slots…
               </div>
             ) : slots.length === 0 ? (
@@ -172,7 +172,7 @@ function AddModal({ doctorId, onClose, onSaved }: AddModalProps) {
                     className={cn("px-3 h-9 rounded-xl border text-sm font-medium transition-all",
                       slot === s
                         ? "bg-brand-500/20 border-brand-500/40 text-brand-300"
-                        : "border-[#2a2a35] bg-[#1a1a22] text-gray-400 hover:text-gray-200"
+                        : "border-line bg-surface text-ink-3 hover:text-ink"
                     )}>
                     {s}
                   </button>
@@ -183,16 +183,16 @@ function AddModal({ doctorId, onClose, onSaved }: AddModalProps) {
 
           {/* Reason */}
           <div className="space-y-1.5">
-            <Label className="text-xs text-gray-500 uppercase tracking-wider">Reason (optional)</Label>
+            <Label className="text-xs text-ink-3 uppercase tracking-wider">Reason (optional)</Label>
             <Input value={reason} onChange={e => setReason(e.target.value)}
               placeholder="e.g. Emergency follow-up, post-surgery check"
-              className="bg-[#1a1a22] border-[#2a2a35] text-white placeholder:text-gray-600 rounded-xl h-10" />
+              className="bg-surface border-line text-ink placeholder:text-ink-3 rounded-xl h-10" />
           </div>
 
           {/* Priority note */}
           <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-500/5 border border-amber-500/20">
             <Shield className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-ink-3">
               This is a <span className="text-amber-400 font-semibold">priority appointment</span>.
               The AI booking agent will not assign this slot to anyone else.
             </p>
@@ -201,7 +201,7 @@ function AddModal({ doctorId, onClose, onSaved }: AddModalProps) {
           {/* Actions */}
           <div className="flex gap-2 pt-1">
             <Button variant="outline" onClick={onClose}
-              className="flex-1 border-white/10 text-gray-400 hover:text-white rounded-xl h-10">
+              className="flex-1 border-white/10 text-ink-3 hover:text-ink rounded-xl h-10">
               Cancel
             </Button>
             <Button onClick={handleSave} disabled={saving}
@@ -223,25 +223,25 @@ function ApptRow({ a, i }: { a: AppointmentItem; i: number }) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: i * 0.05 }}
-      className="flex items-center gap-4 p-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] transition-colors"
+      className="flex items-center gap-4 p-4 rounded-2xl border border-line bg-surface-2/60 hover:bg-surface-2 transition-colors"
     >
       <div className={cn(
         "w-10 h-10 rounded-xl flex items-center justify-center shrink-0",
         a.is_manual ? "bg-amber-500/15" : "bg-brand-500/15"
       )}>
-        <User className={cn("w-5 h-5", a.is_manual ? "text-amber-400" : "text-brand-400")} />
+        <User className={cn("w-5 h-5", a.is_manual ? "text-amber-700" : "text-brand-600")} />
       </div>
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
-          <p className="text-sm font-semibold text-white truncate">{a.patient_name || "Unknown"}</p>
+          <p className="text-sm font-semibold text-ink truncate">{a.patient_name || "Unknown"}</p>
           {a.is_manual && (
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25 shrink-0">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 border border-amber-500/25 shrink-0">
               PRIORITY
             </span>
           )}
         </div>
-        <div className="flex items-center gap-3 mt-0.5 text-xs text-gray-500 flex-wrap">
+        <div className="flex items-center gap-3 mt-0.5 text-xs text-ink-3 flex-wrap">
           <span className="flex items-center gap-1">
             <Calendar className="w-3 h-3" />
             {a.is_today ? "Today" : fmtDate(a.date)}
@@ -256,8 +256,8 @@ function ApptRow({ a, i }: { a: AppointmentItem; i: number }) {
       <Badge className={cn(
         "shrink-0 text-xs",
         a.status === "confirmed"
-          ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/25"
-          : "bg-gray-500/10 text-gray-400 border-gray-500/20"
+          ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/25"
+          : "bg-surface-2 text-ink-3 border-line"
       )}>
         {a.status}
       </Badge>
@@ -318,12 +318,12 @@ export default function Appointments() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white">Appointments</h2>
-          <p className="text-gray-500 text-sm mt-0.5">Today & upcoming consultations</p>
+          <h2 className="text-2xl font-bold text-ink">Appointments</h2>
+          <p className="text-ink-3 text-sm mt-0.5">Today & upcoming consultations</p>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={fetchAppts}
-            className="w-9 h-9 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+            className="w-9 h-9 rounded-xl border border-line bg-surface-2/60 flex items-center justify-center text-ink-3 hover:text-ink transition-colors">
             <RefreshCw className="w-4 h-4" />
           </button>
           {doctorId && (
@@ -337,13 +337,13 @@ export default function Appointments() {
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="w-7 h-7 animate-spin text-brand-400" />
+          <Loader2 className="w-7 h-7 animate-spin text-brand-600" />
         </div>
       ) : appts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/10 bg-[#0f0f16] p-10 text-center">
-          <Calendar className="w-10 h-10 text-gray-700 mx-auto mb-3" />
-          <p className="text-gray-400 font-medium">No appointments scheduled</p>
-          <p className="text-gray-600 text-sm mt-1">Appointments booked by patients or manually added will appear here.</p>
+        <div className="rounded-2xl border border-dashed border-line bg-[#0f0f16] p-10 text-center">
+          <Calendar className="w-10 h-10 text-ink-4 mx-auto mb-3" />
+          <p className="text-ink-3 font-medium">No appointments scheduled</p>
+          <p className="text-ink-3 text-sm mt-1">Appointments booked by patients or manually added will appear here.</p>
           {doctorId && (
             <Button onClick={() => setShowAdd(true)} size="sm"
               className="mt-4 bg-brand-600 hover:bg-brand-700 text-white gap-2">
@@ -358,7 +358,7 @@ export default function Appointments() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 mb-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <p className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Today — {todayAppts.length} appointment{todayAppts.length !== 1 ? "s" : ""}</p>
+                <p className="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Today — {todayAppts.length} appointment{todayAppts.length !== 1 ? "s" : ""}</p>
               </div>
               {todayAppts.map((a, i) => <ApptRow key={a.id} a={a} i={i} />)}
             </div>
@@ -367,7 +367,7 @@ export default function Appointments() {
           {/* Upcoming */}
           {upcomingAppts.length > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4">Upcoming</p>
+              <p className="text-xs font-semibold text-ink-3 uppercase tracking-wider mt-4">Upcoming</p>
               {upcomingAppts.map((a, i) => <ApptRow key={a.id} a={a} i={i} />)}
             </div>
           )}

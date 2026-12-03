@@ -42,9 +42,9 @@ const ANC_VISITS = [
 ]
 
 function riskColor(r: string) {
-  if (r === "HIGH"   ) return "bg-red-500/15 text-red-400 border-red-500/30"
-  if (r === "MEDIUM" ) return "bg-yellow-500/15 text-yellow-400 border-yellow-500/30"
-  return "bg-green-500/15 text-green-400 border-green-500/30"
+  if (r === "HIGH"   ) return "bg-red-500/15 text-red-600 border-red-500/30"
+  if (r === "MEDIUM" ) return "bg-amber-500/15 text-amber-700 border-amber-500/30"
+  return "bg-emerald-500/15 text-emerald-600 border-emerald-500/30"
 }
 
 function calcEDD(lmp: string): string {
@@ -152,13 +152,13 @@ export default function MaternalHealth() {
       {/* Header */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h2 className="text-2xl font-bold text-white">Maternal Health</h2>
-          <p className="text-gray-500 mt-0.5">ANC tracking · IFA · TT immunization</p>
+          <h2 className="text-2xl font-bold text-ink">Maternal Health</h2>
+          <p className="text-ink-3 mt-0.5">ANC tracking · IFA · TT immunization</p>
         </div>
         <Button
           onClick={() => setShowModal(true)}
           className="gap-2 text-white font-semibold h-10 px-4"
-          style={{ background:"linear-gradient(135deg,#ec4899,#db2777)", boxShadow:"0 0 20px rgba(236,72,153,0.35)" }}
+          style={{ background:"linear-gradient(135deg,#F05A26,#D9431A)", boxShadow:"0 0 20px rgba(236,72,153,0.35)" }}
         >
           <Plus className="w-4 h-4" /> Register Pregnancy
         </Button>
@@ -167,14 +167,14 @@ export default function MaternalHealth() {
       {/* Summary strip */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          { label:"Total", value: mothers.length, color:"text-white" },
+          { label:"Total", value: mothers.length, color:"text-ink" },
           { label:"High Risk", value: mothers.filter(m => m.risk === "HIGH").length, color:"text-red-400" },
-          { label:"ANC Pending", value: mothers.filter(m => m.anc_done < m.anc_total).length, color:"text-yellow-400" },
+          { label:"ANC Pending", value: mothers.filter(m => m.anc_done < m.anc_total).length, color:"text-amber-400" },
         ].map(s => (
-          <Card key={s.label} className="bg-[#1a1a22] border-[#2a2a35]">
+          <Card key={s.label} className="bg-surface border-line">
             <CardContent className="p-4 text-center">
               <p className={`text-2xl font-extrabold ${s.color}`}>{s.value}</p>
-              <p className="text-xs text-gray-500 mt-1">{s.label}</p>
+              <p className="text-xs text-ink-3 mt-1">{s.label}</p>
             </CardContent>
           </Card>
         ))}
@@ -191,28 +191,28 @@ export default function MaternalHealth() {
               animate={{ opacity:1, x:0 }}
               className={`w-full text-left p-4 rounded-xl border transition-all ${
                 selected?.id === m.id
-                  ? "border-pink-500/40 bg-pink-500/5"
-                  : "border-[#2a2a35] bg-[#1a1a22] hover:border-white/15"
+                  ? "border-saffron-500/40 bg-saffron-500/5"
+                  : "border-line bg-surface hover:border-line-strong"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <p className="text-sm font-semibold text-white">{m.name}</p>
+                <p className="text-sm font-semibold text-ink">{m.name}</p>
                 <Badge className={`text-[10px] ${riskColor(m.risk)}`}>{m.risk}</Badge>
               </div>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-ink-3">
                 {weeksPregnant(m.lmp)} wks · {m.village} · EDD {formatDate(m.edd)}
               </p>
               <div className="mt-2">
-                <Progress value={(m.anc_done / m.anc_total) * 100} className="h-1.5 bg-white/10" />
-                <p className="text-[10px] text-gray-600 mt-0.5">ANC {m.anc_done}/{m.anc_total}</p>
+                <Progress value={(m.anc_done / m.anc_total) * 100} className="h-1.5 bg-surface-3" />
+                <p className="text-[10px] text-ink-3 mt-0.5">ANC {m.anc_done}/{m.anc_total}</p>
               </div>
             </motion.button>
           ))}
 
           {mothers.length === 0 && (
-            <div className="text-center py-10 text-gray-600 text-sm">
+            <div className="text-center py-10 text-ink-3 text-sm">
               No pregnancies registered yet.<br />
-              <button onClick={() => setShowModal(true)} className="text-pink-400 hover:underline mt-1">Register one</button>
+              <button onClick={() => setShowModal(true)} className="text-saffron-600 hover:underline mt-1">Register one</button>
             </div>
           )}
         </div>
@@ -221,21 +221,21 @@ export default function MaternalHealth() {
         <div className="lg:col-span-2 space-y-4">
           {selected ? (
             <>
-              <Card className="bg-[#1a1a22] border-[#2a2a35]">
+              <Card className="bg-surface border-line">
                 <CardContent className="p-5">
                   <div className="flex items-start gap-4 flex-wrap">
                     <div
                       className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
                       style={{ background:"rgba(236,72,153,0.15)", border:"1px solid rgba(236,72,153,0.25)" }}
                     >
-                      <Baby className="w-6 h-6 text-pink-400" />
+                      <Baby className="w-6 h-6 text-saffron-600" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-xl font-bold text-white">{selected.name}</h3>
-                      <p className="text-sm text-gray-400">
+                      <h3 className="text-xl font-bold text-ink">{selected.name}</h3>
+                      <p className="text-sm text-ink-3">
                         Age {selected.age} · {selected.village} · {weeksPregnant(selected.lmp)} weeks pregnant
                       </p>
-                      <p className="text-xs text-gray-500 mt-0.5">EDD {formatDate(selected.edd)}</p>
+                      <p className="text-xs text-ink-3 mt-0.5">EDD {formatDate(selected.edd)}</p>
                       <Badge className={`mt-1.5 text-xs ${riskColor(selected.risk)}`}>{selected.risk} Risk</Badge>
                     </div>
                   </div>
@@ -248,12 +248,12 @@ export default function MaternalHealth() {
                       { label:`TT ${selected.tt_doses}/2`,    done: selected.tt_doses >= 2,    icon:"💉" },
                       { label:`ANC ${selected.anc_done}/4`,   done: selected.anc_done >= 4,    icon:"📋" },
                     ].map(({label, done, icon}) => (
-                      <div key={label} className={`p-3 rounded-xl border text-center ${done ? "bg-green-500/10 border-green-500/25" : "bg-white/[0.03] border-white/10"}`}>
+                      <div key={label} className={`p-3 rounded-xl border text-center ${done ? "bg-emerald-500/10 border-emerald-500/25" : "bg-surface-2/60 border-line"}`}>
                         <span className="text-xl">{icon}</span>
-                        <p className="text-xs text-gray-400 mt-1">{label}</p>
+                        <p className="text-xs text-ink-3 mt-1">{label}</p>
                         {done
-                          ? <CheckCircle2 className="w-4 h-4 text-green-500 mx-auto mt-1" />
-                          : <AlertTriangle className="w-4 h-4 text-yellow-500 mx-auto mt-1" />
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto mt-1" />
+                          : <AlertTriangle className="w-4 h-4 text-amber-700 mx-auto mt-1" />
                         }
                       </div>
                     ))}
@@ -262,12 +262,12 @@ export default function MaternalHealth() {
               </Card>
 
               {/* ANC schedule */}
-              <Card className="bg-[#1a1a22] border-[#2a2a35]">
+              <Card className="bg-surface border-line">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-semibold text-white">ANC Visit Schedule</CardTitle>
+                  <CardTitle className="text-sm font-semibold text-ink">ANC Visit Schedule</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-[11px] text-gray-600 mb-3">Click any visit to mark it complete / undo</p>
+                  <p className="text-[11px] text-ink-3 mb-3">Click any visit to mark it complete / undo</p>
                   <div className="space-y-3">
                     {ANC_VISITS.map((v) => {
                       const isDone = selected.anc_done >= v.visit
@@ -278,34 +278,34 @@ export default function MaternalHealth() {
                           onClick={() => handleAncClick(v.visit)}
                           className={`w-full text-left p-3 rounded-xl border transition-all active:scale-[0.98] ${
                             isDone
-                              ? "bg-green-500/8 border-green-500/30 hover:bg-green-500/12"
+                              ? "bg-emerald-500/8 border-emerald-500/30 hover:bg-emerald-500/12"
                               : isNext
-                              ? "bg-pink-500/5 border-pink-500/30 hover:bg-pink-500/10"
-                              : "bg-white/[0.02] border-white/[0.08] hover:bg-white/[0.04]"
+                              ? "bg-saffron-500/5 border-saffron-500/30 hover:bg-saffron-500/10"
+                              : "bg-surface-2/60 border-line hover:bg-surface-2"
                           }`}
                         >
                           <div className="flex items-center gap-3 mb-2">
                             <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-all ${
-                              isDone ? "bg-green-500 text-white shadow-[0_0_8px_rgba(34,197,94,0.5)]" : "bg-white/10 text-gray-400"
+                              isDone ? "bg-emerald-500 text-white shadow-[0_0_8px_rgba(34,197,94,0.5)]" : "bg-surface-3 text-ink-3"
                             }`}>
                               {isDone ? "✓" : v.visit}
                             </span>
                             <div className="flex-1">
-                              <p className="text-sm font-medium text-white">Visit {v.visit}</p>
-                              <p className="text-xs text-gray-500">{v.timing}</p>
+                              <p className="text-sm font-medium text-ink">Visit {v.visit}</p>
+                              <p className="text-xs text-ink-3">{v.timing}</p>
                             </div>
                             {isNext && (
-                              <span className="text-[10px] text-pink-400 font-semibold bg-pink-500/10 px-2 py-0.5 rounded-full border border-pink-500/20">
+                              <span className="text-[10px] text-saffron-600 font-semibold bg-saffron-500/10 px-2 py-0.5 rounded-full border border-saffron-500/20">
                                 Next due
                               </span>
                             )}
                             {isDone && (
-                              <span className="text-[10px] text-green-400 font-semibold">✔ Done</span>
+                              <span className="text-[10px] text-emerald-600 font-semibold">✔ Done</span>
                             )}
                           </div>
                           <div className="flex flex-wrap gap-1.5 ml-10">
                             {v.items.map(item => (
-                              <span key={item} className="text-[10px] bg-white/5 text-gray-400 px-2 py-0.5 rounded-full border border-white/[0.08]">
+                              <span key={item} className="text-[10px] bg-surface-2 text-ink-3 px-2 py-0.5 rounded-full border border-line">
                                 {item}
                               </span>
                             ))}
@@ -318,7 +318,7 @@ export default function MaternalHealth() {
               </Card>
             </>
           ) : (
-            <div className="h-64 flex items-center justify-center text-gray-600 text-sm">
+            <div className="h-64 flex items-center justify-center text-ink-3 text-sm">
               Select a patient from the list
             </div>
           )}
@@ -346,29 +346,29 @@ export default function MaternalHealth() {
               exit={{ x:"100%" }}
               transition={{ type:"spring", stiffness:300, damping:30 }}
               style={{
-                background:"linear-gradient(180deg, rgba(18,10,30,0.99) 0%, rgba(10,8,20,1) 100%)",
+                background:"#FFFFFF",
                 borderLeft:"1px solid rgba(236,72,153,0.2)",
-                boxShadow:"-20px 0 60px rgba(0,0,0,0.6)",
+                boxShadow:"-20px 0 60px rgba(11,31,36,0.16)",
               }}
             >
               {/* Header */}
               <div
                 className="flex items-center justify-between px-6 py-5 shrink-0"
-                style={{ borderBottom:"1px solid rgba(255,255,255,0.06)" }}
+                style={{ borderBottom:"1px solid rgba(11,31,36,0.069)" }}
               >
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl flex items-center justify-center"
                     style={{ background:"rgba(236,72,153,0.15)", border:"1px solid rgba(236,72,153,0.3)" }}>
-                    <Baby className="w-5 h-5 text-pink-400" />
+                    <Baby className="w-5 h-5 text-saffron-600" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-white">Register Pregnancy</h3>
-                    <p className="text-xs text-gray-500">Add new ANC case</p>
+                    <h3 className="text-base font-bold text-ink">Register Pregnancy</h3>
+                    <p className="text-xs text-ink-3">Add new ANC case</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowModal(false)}
-                  className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/[0.07] transition-all"
+                  className="w-8 h-8 rounded-lg flex items-center justify-center text-ink-3 hover:text-ink hover:bg-surface-3 transition-all"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -379,49 +379,49 @@ export default function MaternalHealth() {
 
                 {/* Mother's Name */}
                 <div>
-                  <Label className="text-xs text-gray-400 mb-2 block flex items-center gap-1.5">
+                  <Label className="text-xs text-ink-3 mb-2 block flex items-center gap-1.5">
                     <User className="w-3.5 h-3.5" /> Mother's Full Name *
                   </Label>
                   <Input
                     placeholder="e.g. Radha Devi"
                     value={form.name}
                     onChange={e => set("name", e.target.value)}
-                    className={`bg-white/[0.04] border text-white h-11 placeholder:text-gray-600 focus:ring-1 focus:ring-pink-500/50 ${errors.name ? "border-red-500/50" : "border-white/[0.08]"}`}
+                    className={`bg-surface-2 border text-ink h-11 placeholder:text-ink-3 focus:ring-1 focus:ring-saffron-500/50 ${errors.name ? "border-red-500/50" : "border-line"}`}
                   />
-                  {errors.name && <p className="text-xs text-red-400 mt-1">{errors.name}</p>}
+                  {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name}</p>}
                 </div>
 
                 {/* Age + Village */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="text-xs text-gray-400 mb-2 block">Age (years) *</Label>
+                    <Label className="text-xs text-ink-3 mb-2 block">Age (years) *</Label>
                     <Input
                       type="number" min="15" max="50"
                       placeholder="e.g. 26"
                       value={form.age}
                       onChange={e => set("age", e.target.value)}
-                      className={`bg-white/[0.04] border text-white h-11 placeholder:text-gray-600 ${errors.age ? "border-red-500/50" : "border-white/[0.08]"}`}
+                      className={`bg-surface-2 border text-ink h-11 placeholder:text-ink-3 ${errors.age ? "border-red-500/50" : "border-line"}`}
                     />
-                    {errors.age && <p className="text-xs text-red-400 mt-1">{errors.age}</p>}
+                    {errors.age && <p className="text-xs text-red-600 mt-1">{errors.age}</p>}
                   </div>
                   <div>
-                    <Label className="text-xs text-gray-400 mb-2 block flex items-center gap-1.5">
+                    <Label className="text-xs text-ink-3 mb-2 block flex items-center gap-1.5">
                       <MapPin className="w-3 h-3" /> Village *
                     </Label>
                     <Input
                       placeholder="e.g. Rampur"
                       value={form.village}
                       onChange={e => set("village", e.target.value)}
-                      className={`bg-white/[0.04] border text-white h-11 placeholder:text-gray-600 ${errors.village ? "border-red-500/50" : "border-white/[0.08]"}`}
+                      className={`bg-surface-2 border text-ink h-11 placeholder:text-ink-3 ${errors.village ? "border-red-500/50" : "border-line"}`}
                     />
-                    {errors.village && <p className="text-xs text-red-400 mt-1">{errors.village}</p>}
+                    {errors.village && <p className="text-xs text-red-600 mt-1">{errors.village}</p>}
                   </div>
                 </div>
 
                 {/* LMP + EDD */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="text-xs text-gray-400 mb-2 block flex items-center gap-1.5">
+                    <Label className="text-xs text-ink-3 mb-2 block flex items-center gap-1.5">
                       <Calendar className="w-3 h-3" /> LMP Date *
                     </Label>
                     <Input
@@ -429,13 +429,13 @@ export default function MaternalHealth() {
                       value={form.lmp}
                       max={new Date().toISOString().split("T")[0]}
                       onChange={e => set("lmp", e.target.value)}
-                      className={`bg-white/[0.04] border text-white h-11 ${errors.lmp ? "border-red-500/50" : "border-white/[0.08]"}`}
+                      className={`bg-surface-2 border text-ink h-11 ${errors.lmp ? "border-red-500/50" : "border-line"}`}
                     />
-                    {errors.lmp && <p className="text-xs text-red-400 mt-1">{errors.lmp}</p>}
+                    {errors.lmp && <p className="text-xs text-red-600 mt-1">{errors.lmp}</p>}
                   </div>
                   <div>
-                    <Label className="text-xs text-gray-400 mb-2 block">Expected Delivery</Label>
-                    <div className="h-11 flex items-center px-3 rounded-lg border border-white/[0.06] bg-white/[0.02] text-sm text-gray-400">
+                    <Label className="text-xs text-ink-3 mb-2 block">Expected Delivery</Label>
+                    <div className="h-11 flex items-center px-3 rounded-lg border border-line bg-surface-2/60 text-sm text-ink-3">
                       {form.lmp ? formatDate(calcEDD(form.lmp)) : "Auto-calculated"}
                     </div>
                   </div>
@@ -448,7 +448,7 @@ export default function MaternalHealth() {
 
                 {/* Risk level */}
                 <div>
-                  <Label className="text-xs text-gray-400 mb-2 block flex items-center gap-1.5">
+                  <Label className="text-xs text-ink-3 mb-2 block flex items-center gap-1.5">
                     <Stethoscope className="w-3.5 h-3.5" /> Risk Category
                   </Label>
                   <div className="grid grid-cols-3 gap-2">
@@ -459,10 +459,10 @@ export default function MaternalHealth() {
                         onClick={() => set("risk", r)}
                         className={`py-2 rounded-lg border text-xs font-semibold transition-all ${
                           form.risk === r
-                            ? r === "HIGH"   ? "bg-red-500/20 border-red-500/50 text-red-400"
-                            : r === "MEDIUM" ? "bg-yellow-500/20 border-yellow-500/50 text-yellow-400"
-                            :                  "bg-green-500/20 border-green-500/50 text-green-400"
-                            : "bg-white/[0.03] border-white/[0.08] text-gray-500 hover:border-white/20"
+                            ? r === "HIGH"   ? "bg-red-500/20 border-red-500/50 text-red-600"
+                            : r === "MEDIUM" ? "bg-amber-500/20 border-amber-500/50 text-amber-700"
+                            :                  "bg-emerald-500/20 border-emerald-500/50 text-emerald-600"
+                            : "bg-surface-2/60 border-line text-ink-3 hover:border-line-strong"
                         }`}
                       >
                         {r}
@@ -474,26 +474,26 @@ export default function MaternalHealth() {
                 {/* ANC done + IFA weeks */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="text-xs text-gray-400 mb-2 block">ANC Visits Done</Label>
+                    <Label className="text-xs text-ink-3 mb-2 block">ANC Visits Done</Label>
                     <Select value={form.anc_done} onValueChange={v => set("anc_done", v)}>
-                      <SelectTrigger className="bg-white/[0.04] border-white/[0.08] text-white h-11">
+                      <SelectTrigger className="bg-surface-2 border-line text-ink h-11">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-[#1a1a22] border-[#2a2a35]">
+                      <SelectContent className="bg-surface border-line">
                         {["0","1","2","3","4"].map(n => (
-                          <SelectItem key={n} value={n} className="text-white focus:bg-white/10">{n} visits</SelectItem>
+                          <SelectItem key={n} value={n} className="text-ink focus:bg-surface-3">{n} visits</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
                   </div>
                   <div>
-                    <Label className="text-xs text-gray-400 mb-2 block">IFA Weeks</Label>
+                    <Label className="text-xs text-ink-3 mb-2 block">IFA Weeks</Label>
                     <Input
                       type="number" min="0"
                       placeholder="0"
                       value={form.ifa_weeks}
                       onChange={e => set("ifa_weeks", e.target.value)}
-                      className="bg-white/[0.04] border-white/[0.08] text-white h-11 placeholder:text-gray-600"
+                      className="bg-surface-2 border-line text-ink h-11 placeholder:text-ink-3"
                     />
                   </div>
                 </div>
@@ -501,7 +501,7 @@ export default function MaternalHealth() {
                 {/* Calcium + TT doses */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="text-xs text-gray-400 mb-2 block">Calcium Supplement</Label>
+                    <Label className="text-xs text-ink-3 mb-2 block">Calcium Supplement</Label>
                     <div className="flex gap-2">
                       {["yes","no"].map(v => (
                         <button
@@ -510,8 +510,8 @@ export default function MaternalHealth() {
                           onClick={() => set("calcium", v)}
                           className={`flex-1 py-2 rounded-lg border text-xs font-semibold transition-all capitalize ${
                             form.calcium === v
-                              ? "bg-pink-500/15 border-pink-500/40 text-pink-300"
-                              : "bg-white/[0.03] border-white/[0.08] text-gray-500 hover:border-white/20"
+                              ? "bg-saffron-500/15 border-saffron-500/40 text-saffron-700"
+                              : "bg-surface-2/60 border-line text-ink-3 hover:border-line-strong"
                           }`}
                         >
                           {v}
@@ -520,14 +520,14 @@ export default function MaternalHealth() {
                     </div>
                   </div>
                   <div>
-                    <Label className="text-xs text-gray-400 mb-2 block">TT Doses Given</Label>
+                    <Label className="text-xs text-ink-3 mb-2 block">TT Doses Given</Label>
                     <Select value={form.tt_doses} onValueChange={v => set("tt_doses", v)}>
-                      <SelectTrigger className="bg-white/[0.04] border-white/[0.08] text-white h-11">
+                      <SelectTrigger className="bg-surface-2 border-line text-ink h-11">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-[#1a1a22] border-[#2a2a35]">
+                      <SelectContent className="bg-surface border-line">
                         {["0","1","2"].map(n => (
-                          <SelectItem key={n} value={n} className="text-white focus:bg-white/10">{n} doses</SelectItem>
+                          <SelectItem key={n} value={n} className="text-ink focus:bg-surface-3">{n} doses</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -539,18 +539,18 @@ export default function MaternalHealth() {
               {/* Footer */}
               <div
                 className="px-6 py-4 flex gap-3 shrink-0"
-                style={{ borderTop:"1px solid rgba(255,255,255,0.06)" }}
+                style={{ borderTop:"1px solid rgba(11,31,36,0.069)" }}
               >
                 <Button
                   className="flex-1 h-11 font-semibold text-white gap-2"
-                  style={{ background:"linear-gradient(135deg,#ec4899,#db2777)", boxShadow:"0 0 20px rgba(236,72,153,0.3)" }}
+                  style={{ background:"linear-gradient(135deg,#F05A26,#D9431A)", boxShadow:"0 0 20px rgba(236,72,153,0.3)" }}
                   onClick={handleSubmit}
                 >
                   <CheckCircle2 className="w-4 h-4" /> Register Pregnancy
                 </Button>
                 <Button
                   variant="outline"
-                  className="h-11 px-4 border-white/10 text-gray-400 hover:text-white"
+                  className="h-11 px-4 border-line text-ink-3 hover:text-ink"
                   onClick={() => { setShowModal(false); setErrors({}) }}
                 >
                   Cancel
