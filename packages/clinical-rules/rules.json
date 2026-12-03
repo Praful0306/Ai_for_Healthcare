@@ -1,0 +1,2387 @@
+{
+  "version": "2026.12.0",
+  "disclaimer": {
+    "en": "Clinical decision support only (ICMR-aligned). Always consult a qualified doctor. For any emergency, call 108 immediately.",
+    "kn": "ಇದು ವೈದ್ಯಕೀಯ ನಿರ್ಧಾರ ಸಹಾಯ ಮಾತ್ರ (ICMR ಮಾರ್ಗಸೂಚಿ ಆಧಾರಿತ). ಯಾವಾಗಲೂ ಅರ್ಹ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ. ತುರ್ತು ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ.",
+    "hi": "यह केवल क्लिनिकल निर्णय सहायता है (ICMR दिशानिर्देश आधारित)। हमेशा योग्य डॉक्टर से सलाह लें। किसी भी आपात स्थिति में तुरंत 108 पर कॉल करें।"
+  },
+  "symptoms": {
+    "fever": {
+      "category": "general",
+      "labels": { "en": "Fever", "kn": "ಜ್ವರ", "hi": "बुखार" },
+      "synonyms": {
+        "en": ["temperature", "pyrexia", "warm body", "mild fever"],
+        "kn": ["ಮೈ ಬಿಸಿ", "ತಾಪ", "ಸಾಧಾರಣ ಜ್ವರ"],
+        "hi": ["ताप", "शरीर गरम", "हल्का बुखार"]
+      }
+    },
+    "high_fever": {
+      "category": "general",
+      "labels": { "en": "High fever (> 39°C)", "kn": "ತೀವ್ರ ಜ್ವರ (> 39°C)", "hi": "तेज़ बुखार (> 39°C)" },
+      "synonyms": {
+        "en": ["very high temperature", "high grade fever"],
+        "kn": ["ವಿಪರೀತ ಜ್ವರ", "ಹೆಚ್ಚು ಜ್ವರ"],
+        "hi": ["बहुत तेज़ बुखार", "हाई फीवर"]
+      }
+    },
+    "chills_rigors": {
+      "category": "general",
+      "labels": { "en": "Chills and rigors", "kn": "ಚಳಿ ಮತ್ತು ನಡುಕ", "hi": "ठंड लगना और कंपकंपी" },
+      "synonyms": {
+        "en": ["shivering", "cold sweats", "chills"],
+        "kn": ["ನಡುಗುವಿಕೆ", "ಚಳಿ ಜ್ವರ"],
+        "hi": ["कंपकंपी", "सिहरन"]
+      }
+    },
+    "headache": {
+      "category": "neuro",
+      "labels": { "en": "Headache", "kn": "ತಲೆನೋವು", "hi": "सिरदर्द" },
+      "synonyms": {
+        "en": ["head pain", "migraine"],
+        "kn": ["ತಲೆ ಶೂಲೆ", "ಮಂಡೆ ನೋವು"],
+        "hi": ["माथा दर्द", "सिर में दर्द"]
+      }
+    },
+    "severe_headache": {
+      "category": "neuro",
+      "labels": { "en": "Severe headache", "kn": "ತೀವ್ರ ತಲೆನೋವು", "hi": "तीव्र सिरदर्द" },
+      "synonyms": {
+        "en": ["throbbing headache", "worst headache"],
+        "kn": ["ಅಸಹನೀಯ ತಲೆನೋವು"],
+        "hi": ["असहनीय सिरदर्द", "भयंकर सिरदर्द"]
+      }
+    },
+    "blurred_vision": {
+      "category": "neuro",
+      "labels": { "en": "Blurred vision", "kn": "ಮಸುಕಾದ ದೃಷ್ಟಿ", "hi": "धुंधला दिखना" },
+      "synonyms": {
+        "en": ["dim vision", "double vision", "unclear sight"],
+        "kn": ["ಕಣ್ಣು ಮಂಜಾಗುವುದು", "ದೃಷ್ಟಿ ಮಂದ"],
+        "hi": ["आँखों के सामने धुंधलापन", "साफ़ न दिखना"]
+      }
+    },
+    "swelling_face_hands": {
+      "category": "maternal",
+      "labels": { "en": "Swelling of face or hands", "kn": "ಮುಖ ಅಥವಾ ಕೈಗಳ ಊತ", "hi": "चेहरे या हाथों में सूजन" },
+      "synonyms": {
+        "en": ["facial edema", "puffiness", "swollen hands"],
+        "kn": ["ಮುಖ ಊತ", "ಕೈ ಊತ"],
+        "hi": ["चेहरे पर सूजन", "हाथ फूलना"]
+      }
+    },
+    "vaginal_bleeding": {
+      "category": "maternal",
+      "labels": { "en": "Vaginal bleeding", "kn": "ಯೋನಿ ರಕ್ತಸ್ರಾವ", "hi": "योनि से रक्तस्राव" },
+      "synonyms": {
+        "en": ["spotting", "heavy bleeding", "pph", "aph"],
+        "kn": ["ರಕ್ತಸ್ರಾವ", "ಗರ್ಭಾವಸ್ಥೆ ರಕ್ತಸ್ರಾವ"],
+        "hi": ["खून आना", "ब्लीडिंग"]
+      }
+    },
+    "convulsions": {
+      "category": "neuro",
+      "labels": { "en": "Convulsions / fits", "kn": "ಮೂರ್ಛೆ / ಸೆಳೆತ", "hi": "दौरे पड़ना / झटके" },
+      "synonyms": {
+        "en": ["seizures", "fits", "eclampsia"],
+        "kn": ["ಫಿಟ್ಸ್", "ನಡುಕದ ಸೆಳೆತ"],
+        "hi": ["मिर्गी", "झटके आना"]
+      }
+    },
+    "reduced_fetal_movement": {
+      "category": "maternal",
+      "labels": { "en": "Reduced fetal movement", "kn": "ಭ್ರೂಣದ ಚಲನೆ ಕಡಿಮೆಯಾಗುವುದು", "hi": "गर्भ में शिशु की हलचल कम होना" },
+      "synonyms": {
+        "en": ["baby not moving", "decreased baby kicks"],
+        "kn": ["ಮಗು ಅಲುಗಾಡುತ್ತಿಲ್ಲ", "ಮಗುವಿನ ಚಲನೆ ಕಡಿಮೆ"],
+        "hi": ["बच्चा कम हिल रहा है", "भ्रूण की गति कम"]
+      }
+    },
+    "leaking_fluid": {
+      "category": "maternal",
+      "labels": { "en": "Watery fluid leaking (PROM)", "kn": "ನೀರು ಸೋರುವಿಕೆ", "hi": "पानी की थैली से रिसाव" },
+      "synonyms": {
+        "en": ["water broke", "amniotic leak", "leaking pv"],
+        "kn": ["ಗರ್ಭದ ನೀರು ಒಡೆಯುವುದು"],
+        "hi": ["पानी छूटना"]
+      }
+    },
+    "cough": {
+      "category": "respiratory",
+      "labels": { "en": "Cough", "kn": "ಕೆಮ್ಮು", "hi": "खांसी" },
+      "synonyms": {
+        "en": ["dry cough", "wet cough", "productive cough"],
+        "kn": ["ಒಣ ಕೆಮ್ಮು", "ಕಫ ಕೆಮ್ಮು"],
+        "hi": ["सूखी खांसी", "बलगम वाली खांसी"]
+      }
+    },
+    "cough_2_weeks": {
+      "category": "respiratory",
+      "labels": { "en": "Cough >= 2 weeks", "kn": "2 ವಾರಕ್ಕಿಂತ ಹೆಚ್ಚು ಕೆಮ್ಮು", "hi": "2 सप्ताह से अधिक की खांसी" },
+      "synonyms": {
+        "en": ["persistent cough", "chronic cough"],
+        "kn": ["ನಿರಂತರ ಕೆಮ್ಮು", "ದೀರ್ಘಕಾಲದ ಕೆಮ್ಮು"],
+        "hi": ["लगातार खांसी", "पुरानी खांसी"]
+      }
+    },
+    "night_sweats": {
+      "category": "general",
+      "labels": { "en": "Night sweats", "kn": "ರಾತ್ರಿ ಬೆವರು", "hi": "रात में पसीना आना" },
+      "synonyms": {
+        "en": ["drenching sweat at night"],
+        "kn": ["ರಾತ್ರಿ ವಿಪರೀತ ಬೆವರು"],
+        "hi": ["रात को बहुत पसीना"]
+      }
+    },
+    "weight_loss": {
+      "category": "general",
+      "labels": { "en": "Unexplained weight loss", "kn": "ಕಾರಣವಿಲ್ಲದ ತೂಕ ಇಳಿಕೆ", "hi": "बिना कारण वजन कम होना" },
+      "synonyms": {
+        "en": ["losing weight", "wasting"],
+        "kn": ["ತೂಕ ಕಡಿಮೆಯಾಗುವುದು"],
+        "hi": ["वजन घटना", "कमजोरी से दुबला होना"]
+      }
+    },
+    "hemoptysis": {
+      "category": "respiratory",
+      "labels": { "en": "Coughing up blood", "kn": "ಕೆಮ್ಮಿನಲ್ಲಿ ರಕ್ತ", "hi": "खांसी में खून आना" },
+      "synonyms": {
+        "en": ["blood in sputum", "bloody cough"],
+        "kn": ["ಕಫದಲ್ಲಿ ರಕ್ತ"],
+        "hi": ["बलगम में खून"]
+      }
+    },
+    "shortness_of_breath": {
+      "category": "respiratory",
+      "labels": { "en": "Shortness of breath", "kn": "ಉಸಿರಾಟದ ತೊಂದರೆ", "hi": "सांस फूलना" },
+      "synonyms": {
+        "en": ["breathlessness", "dyspnea", "difficulty breathing"],
+        "kn": ["ಉಸಿರು ಕಟ್ಟುವುದು", "ದಮ್ಮು"],
+        "hi": ["सांस लेने में तकलीफ़", "दम फूलना"]
+      }
+    },
+    "chest_pain": {
+      "category": "cardio_resp",
+      "labels": { "en": "Chest pain", "kn": "ಎದೆ ನೋವು", "hi": "सीने में दर्द" },
+      "synonyms": {
+        "en": ["chest tightness", "chest heaviness", "angina"],
+        "kn": ["ಎದೆ ಬಿಗಿತ", "ಎದೆ ಭಾರ"],
+        "hi": ["छाती में दर्द", "सीने में जकड़न"]
+      }
+    },
+    "chest_indrawing": {
+      "category": "respiratory",
+      "labels": { "en": "Chest indrawing", "kn": "ಎದೆ ಒಳಗೆ ಎಳೆಯುವುದು", "hi": "पसलियों का अंदर धंसना" },
+      "synonyms": {
+        "en": ["lower chest wall indrawing", "retractions"],
+        "kn": ["ಪಕ್ಕೆಲುಬು ಒಳಗೆ ಎಳೆತ"],
+        "hi": ["सांस के साथ पसली चलना"]
+      }
+    },
+    "retro_orbital_pain": {
+      "category": "neuro",
+      "labels": { "en": "Pain behind eyes", "kn": "ಕಣ್ಣಿನ ಹಿಂಭಾಗದ ನೋವು", "hi": "आँखों के पीछे दर्द" },
+      "synonyms": {
+        "en": ["eye pain", "retro-orbital ache"],
+        "kn": ["ಕಣ್ಣು ನೋವು"],
+        "hi": ["आँखों में तेज़ दर्द"]
+      }
+    },
+    "joint_pain": {
+      "category": "musculoskeletal",
+      "labels": { "en": "Severe joint / muscle pain", "kn": "ಕೀಲು ಮತ್ತು ಸ್ನಾಯು ನೋವು", "hi": "जोड़ों और मांसपेशियों में दर्द" },
+      "synonyms": {
+        "en": ["arthralgia", "myalgia", "breakbone pain", "body ache"],
+        "kn": ["ಮೈ ಕೈ ನೋವು", "ಸಂಧಿ ನೋವು"],
+        "hi": ["बदन दर्द", "हड्डी तोड़ दर्द"]
+      }
+    },
+    "rash": {
+      "category": "skin",
+      "labels": { "en": "Skin rash / petechiae", "kn": "ಚರ್ಮದ ದದ್ದುಗಳು", "hi": "त्वचा पर चकत्ते / दाने" },
+      "synonyms": {
+        "en": ["red spots", "skin eruption", "maculopapular rash"],
+        "kn": ["ಕೆಂಪು ದದ್ದು", "ಗುಳ್ಳೆಗಳು"],
+        "hi": ["लाल दाने", "चकत्ते"]
+      }
+    },
+    "bleeding_gums_nose": {
+      "category": "hematologic",
+      "labels": { "en": "Bleeding gums or nose", "kn": "ಒಸಡು ಅಥವಾ ಮೂಗಿನಿಂದ ರಕ್ತಸ್ರಾವ", "hi": "मसूड़ों या नाक से खून आना" },
+      "synonyms": {
+        "en": ["epistaxis", "mucosal bleeding", "gum bleed"],
+        "kn": ["ಮೂಗಿನಲ್ಲಿ ರಕ್ತ", "ದಂತ ಒಸಡು ರಕ್ತ"],
+        "hi": ["नकसीर", "मसूड़ों से खून"]
+      }
+    },
+    "watery_diarrhea": {
+      "category": "gi",
+      "labels": { "en": "Watery diarrhoea", "kn": "ನೀರಿನಂತೆ ಭೇದಿ", "hi": "पानी जैसा दस्त" },
+      "synonyms": {
+        "en": ["loose stools", "loose motions"],
+        "kn": ["ಭೇದಿ", "ಅತಿಸಾರ"],
+        "hi": ["पतले दस्त", "लूज़ मोशन"]
+      }
+    },
+    "rice_water_stool": {
+      "category": "gi",
+      "labels": { "en": "Profuse rice-water stool", "kn": "ಅಕ್ಕಿ ತೊಳೆದ ನೀರಿನಂತಹ ಭೇದಿ", "hi": "चावल के मांड जैसा दस्त" },
+      "synonyms": {
+        "en": ["cholera stool", "profuse watery diarrhea"],
+        "kn": ["ಅಕ್ಕಿ ನೀರಿನ ಮಲ"],
+        "hi": ["लगातार सफेद पानी जैसा दस्त"]
+      }
+    },
+    "blood_in_stool": {
+      "category": "gi",
+      "labels": { "en": "Blood in stool (dysentery)", "kn": "ಮಲದಲ್ಲಿ ರಕ್ತ", "hi": "मल में खून (पेचिश)" },
+      "synonyms": {
+        "en": ["dysentery", "bloody diarrhea", "melena"],
+        "kn": ["ರಕ್ತಭೇದಿ", "ಆಮಶಂಕೆ"],
+        "hi": ["खूनी दस्त", "पेचिश"]
+      }
+    },
+    "vomiting": {
+      "category": "gi",
+      "labels": { "en": "Vomiting / nausea", "kn": "ವಾಂತಿ / ವಾಕರಿಕೆ", "hi": "उल्टी / मतली" },
+      "synonyms": {
+        "en": ["emesis", "nausea", "throwing up"],
+        "kn": ["ಓಕರಿಕೆ", "ವಾಂತಿ"],
+        "hi": ["जी मिचलाना", "उल्टी"]
+      }
+    },
+    "persistent_vomiting": {
+      "category": "gi",
+      "labels": { "en": "Persistent vomiting (unable to keep fluids)", "kn": "ನಿರಂತರ ವಾಂತಿ (ನೀರು ಕುಡಿಯಲಾಗದ ಸ್ಥಿತಿ)", "hi": "लगातार उल्टी (कुछ भी न पचना)" },
+      "synonyms": {
+        "en": ["inability to drink", "intractable vomiting"],
+        "kn": ["ನಿಲ್ಲದ ವಾಂತಿ"],
+        "hi": ["बार-बार उल्टी", "पानी भी न टिकना"]
+      }
+    },
+    "abdominal_pain": {
+      "category": "gi",
+      "labels": { "en": "Abdominal pain", "kn": "ಹೊಟ್ಟೆ ನೋವು", "hi": "पेट दर्द" },
+      "synonyms": {
+        "en": ["stomach ache", "cramps"],
+        "kn": ["ಹೊಟ್ಟೆ ಸೆಳೆತ"],
+        "hi": ["पेट में मरोड़"]
+      }
+    },
+    "severe_abdominal_pain": {
+      "category": "gi",
+      "labels": { "en": "Severe abdominal pain", "kn": "ತೀವ್ರ ಹೊಟ್ಟೆ ನೋವು", "hi": "तेज़ पेट दर्द" },
+      "synonyms": {
+        "en": ["acute abdomen", "epigastric pain", "guarding"],
+        "kn": ["ಅಸಹನೀಯ ಹೊಟ್ಟೆ ನೋವು"],
+        "hi": ["असहनीय पेट दर्द"]
+      }
+    },
+    "sunken_eyes": {
+      "category": "hydration",
+      "labels": { "en": "Sunken eyes (severe dehydration)", "kn": "ಒಳಗೆ ಹೋದ ಕಣ್ಣುಗಳು (ತೀವ್ರ ನಿರ್ಜಲೀಕರಣ)", "hi": "धंसी हुई आँखें (गंभीर पानी की कमी)" },
+      "synonyms": {
+        "en": ["dehydration", "dry mouth", "poor skin turgor"],
+        "kn": ["ಕಣ್ಣು ಗುಂಡಿ ಬೀಳುವುದು", "ನಿರ್ಜಲೀಕರಣ"],
+        "hi": ["आँखें धंसना", "डिहाइड्रेशन"]
+      }
+    },
+    "pallor": {
+      "category": "hematologic",
+      "labels": { "en": "Pallor (pale palms/eyes)", "kn": "ಬಿಳಿಚಿಕೊಂಡ ಚರ್ಮ / ಕಣ್ಣು", "hi": "पीलापन (हथेली या आँखें)" },
+      "synonyms": {
+        "en": ["pale conjunctiva", "pale palms", "anaemic look"],
+        "kn": ["ರಕ್ತಹೀನತೆಯ ಬಿಳುಪು"],
+        "hi": ["खून की कमी से पीलापन"]
+      }
+    },
+    "fatigue": {
+      "category": "general",
+      "labels": { "en": "Fatigue / weakness", "kn": "ಆಯಾಸ / ನಿಶ್ಯಕ್ತಿ", "hi": "थकान / कमजोरी" },
+      "synonyms": {
+        "en": ["weakness", "lethargy", "tiredness"],
+        "kn": ["ಸುಸ್ತು", "ಬಲಹೀನತೆ"],
+        "hi": ["सुस्ती", "कमजोरी"]
+      }
+    },
+    "jaundice": {
+      "category": "hepatic",
+      "labels": { "en": "Yellow eyes / skin (jaundice)", "kn": "ಕಾಮಾಲೆ (ಹಳದಿ ಕಣ್ಣು/ಚರ್ಮ)", "hi": "पीलिया (पीली आँखें / त्वचा)" },
+      "synonyms": {
+        "en": ["yellow sclera", "icterus"],
+        "kn": ["ಅರಶಿನ ಕಾಮಾಲೆ"],
+        "hi": ["आँखें पीली होना"]
+      }
+    },
+    "dark_urine": {
+      "category": "hepatic",
+      "labels": { "en": "Dark / tea-coloured urine", "kn": "ಗಾಢ ಹಳದಿ ಅಥವಾ ಕಪ್ಪು ಮೂತ್ರ", "hi": "गहरा पीला / चाय जैसा पेशाब" },
+      "synonyms": {
+        "en": ["cola urine", "hemoglobinuria", "bilirubinuria"],
+        "kn": ["ಗಾಢ ಬಣ್ಣದ ಮೂತ್ರ"],
+        "hi": ["गाढ़ा पेशाब"]
+      }
+    },
+    "altered_sensorium": {
+      "category": "neuro",
+      "labels": { "en": "Confusion / unconsciousness", "kn": "ಪ್ರಜ್ಞೆ ತಪ್ಪುವುದು / ಗೊಂದಲ", "hi": "बेहोशी / भ्रम की स्थिति" },
+      "synonyms": {
+        "en": ["drowsy", "unconscious", "delirium", "coma", "lethargic"],
+        "kn": ["ಮಂಪರು", "ಪ್ರಜ್ಞಾಹೀನತೆ"],
+        "hi": ["सुध-बुध खोना", "बेहोश होना"]
+      }
+    },
+    "snakebite": {
+      "category": "trauma",
+      "labels": { "en": "Snakebite", "kn": "ಹಾವು ಕಡಿತ", "hi": "सांप का काटना" },
+      "synonyms": {
+        "en": ["venomous bite", "fang marks"],
+        "kn": ["ಸರ್ಪ ದಂಶನ"],
+        "hi": ["सर्पदंश"]
+      }
+    },
+    "polyuria": {
+      "category": "endocrine",
+      "labels": { "en": "Frequent urination", "kn": "ಪದೇ ಪದೇ ಮೂತ್ರ ವಿಸರ್ಜನೆ", "hi": "बार-बार पेशाब आना" },
+      "synonyms": {
+        "en": ["excessive urination", "nocturia"],
+        "kn": ["ಹೆಚ್ಚು ಮೂತ್ರ ಹೋಗುವುದು"],
+        "hi": ["अधिक पेशाब लगना"]
+      }
+    },
+    "polydipsia": {
+      "category": "endocrine",
+      "labels": { "en": "Excessive thirst", "kn": "ವಿಪರೀತ ಬಾಯಾರಿಕೆ", "hi": "बहुत अधिक प्यास लगना" },
+      "synonyms": {
+        "en": ["always thirsty", "dry throat"],
+        "kn": ["ಹೆಚ್ಚು ದಾಹ"],
+        "hi": ["बार-बार प्यास"]
+      }
+    },
+    "tingling_feet": {
+      "category": "neuro",
+      "labels": { "en": "Tingling or numbness in feet", "kn": "ಪಾದಗಳಲ್ಲಿ ಜುಮ್ಮೆನಿಸುವಿಕೆ / ಮರಗಟ್ಟುವಿಕೆ", "hi": "पैरों में झुनझुनी या सुन्नपन" },
+      "synonyms": {
+        "en": ["neuropathy", "pins and needles", "numb feet"],
+        "kn": ["ಕಾಲು ಜೋಮು ಹಿಡಿಯುವುದು"],
+        "hi": ["पैरों का सुन्न होना"]
+      }
+    },
+    "loss_of_taste_smell": {
+      "category": "ent",
+      "labels": { "en": "Loss of taste or smell", "kn": "ರುಚಿ ಅಥವಾ ವಾಸನೆ ಕಳೆದುಕೊಳ್ಳುವುದು", "hi": "स्वाद या गंध न आना" },
+      "synonyms": {
+        "en": ["anosmia", "ageusia"],
+        "kn": ["ವಾಸನೆ ತಿಳಿಯದಿರುವುದು"],
+        "hi": ["स्वाद चला जाना"]
+      }
+    },
+    "sore_throat": {
+      "category": "ent",
+      "labels": { "en": "Sore throat", "kn": "ಗಂಟಲು ನೋವು", "hi": "गले में खराश / दर्द" },
+      "synonyms": {
+        "en": ["throat pain", "pharyngitis"],
+        "kn": ["ಗಂಟಲು ಕೆರೆತ"],
+        "hi": ["गला बैठना"]
+      }
+    },
+    "dizziness": {
+      "category": "neuro",
+      "labels": { "en": "Dizziness / giddiness", "kn": "ತಲೆ ಸುತ್ತುವುದು", "hi": "चक्कर आना" },
+      "synonyms": {
+        "en": ["vertigo", "lightheadedness", "fainting"],
+        "kn": ["ಕಣ್ಣು ಕತ್ತಲೆ ಬರುವುದು"],
+        "hi": ["सिर घूमना"]
+      }
+    }
+  },
+  "vital_ranges": {
+    "bp_systolic": {
+      "unit": "mmHg",
+      "normal": { "min": 90, "max": 139 },
+      "medium": { "low": 90, "high": 140 },
+      "high": { "low": 80, "high": 160 },
+      "critical": { "low": 70, "high": 180, "call_108": true }
+    },
+    "bp_diastolic": {
+      "unit": "mmHg",
+      "normal": { "min": 60, "max": 89 },
+      "medium": { "low": 60, "high": 90 },
+      "high": { "low": 50, "high": 110 },
+      "critical": { "low": 45, "high": 120, "call_108": true }
+    },
+    "heart_rate": {
+      "unit": "bpm",
+      "normal": { "min": 60, "max": 100 },
+      "medium": { "low": 55, "high": 101 },
+      "high": { "low": 45, "high": 130 },
+      "critical": { "low": 40, "high": 150, "call_108": true }
+    },
+    "temperature_c": {
+      "unit": "°C",
+      "normal": { "min": 36.1, "max": 37.7 },
+      "medium": { "low": 35.5, "high": 37.8 },
+      "high": { "high": 39.5 },
+      "critical": { "low": 35.0, "high": 40.5, "call_108": true }
+    },
+    "spo2": {
+      "unit": "%",
+      "normal": { "min": 95, "max": 100 },
+      "medium": { "low": 95 },
+      "high": { "low": 94 },
+      "critical": { "low": 92, "call_108": true }
+    },
+    "resp_rate": {
+      "unit": "/min",
+      "normal": { "min": 12, "max": 24 },
+      "medium": { "low": 10, "high": 25 },
+      "high": { "high": 30 },
+      "critical": { "low": 8, "high": 36, "call_108": true }
+    },
+    "hemoglobin": {
+      "unit": "g/dL",
+      "normal": { "min": 11.0, "max": 17.0 },
+      "medium": { "low": 11.0 },
+      "high": { "low": 9.0 },
+      "critical": { "low": 7.0, "call_108": true }
+    },
+    "blood_glucose_random": {
+      "unit": "mg/dL",
+      "normal": { "min": 70, "max": 199 },
+      "medium": { "low": 70, "high": 200 },
+      "high": { "high": 250 },
+      "critical": { "low": 54, "high": 301, "call_108": true }
+    },
+    "blood_glucose_fasting": {
+      "unit": "mg/dL",
+      "normal": { "min": 70, "max": 125 },
+      "medium": { "low": 70, "high": 126 },
+      "high": { "high": 200 },
+      "critical": { "low": 54, "high": 301, "call_108": true }
+    },
+    "fetal_heart_rate": {
+      "unit": "bpm",
+      "normal": { "min": 110, "max": 160 },
+      "medium": { "low": 110, "high": 161 },
+      "high": { "low": 105, "high": 170 },
+      "critical": { "low": 100, "high": 180, "call_108": true }
+    },
+    "platelets": {
+      "unit": "/µL",
+      "normal": { "min": 150000, "max": 450000 },
+      "medium": { "low": 150000 },
+      "high": { "low": 100000 },
+      "critical": { "low": 50000, "call_108": true }
+    },
+    "wbc": {
+      "unit": "/µL",
+      "normal": { "min": 4000, "max": 11000 },
+      "medium": { "low": 4000, "high": 12000 },
+      "critical": { "low": 2000, "high": 25000, "call_108": false }
+    },
+    "creatinine": {
+      "unit": "mg/dL",
+      "normal": { "min": 0.5, "max": 1.2 },
+      "medium": { "high": 1.3 },
+      "high": { "high": 2.0 },
+      "critical": { "high": 3.5, "call_108": false }
+    },
+    "muac_cm": {
+      "unit": "cm",
+      "normal": { "min": 12.5, "max": 35.0 },
+      "medium": { "low": 12.5 },
+      "high": { "low": 11.5 },
+      "critical": { "low": 10.5, "call_108": false }
+    }
+  },
+  "red_flags": [
+    {
+      "id": "RF_PREECLAMPSIA",
+      "rule": {
+        "all": [
+          { "patient": "is_pregnant", "op": "==", "value": true },
+          { "vital": "bp_systolic", "op": ">=", "value": 140 },
+          {
+            "symptom_any": [
+              "headache",
+              "severe_headache",
+              "blurred_vision",
+              "swelling_face_hands"
+            ]
+          }
+        ]
+      },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "SUSPECTED_PREECLAMPSIA",
+      "advice_key": "rf.preeclampsia",
+      "title": {
+        "en": "Suspected Pre-eclampsia / Severe Pregnancy Hypertension",
+        "kn": "ಪ್ರಿ-ಎಕ್ಲಾಂಪ್ಸಿಯಾ ಶಂಕೆ / ಗರ್ಭಾವಸ್ಥೆಯ ತೀವ್ರ ರಕ್ತದೊತ್ತಡ",
+        "hi": "प्री-एक्लम्पसिया का संदेह / गर्भावस्था में गंभीर उच्च रक्तचाप"
+      },
+      "advice": {
+        "en": "EMERGENCY: High blood pressure with danger signs in pregnancy (suspected pre-eclampsia). Call 108 immediately and shift to FRU/CHC lying on the left side.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಹೆಚ್ಚಿನ ರಕ್ತದೊತ್ತಡ ಮತ್ತು ಅಪಾಯದ ಲಕ್ಷಣಗಳು (ಪ್ರಿ-ಎಕ್ಲಾಂಪ್ಸಿಯಾ ಶಂಕೆ). ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ ಮತ್ತು ಎಡಭಾಗಕ್ಕೆ ಮಲಗಿಸಿ ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯಿರಿ.",
+        "hi": "आपातकाल: गर्भावस्था में उच्च रक्तचाप और खतरे के लक्षण (प्री-एक्लम्पसिया का संदेह)। तुरंत 108 पर कॉल करें और बाईं करवट लिटाकर अस्पताल ले जाएं।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 ambulance immediately for FRU/CHC transfer",
+          "Keep the woman lying on her left lateral side",
+          "Do not leave the patient unattended; notify PHC Medical Officer"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ 108 ಆಂಬ್ಯುಲೆನ್ಸ್ ಕರೆದು FRU/CHC ಗೆ ಕಳುಹಿಸಿ",
+          "ಗರ್ಭಿಣಿಯನ್ನು ಎಡಭಾಗಕ್ಕೆ ಮಲಗಿಸಿ",
+          "ರೋಗಿಯನ್ನು ಒಬ್ಬರೇ ಬಿಡಬೇಡಿ; PHC ವೈದ್ಯಾಧಿಕಾರಿಗೆ ತಿಳಿಸಿ"
+        ],
+        "hi": [
+          "FRU/CHC भेजने के लिए तुरंत 108 एम्बुलेंस बुलाएं",
+          "गर्भवती महिला को बाईं करवट लिटाएं",
+          "मरीज को अकेला न छोड़ें; PHC चिकित्सा अधिकारी को सूचित करें"
+        ]
+      }
+    },
+    {
+      "id": "RF_ECLAMPSIA_CONVULSIONS",
+      "rule": {
+        "all": [
+          { "patient": "is_pregnant", "op": "==", "value": true },
+          { "symptom": "convulsions" }
+        ]
+      },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "SUSPECTED_PREECLAMPSIA",
+      "advice_key": "rf.eclampsia",
+      "title": {
+        "en": "Eclampsia / Convulsions in Pregnancy",
+        "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಮೂರ್ಛೆ / ಎಕ್ಲಾಂಪ್ಸಿಯಾ",
+        "hi": "गर्भावस्था में दौरे / एक्लम्पसिया"
+      },
+      "advice": {
+        "en": "EMERGENCY: Convulsions in pregnancy (eclampsia). Call 108 immediately, protect airway on left side, do not put anything in mouth, rush to FRU.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಮೂರ್ಛೆ (ಎಕ್ಲಾಂಪ್ಸಿಯಾ). ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ, ಎಡಭಾಗಕ್ಕೆ ತಿರುಗಿಸಿ ಮಲಗಿಸಿ, ಬಾಯಿಯಲ್ಲಿ ಏನನ್ನೂ ಇಡಬೇಡಿ.",
+        "hi": "आपातकाल: गर्भावस्था में दौरे (एक्लम्पसिया)। तुरंत 108 पर कॉल करें, बाईं करवट लिटाएं, मुंह में कुछ न डालें और तुरंत अस्पताल ले जाएं।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately; protect from injury and place in left lateral recovery position",
+          "Keep airway clear; give nothing by mouth",
+          "Alert receiving FRU doctor for Magnesium Sulfate readiness"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ; ಎಡಭಾಗಕ್ಕೆ ಮಲಗಿಸಿ ಗಾಯದಿಂದ ರಕ್ಷಿಸಿ",
+          "ಉಸಿರಾಟದ ಮಾರ್ಗ ಸ್ಪಷ್ಟವಾಗಿರಿಸಿ; ಬಾಯಿಗೆ ಏನನ್ನೂ ಕೊಡಬೇಡಿ",
+          "FRU ವೈದ್ಯರಿಗೆ ತಕ್ಷಣ ಮಾಹಿತಿ ನೀಡಿ"
+        ],
+        "hi": [
+          "तुरंत 108 पर कॉल करें; चोट से बचाएं और बाईं करवट लिटाएं",
+          "सांस का रास्ता साफ़ रखें; मुंह से कुछ न दें",
+          "FRU डॉक्टर को मैग्नीशियम सल्फेट की तैयारी हेतु सूचित करें"
+        ]
+      }
+    },
+    {
+      "id": "RF_CONVULSIONS",
+      "rule": {
+        "all": [
+          { "not": { "patient": "is_pregnant", "op": "==", "value": true } },
+          { "symptom": "convulsions" }
+        ]
+      },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "OTHER",
+      "advice_key": "rf.convulsions",
+      "title": {
+        "en": "Active Convulsions / Seizures",
+        "kn": "ತೀವ್ರ ಮೂರ್ಛೆ / ಸೆಳೆತ",
+        "hi": "तेज़ दौरे / झटके"
+      },
+      "advice": {
+        "en": "EMERGENCY: Convulsions detected. Call 108 immediately, place patient on their side, loosen tight clothing, and seek emergency hospital care.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ಮೂರ್ಛೆ ಕಾಣಿಸಿಕೊಂಡಿದೆ. ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ, ಒಂದು ಪಕ್ಕಕ್ಕೆ ಮಲಗಿಸಿ, ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯಿರಿ.",
+        "hi": "आपातकाल: दौरे पड़ रहे हैं। तुरंत 108 पर कॉल करें, मरीज को करवट लिटाएं और तुरंत अस्पताल ले जाएं।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately and place patient in recovery position",
+          "Do not restrain limbs or put objects in the mouth"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ ಮತ್ತು ರೋಗಿಯನ್ನು ಪಕ್ಕಕ್ಕೆ ಮಲಗಿಸಿ",
+          "ಕೈಕಾಲು ಹಿಡಿಯಬೇಡಿ ಅಥವಾ ಬಾಯಿಯಲ್ಲಿ ಏನನ್ನೂ ಇಡಬೇಡಿ"
+        ],
+        "hi": [
+          "तुरंत 108 पर कॉल करें और मरीज को करवट लिटाएं",
+          "हाथ-पैर न जकड़ें और मुंह में कोई वस्तु न डालें"
+        ]
+      }
+    },
+    {
+      "id": "RF_VAGINAL_BLEEDING",
+      "rule": { "symptom": "vaginal_bleeding" },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "OTHER",
+      "advice_key": "rf.vaginal_bleeding",
+      "title": {
+        "en": "Vaginal Bleeding Emergency",
+        "kn": "ಯೋನಿ ರಕ್ತಸ್ರಾವ ತುರ್ತು ಸ್ಥಿತಿ",
+        "hi": "योनि से रक्तस्राव की आपात स्थिति"
+      },
+      "advice": {
+        "en": "EMERGENCY: Vaginal bleeding requires immediate obstetric hospital evaluation. Call 108 now and arrange urgent transport.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ಯೋನಿ ರಕ್ತಸ್ರಾವಕ್ಕೆ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆ ಚಿಕಿತ್ಸೆ ಅಗತ್ಯವಿದೆ. ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ.",
+        "hi": "आपातकाल: योनि से रक्तस्राव के लिए तुरंत अस्पताल में जांच आवश्यक है। अभी 108 पर कॉल करें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately; keep patient flat with legs slightly elevated",
+          "Do NOT perform internal examination; monitor pulse and BP"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ; ರೋಗಿಯನ್ನು ಮಲಗಿಸಿ",
+          "ಆಂತರಿಕ ಪರೀಕ್ಷೆ ಮಾಡಬೇಡಿ; ನಾಡಿಮಿಡಿತ ಮತ್ತು ಬಿಪಿ ಗಮನಿಸಿ"
+        ],
+        "hi": [
+          "तुरंत 108 पर कॉल करें; मरीज को सीधा लिटाएं",
+          "अंदरूनी जांच न करें; नाड़ी और बीपी की निगरानी करें"
+        ]
+      }
+    },
+    {
+      "id": "RF_HYPOXIA",
+      "rule": { "vital": "spo2", "op": "<", "value": 92 },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "RESPIRATORY_DISTRESS",
+      "advice_key": "rf.hypoxia",
+      "title": {
+        "en": "Critically Low Oxygen (SpO2 < 92%)",
+        "kn": "ಅತಿ ಕಡಿಮೆ ಆಮ್ಲಜನಕ ಮಟ್ಟ (SpO2 < 92%)",
+        "hi": "गंभीर रूप से कम ऑक्सीजन (SpO2 < 92%)"
+      },
+      "advice": {
+        "en": "EMERGENCY: Critically low oxygen saturation (SpO2 < 92%). Call 108 immediately for oxygen support and urgent hospital admission.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ರಕ್ತದಲ್ಲಿ ಆಮ್ಲಜನಕ ಮಟ್ಟ ತೀವ್ರವಾಗಿ ಕಡಿಮೆಯಾಗಿದೆ (SpO2 < 92%). ಆಮ್ಲಜನಕ ಚಿಕಿತ್ಸೆಗಾಗಿ ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ.",
+        "hi": "आपातकाल: ऑक्सीजन का स्तर बहुत कम है (SpO2 < 92%)। ऑक्सीजन सहायता के लिए तुरंत 108 पर कॉल करें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately for oxygen-equipped ambulance",
+          "Keep patient sitting upright in well-ventilated area"
+        ],
+        "kn": [
+          "ಆಮ್ಲಜನಕ ಸೌಲಭ್ಯವಿರುವ 108 ಆಂಬ್ಯುಲೆನ್ಸ್ ತಕ್ಷಣ ಕರೆಸಿ",
+          "ರೋಗಿಯನ್ನು ಗಾಳಿಯಾಡುವ ಜಾಗದಲ್ಲಿ ಕುಳ್ಳಿರಿಸಿ"
+        ],
+        "hi": [
+          "ऑक्सीजन युक्त एम्बुलेंस के लिए तुरंत 108 पर कॉल करें",
+          "मरीज को हवादार जगह पर सीधा बैठाएं"
+        ]
+      }
+    },
+    {
+      "id": "RF_SEVERE_ANAEMIA",
+      "rule": { "vital": "hemoglobin", "op": "<", "value": 7 },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "SEVERE_ANAEMIA",
+      "advice_key": "rf.severe_anaemia",
+      "title": {
+        "en": "Severe Anaemia (Hb < 7 g/dL)",
+        "kn": "ತೀವ್ರ ರಕ್ತಹೀನತೆ (Hb < 7 g/dL)",
+        "hi": "गंभीर एनीमिया (Hb < 7 g/dL)"
+      },
+      "advice": {
+        "en": "EMERGENCY: Severe anaemia (Hemoglobin < 7 g/dL). Call 108 / arrange urgent referral to CHC/DH for blood transfusion or IV iron.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ತೀವ್ರ ರಕ್ತಹೀನತೆ (Hb < 7 g/dL). ರಕ್ತ ವರ್ಗಾವಣೆ ಅಥವಾ IV ಐರನ್ ಚಿಕಿತ್ಸೆಗಾಗಿ ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯಿರಿ.",
+        "hi": "आपातकाल: गंभीर एनीमिया (हिमोग्लोबिन < 7 g/dL)। रक्त चढ़ाने या IV आयरन के लिए तुरंत 108 पर कॉल करें और अस्पताल ले जाएं।"
+      },
+      "asha_actions": {
+        "en": [
+          "Arrange immediate referral via 108 to CHC/DH with blood bank",
+          "Check for breathlessness or pedal edema; keep patient resting"
+        ],
+        "kn": [
+          "ರಕ್ತನಿಧಿ ಸೌಲಭ್ಯವಿರುವ CHC/DH ಗೆ ತಕ್ಷಣ 108 ಮೂಲಕ ಕಳುಹಿಸಿ",
+          "ಉಸಿರಾಟದ ತೊಂದರೆ ಅಥವಾ ಕಾಲು ಊತ ಇದೆಯೇ ಪರಿಶೀಲಿಸಿ"
+        ],
+        "hi": [
+          "ब्लड बैंक वाले CHC/DH में तुरंत 108 से रेफर करें",
+          "सांस फूलने या पैरों की सूजन की जांच करें; मरीज को आराम कराएं"
+        ]
+      }
+    },
+    {
+      "id": "RF_CHOLERA_SHOCK",
+      "rule": {
+        "all": [
+          { "symptom_any": ["rice_water_stool", "watery_diarrhea"] },
+          {
+            "any": [
+              { "symptom": "sunken_eyes" },
+              { "symptom": "altered_sensorium" },
+              { "symptom": "persistent_vomiting" },
+              { "vital": "bp_systolic", "op": "<", "value": 90 }
+            ]
+          }
+        ]
+      },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "OTHER",
+      "advice_key": "rf.cholera_shock",
+      "title": {
+        "en": "Severe Dehydration / Suspected Cholera Shock",
+        "kn": "ತೀವ್ರ ನಿರ್ಜಲೀಕರಣ / ಕಾಲರಾ ಆಘಾತ ಶಂಕೆ",
+        "hi": "गंभीर निर्जलीकरण / हैजा शॉक का संदेह"
+      },
+      "advice": {
+        "en": "EMERGENCY: Severe dehydration or shock with acute diarrhea. Call 108 immediately for IV fluids (Ringer's Lactate) and start ORS sips if conscious.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ತೀವ್ರ ಭೇದಿ ಮತ್ತು ನಿರ್ಜಲೀಕರಣ. IV ದ್ರವ ಚಿಕಿತ್ಸೆಗಾಗಿ ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ. ಪ್ರಜ್ಞೆಯಿದ್ದರೆ ORS ಕುಡಿಸುತ್ತಿರಿ.",
+        "hi": "आपातकाल: दस्त के साथ गंभीर डिहाइड्रेशन या शॉक। IV फ्लूइड के लिए तुरंत 108 पर कॉल करें और होश में होने पर ORS पिलाते रहें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately for urgent IV Ringer's Lactate therapy",
+          "Give frequent small sips of ORS if patient can drink",
+          "Notify PHC/IDSP if profuse rice-water stools suggest cholera"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ IV ದ್ರವ ಚಿಕಿತ್ಸೆಗಾಗಿ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ",
+          "ರೋಗಿ ಕುಡಿಯಲು ಸಾಧ್ಯವಾದರೆ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ORS ಕೊಡಿ",
+          "ಅಕ್ಕಿ ನೀರಿನಂತಹ ಭೇದಿಯಾಗಿದ್ದರೆ PHC/IDSP ಗೆ ತಿಳಿಸಿ"
+        ],
+        "hi": [
+          "तुरंत IV फ्लूइड के लिए 108 पर कॉल करें",
+          "यदि मरीज पी सके तो थोड़ा-थोड़ा ORS पिलाएं",
+          "चावल के मांड जैसे दस्त होने पर PHC/IDSP को सूचित करें"
+        ]
+      }
+    },
+    {
+      "id": "RF_SNAKEBITE",
+      "rule": { "symptom": "snakebite" },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "OTHER",
+      "advice_key": "rf.snakebite",
+      "title": {
+        "en": "Snakebite Emergency",
+        "kn": "ಹಾವು ಕಡಿತ ತುರ್ತು ಪರಿಸ್ಥಿತಿ",
+        "hi": "सर्पदंश की आपात स्थिति"
+      },
+      "advice": {
+        "en": "EMERGENCY: Snakebite! Call 108 immediately for Anti-Snake Venom (ASV) at CHC/DH. Immobilize the bitten limb; do NOT cut, suck, or tie tight tourniquet.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ಹಾವು ಕಡಿತ! ASV ಚಿಕಿತ್ಸೆಗಾಗಿ ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ. ಕಡಿದ ಭಾಗವನ್ನು ಅಲ್ಲಾಡಿಸದೆ ಸ್ಥಿರವಾಗಿಡಿ; ಕತ್ತರಿಸಬೇಡಿ, ಹೀರಬೇಡಿ.",
+        "hi": "आपातकाल: सांप ने काटा है! एंटी-स्नेक वेनम (ASV) के लिए तुरंत 108 पर कॉल करें। काटे हुए अंग को स्थिर रखें; काटें, चूसें या कसकर न बांधें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately and rush to nearest ASV-stocked CHC/DH",
+          "Reassure patient and immobilize limb below heart level with splint",
+          "Do NOT apply tourniquets, ice, herbal pastes, or make incisions"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ ASV ಲಭ್ಯವಿರುವ CHC/DH ಗೆ ಕರೆದೊಯ್ಯಿರಿ",
+          "ರೋಗಿಗೆ ಧೈರ್ಯ ತುಂಬಿ ಮತ್ತು ಕಡಿದ ಕೈ/ಕಾಲನ್ನು ಸ್ಥಿರವಾಗಿಡಿ",
+          "ಕತ್ತರಿಸುವುದು, ಗಟ್ಟಿಯಾಗಿ ಕಟ್ಟುವುದು ಅಥವಾ ನಾಟಿ ಔಷಧಿ ಹಚ್ಚಬೇಡಿ"
+        ],
+        "hi": [
+          "तुरंत 108 पर कॉल करें और ASV वाले CHC/DH ले जाएं",
+          "मरीज को शांत रखें और काटे हुए अंग को खपच्ची से स्थिर रखें",
+          "चीरा न लगाएं, मुंह से न चूसें और न ही जड़ी-बूटी लगाएं"
+        ]
+      }
+    },
+    {
+      "id": "RF_ALTERED_SENSORIUM",
+      "rule": { "symptom": "altered_sensorium" },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "OTHER",
+      "advice_key": "rf.altered_sensorium",
+      "title": {
+        "en": "Altered Sensorium / Unconsciousness",
+        "kn": "ಪ್ರಜ್ಞಾಹೀನತೆ / ತೀವ್ರ ಗೊಂದಲ",
+        "hi": "बेहोशी / मानसिक भ्रम"
+      },
+      "advice": {
+        "en": "EMERGENCY: Altered consciousness or confusion is a life-threatening warning sign. Call 108 immediately for urgent hospital care.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ಪ್ರಜ್ಞೆ ತಪ್ಪುವುದು ಅಥವಾ ಗೊಂದಲವು ಗಂಭೀರ ಅಪಾಯದ ಲಕ್ಷಣವಾಗಿದೆ. ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ.",
+        "hi": "आपातकाल: बेहोशी या भ्रम की स्थिति गंभीर खतरे का संकेत है। तुरंत 108 पर कॉल करें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately and place patient in recovery position",
+          "Check blood glucose if glucometer is available; do not force oral fluids"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ ಮತ್ತು ರೋಗಿಯನ್ನು ಪಕ್ಕಕ್ಕೆ ಮಲಗಿಸಿ",
+          "ಲಭ್ಯವಿದ್ದರೆ ರಕ್ತದ ಸಕ್ಕರೆ ಪರೀಕ್ಷಿಸಿ; ಬಾಯಿಗೆ ಬಲವಂತವಾಗಿ ನೀರು ಕೊಡಬೇಡಿ"
+        ],
+        "hi": [
+          "तुरंत 108 पर कॉल करें और मरीज को करवट लिटाएं",
+          "उपलब्ध हो तो ब्लड शुगर जांचें; बेहोशी में मुंह से कुछ न पिलाएं"
+        ]
+      }
+    },
+    {
+      "id": "RF_DENGUE_WARNING",
+      "rule": {
+        "any": [
+          { "symptom": "bleeding_gums_nose" },
+          { "vital": "platelets", "op": "<", "value": 50000 },
+          {
+            "all": [
+              { "symptom_any": ["high_fever", "fever"] },
+              { "symptom_any": ["severe_abdominal_pain", "persistent_vomiting"] }
+            ]
+          }
+        ]
+      },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "HIGH_FEVER",
+      "advice_key": "rf.dengue_warning",
+      "title": {
+        "en": "Severe Fever / Dengue Warning Signs",
+        "kn": "ತೀವ್ರ ಜ್ವರ / ಡೆಂಗ್ಯೂ ಅಪಾಯದ ಲಕ್ಷಣಗಳು",
+        "hi": "तेज़ बुखार / डेंगू के खतरे के लक्षण"
+      },
+      "advice": {
+        "en": "EMERGENCY: Bleeding, very low platelets (< 50,000), or severe abdominal pain/vomiting with fever. Call 108 immediately. Avoid ibuprofen/aspirin.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ರಕ್ತಸ್ರಾವ, ಅತಿ ಕಡಿಮೆ ಪ್ಲೇಟ್‌ಲೆಟ್ ಅಥವಾ ಜ್ವರದೊಂದಿಗೆ ತೀವ್ರ ಹೊಟ್ಟೆನೋವು/ವಾಂತಿ. ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ. ನೋವು ನಿವಾರಕ ಮಾತ್ರೆ (Ibuprofen/Aspirin) ನೀಡಬೇಡಿ.",
+        "hi": "आपातकाल: रक्तस्राव, बहुत कम प्लेटलेट्स (< 50,000), या बुखार के साथ तेज़ पेट दर्द/उल्टी। तुरंत 108 पर कॉल करें। इबुप्रोफेन/एस्पिरिन न दें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 / arrange immediate hospital transfer",
+          "Strictly advise against NSAIDs (ibuprofen, diclofenac, aspirin)"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ 108 ಮೂಲಕ ಆಸ್ಪತ್ರೆಗೆ ಕಳುಹಿಸಿ",
+          "Ibuprofen/Diclofenac/Aspirin ನೀಡದಂತೆ ಎಚ್ಚರಿಸಿ"
+        ],
+        "hi": [
+          "तुरंत 108 के माध्यम से अस्पताल भेजें",
+          "इबुप्रोफेन, डाइक्लोफेनाक या एस्पिरिन बिल्कुल न देने की सलाह दें"
+        ]
+      }
+    },
+    {
+      "id": "RF_MATERNAL_DANGER_OTHER",
+      "rule": {
+        "all": [
+          { "patient": "is_pregnant", "op": "==", "value": true },
+          {
+            "any": [
+              { "symptom": "reduced_fetal_movement" },
+              { "symptom": "leaking_fluid" },
+              { "symptom": "severe_abdominal_pain" },
+              { "vital": "bp_diastolic", "op": ">=", "value": 110 },
+              { "vital": "fetal_heart_rate", "op": "<", "value": 110 },
+              { "vital": "fetal_heart_rate", "op": ">", "value": 160 }
+            ]
+          }
+        ]
+      },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "SUSPECTED_PREECLAMPSIA",
+      "advice_key": "rf.maternal_danger",
+      "title": {
+        "en": "Obstetric Danger Sign in Pregnancy",
+        "kn": "ಗರ್ಭಾವಸ್ಥೆಯ ಅಪಾಯದ ಲಕ್ಷಣ",
+        "hi": "गर्भावस्था में खतरे का लक्षण"
+      },
+      "advice": {
+        "en": "EMERGENCY: Pregnancy danger sign detected (reduced fetal movement, fluid leak, severe pain, or abnormal fetal heart rate/BP). Call 108 immediately.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ಗರ್ಭಾವಸ್ಥೆಯ ಅಪಾಯದ ಲಕ್ಷಣ ಕಂಡುಬಂದಿದೆ. ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ FRU/CHC ಗೆ ತೆರಳಿ.",
+        "hi": "आपातकाल: गर्भावस्था में खतरे का संकेत (कम भ्रूण गति, पानी रिसाव, तेज़ दर्द, या असामान्य FHR/BP)। तुरंत 108 पर कॉल करें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately for urgent obstetric evaluation at FRU",
+          "Monitor maternal vitals and accompany/notify receiving facility"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ FRU ಆಸ್ಪತ್ರೆಗೆ 108 ಮೂಲಕ ಕರೆದೊಯ್ಯಿರಿ",
+          "ತಾಯಿಯ ಬಿಪಿ/ನಾಡಿಮಿಡಿತ ಗಮನಿಸಿ ಮತ್ತು ವೈದ್ಯರಿಗೆ ತಿಳಿಸಿ"
+        ],
+        "hi": [
+          "FRU में तुरंत जांच के लिए 108 पर कॉल करें",
+          "माता के वाइटल्स पर नज़र रखें और अस्पताल को सूचित करें"
+        ]
+      }
+    },
+    {
+      "id": "RF_HYPERTENSIVE_CRISIS",
+      "rule": {
+        "any": [
+          { "vital": "bp_systolic", "op": ">=", "value": 180 },
+          { "vital": "bp_diastolic", "op": ">=", "value": 120 },
+          {
+            "all": [
+              { "symptom": "chest_pain" },
+              {
+                "any": [
+                  { "symptom": "shortness_of_breath" },
+                  { "vital": "bp_systolic", "op": ">=", "value": 160 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "OTHER",
+      "advice_key": "rf.hypertensive_crisis",
+      "title": {
+        "en": "Hypertensive Crisis / Acute Chest Pain",
+        "kn": "ಅತಿ ತೀವ್ರ ರಕ್ತದೊತ್ತಡ / ತೀವ್ರ ಎದೆ ನೋವು",
+        "hi": "हाइपरटेंसिव क्राइसिस / सीने में तेज़ दर्द"
+      },
+      "advice": {
+        "en": "EMERGENCY: Severely elevated BP (>= 180/120 mmHg) or chest pain with breathlessness. Call 108 immediately and keep patient at complete rest.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ರಕ್ತದೊತ್ತಡ ಅತಿ ಹೆಚ್ಚಾಗಿದೆ (>= 180/120 mmHg) ಅಥವಾ ಎದೆ ನೋವು ಇದೆ. ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ.",
+        "hi": "आपातकाल: अत्यधिक उच्च रक्तचाप (>= 180/120 mmHg) या सांस फूलने के साथ सीने में दर्द। तुरंत 108 पर कॉल करें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately; keep patient seated/resting calmly",
+          "Do not give sublingual nifedipine without physician order"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ; ರೋಗಿಯನ್ನು ವಿಶ್ರಾಂತಿಯಲ್ಲಿಡಿ",
+          "ವೈದ್ಯರ ಸಲಹೆ ಇಲ್ಲದೆ ತುರ್ತು ಬಿಪಿ ಮಾತ್ರೆ ನೀಡಬೇಡಿ"
+        ],
+        "hi": [
+          "तुरंत 108 पर कॉल करें; मरीज को आराम से बैठाएं",
+          "डॉक्टर के बिना कोई बीपी की गोली न दें"
+        ]
+      }
+    },
+    {
+      "id": "RF_SEVERE_RESPIRATORY_DISTRESS",
+      "rule": {
+        "any": [
+          { "symptom": "chest_indrawing" },
+          { "symptom": "hemoptysis" },
+          {
+            "all": [
+              { "symptom": "shortness_of_breath" },
+              { "vital": "resp_rate", "op": ">=", "value": 30 }
+            ]
+          }
+        ]
+      },
+      "risk": "EMERGENCY",
+      "call_108": true,
+      "urgency": "EMERGENCY",
+      "reason_category": "RESPIRATORY_DISTRESS",
+      "advice_key": "rf.respiratory_distress",
+      "title": {
+        "en": "Severe Respiratory Distress / Hemoptysis",
+        "kn": "ತೀವ್ರ ಉಸಿರಾಟದ ತೊಂದರೆ / ರಕ್ತ ಕೆಮ್ಮು",
+        "hi": "गंभीर श्वसन संकट / खांसी में खून"
+      },
+      "advice": {
+        "en": "EMERGENCY: Severe breathing difficulty, chest indrawing, or coughing up blood. Call 108 immediately for hospital care.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ತೀವ್ರ ಉಸಿರಾಟದ ತೊಂದರೆ ಅಥವಾ ಕೆಮ್ಮಿನಲ್ಲಿ ರಕ್ತ. ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯಿರಿ.",
+        "hi": "आपातकाल: सांस लेने में गंभीर तकलीफ़, पसलियां चलना, या खांसी में खून आना। तुरंत 108 पर कॉल करें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately; keep airway clear and patient propped up",
+          "Wear mask if hemoptysis/suspected TB"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ; ರೋಗಿಯನ್ನು ಎತ್ತರಿಸಿ ಕುಳ್ಳಿರಿಸಿ",
+          "ರಕ್ತ ಕೆಮ್ಮು ಇದ್ದರೆ ಮಾಸ್ಕ್ ಧರಿಸಿ"
+        ],
+        "hi": [
+          "तुरंत 108 पर कॉल करें; मरीज को सहारा देकर बैठाएं",
+          "खांसी में खून होने पर मास्क पहनें"
+        ]
+      }
+    },
+    {
+      "id": "RF_DYSENTERY_HIGH_FEVER",
+      "rule": {
+        "all": [
+          { "symptom": "blood_in_stool" },
+          { "symptom_any": ["high_fever", "severe_abdominal_pain", "sunken_eyes"] }
+        ]
+      },
+      "risk": "HIGH",
+      "call_108": false,
+      "urgency": "URGENT",
+      "reason_category": "OTHER",
+      "advice_key": "rf.dysentery_urgent",
+      "title": {
+        "en": "Acute Dysentery with High Fever / Dehydration",
+        "kn": "ತೀವ್ರ ಜ್ವರದೊಂದಿಗೆ ರಕ್ತಭೇದಿ",
+        "hi": "तेज़ बुखार के साथ खूनी पेचिश"
+      },
+      "advice": {
+        "en": "URGENT: Blood in stool with high fever or dehydration. Refer to PHC/CHC doctor today for antibiotic evaluation and hydration.",
+        "kn": "ತುರ್ತು ವೈದ್ಯರ ಭೇಟಿ ಅಗತ್ಯ: ಮಲದಲ್ಲಿ ರಕ್ತದೊಂದಿಗೆ ಜ್ವರ/ನಿರ್ಜಲೀಕರಣ. ಇಂದೇ PHC ವೈದ್ಯರಿಗೆ ತೋರಿಸಿ.",
+        "hi": "तत्काल जांच आवश्यक: मल में खून के साथ तेज़ बुखार या पानी की कमी। आज ही PHC/CHC डॉक्टर को दिखाएं।"
+      },
+      "asha_actions": {
+        "en": [
+          "Start ORS immediately and arrange urgent PHC/CHC visit today",
+          "Monitor stool frequency and hydration"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ ORS ನೀಡಿ ಮತ್ತು ಇಂದೇ PHC/CHC ಗೆ ಕಳುಹಿಸಿ",
+          "ಭೇದಿ ಮತ್ತು ನೀರಿನ ಮಟ್ಟ ಗಮನಿಸಿ"
+        ],
+        "hi": [
+          "तुरंत ORS शुरू करें और आज ही PHC/CHC भेजें",
+          "दस्त की आवृत्ति और पानी की कमी की निगरानी करें"
+        ]
+      }
+    },
+    {
+      "id": "RF_PREGNANCY_HTN",
+      "rule": {
+        "all": [
+          { "patient": "is_pregnant", "op": "==", "value": true },
+          {
+            "any": [
+              { "vital": "bp_systolic", "op": ">=", "value": 140 },
+              { "vital": "bp_diastolic", "op": ">=", "value": 90 }
+            ]
+          }
+        ]
+      },
+      "risk": "HIGH",
+      "call_108": false,
+      "urgency": "URGENT",
+      "reason_category": "SUSPECTED_PREECLAMPSIA",
+      "advice_key": "rf.pregnancy_htn",
+      "title": {
+        "en": "High Blood Pressure in Pregnancy (>= 140/90)",
+        "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಹೆಚ್ಚಿನ ರಕ್ತದೊತ್ತಡ (>= 140/90)",
+        "hi": "गर्भावस्था में उच्च रक्तचाप (>= 140/90)"
+      },
+      "advice": {
+        "en": "URGENT: High BP (>= 140/90 mmHg) in pregnancy. Refer urgently to PHC/FRU doctor today for urine protein and pre-eclampsia check.",
+        "kn": "ತುರ್ತು ವೈದ್ಯರ ಭೇಟಿ: ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಬಿಪಿ ಹೆಚ್ಚಾಗಿದೆ (>= 140/90). ಮೂತ್ರ ಪರೀಕ್ಷೆ ಮತ್ತು ವೈದ್ಯಕೀಯ ತಪಾಸಣೆಗಾಗಿ ಇಂದೇ PHC/FRU ಗೆ ಕಳುಹಿಸಿ.",
+        "hi": "तत्काल जांच आवश्यक: गर्भावस्था में बीपी >= 140/90 mmHg है। यूरिन प्रोटीन और प्री-एक्लम्पसिया जांच के लिए आज ही PHC/FRU भेजें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Refer to PHC/FRU same day for urine albumin and medical officer review",
+          "Educate family on danger signs (headache, blurred vision, swelling)"
+        ],
+        "kn": [
+          "ಅದೇ ದಿನ PHC/FRU ಗೆ ಕಳುಹಿಸಿ ಮೂತ್ರ ಆಲ್ಬುಮಿನ್ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ",
+          "ಕುಟುಂಬಕ್ಕೆ ಅಪಾಯದ ಲಕ್ಷಣಗಳ ಬಗ್ಗೆ ತಿಳಿಸಿ"
+        ],
+        "hi": [
+          "उसी दिन यूरिन एल्ब्यूमिन जांच हेतु PHC/FRU रेफर करें",
+          "परिवार को खतरे के लक्षणों (सिरदर्द, धुंधला दिखना, सूजन) के बारे में बताएं"
+        ]
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "malaria",
+      "name": { "en": "Malaria", "kn": "ಮಲೇರಿಯಾ", "hi": "मलेरिया" },
+      "base_risk": "MEDIUM",
+      "urgency": "ROUTINE",
+      "refer": false,
+      "reason_category": "HIGH_FEVER",
+      "min_score": 3.0,
+      "symptom_weights": {
+        "chills_rigors": 2.5,
+        "high_fever": 2.0,
+        "fever": 1.5,
+        "headache": 1.0,
+        "vomiting": 0.8,
+        "pallor": 0.8,
+        "jaundice": 0.8,
+        "dark_urine": 1.0
+      },
+      "vital_boosts": [
+        { "code": "temperature_c", "op": ">=", "value": 38.5, "boost": 1.5 },
+        { "code": "hemoglobin", "op": "<", "value": 9, "boost": 0.8 }
+      ],
+      "escalations": [
+        {
+          "when": {
+            "all": [
+              { "patient": "is_pregnant", "op": "==", "value": true },
+              { "symptom_any": ["fever", "high_fever", "chills_rigors"] }
+            ]
+          },
+          "risk": "HIGH",
+          "call_108": false
+        },
+        {
+          "when": {
+            "any": [
+              { "symptom": "altered_sensorium" },
+              { "symptom": "convulsions" },
+              { "symptom": "dark_urine" },
+              { "symptom": "persistent_vomiting" }
+            ]
+          },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.malaria",
+      "advice": {
+        "en": "Possible malaria (fever with chills). Perform Malaria RDT immediately and visit PHC for confirmatory blood smear and appropriate treatment.",
+        "kn": "ಮಲೇರಿಯಾ ಶಂಕೆ (ಚಳಿ ಜ್ವರ). ತಕ್ಷಣ ಮಲೇರಿಯಾ RDT ಪರೀಕ್ಷೆ ಮಾಡಿ ಮತ್ತು ಚಿಕಿತ್ಸೆಗಾಗಿ PHC ಭೇಟಿ ನೀಡಿ.",
+        "hi": "मलेरिया का संदेह (ठंड लगकर बुखार)। तुरंत मलेरिया RDT जांच करें और उपचार हेतु PHC जाएं।"
+      },
+      "asha_actions": {
+        "en": [
+          "Perform bivalent Malaria RDT and prepare blood slide if trained",
+          "Refer to PHC if pregnant, RDT negative with persistent fever, or danger signs",
+          "Follow up in 48 hours for fever clearance"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ ಮಲೇರಿಯಾ RDT ಪರೀಕ್ಷೆ ಮಾಡಿ",
+          "ಗರ್ಭಿಣಿಯಾಗಿದ್ದರೆ ಅಥವಾ ಅಪಾಯದ ಲಕ್ಷಣವಿದ್ದರೆ PHC ಗೆ ಕಳುಹಿಸಿ",
+          "48 ಗಂಟೆಗಳಲ್ಲಿ ಮತ್ತೆ ಭೇಟಿ ನೀಡಿ"
+        ],
+        "hi": [
+          "तुरंत मलेरिया RDT जांच करें",
+          "गर्भवती होने या खतरे के लक्षण होने पर PHC रेफर करें",
+          "48 घंटे में बुखार की दोबारा जांच करें"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["Paracetamol tablet (for fever relief)", "ORS packet (oral hydration)"],
+        "kn": ["ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಮಾತ್ರೆ (ಜ್ವರ ಕಡಿಮೆ ಮಾಡಲು)", "ORS ಪ್ಯಾಕೆಟ್"],
+        "hi": ["पैरासिटामोल गोली (बुखार के लिए)", "ORS पैकेट"]
+      },
+      "self_care": {
+        "en": [
+          "Drink plenty of fluids and ORS",
+          "Use tepid sponging for high fever and sleep under an insecticide-treated bed net"
+        ],
+        "kn": [
+          "ಹೆಚ್ಚು ನೀರು ಮತ್ತು ORS ಕುಡಿಯಿರಿ",
+          "ತಂಪು ನೀರಿನ ಒರೆಸುವಿಕೆ ಮಾಡಿ ಮತ್ತು ಸೊಳ್ಳೆ ಪರದೆ ಬಳಸಿ"
+        ],
+        "hi": [
+          "खूब पानी और ORS पिएं",
+          "तेज़ बुखार में गीले कपड़े से पोंछें और मच्छरदानी का उपयोग करें"
+        ]
+      },
+      "differentials": ["dengue", "typhoid", "pneumonia"]
+    },
+    {
+      "id": "dengue",
+      "name": { "en": "Dengue", "kn": "ಡೆಂಗ್ಯೂ", "hi": "डेंगू" },
+      "base_risk": "MEDIUM",
+      "urgency": "ROUTINE",
+      "refer": false,
+      "reason_category": "HIGH_FEVER",
+      "min_score": 3.2,
+      "symptom_weights": {
+        "high_fever": 2.0,
+        "fever": 1.2,
+        "retro_orbital_pain": 2.5,
+        "joint_pain": 1.8,
+        "rash": 1.5,
+        "severe_headache": 1.5,
+        "headache": 0.8,
+        "bleeding_gums_nose": 3.0,
+        "severe_abdominal_pain": 1.5,
+        "persistent_vomiting": 1.5
+      },
+      "vital_boosts": [
+        { "code": "platelets", "op": "<", "value": 150000, "boost": 1.5 },
+        { "code": "platelets", "op": "<", "value": 100000, "boost": 2.0 },
+        { "code": "temperature_c", "op": ">=", "value": 38.5, "boost": 1.0 }
+      ],
+      "escalations": [
+        {
+          "when": { "vital": "platelets", "op": "<", "value": 100000 },
+          "risk": "HIGH",
+          "call_108": false
+        },
+        {
+          "when": {
+            "any": [
+              { "symptom": "bleeding_gums_nose" },
+              { "symptom": "severe_abdominal_pain" },
+              { "symptom": "persistent_vomiting" },
+              { "vital": "platelets", "op": "<", "value": 50000 }
+            ]
+          },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.dengue",
+      "advice": {
+        "en": "Suspected Dengue fever. Maintain strict oral hydration and get NS1/CBC platelet test at PHC. Strictly AVOID ibuprofen, aspirin, or diclofenac.",
+        "kn": "ಡೆಂಗ್ಯೂ ಜ್ವರದ ಶಂಕೆ. ಹೆಚ್ಚು ದ್ರವಾಹಾರ ಸೇವಿಸಿ ಮತ್ತು PHC ಯಲ್ಲಿ ಪ್ಲೇಟ್‌ಲೆಟ್/NS1 ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ. Ibuprofen, Aspirin ಮಾತ್ರೆಗಳನ್ನು ಸೇವಿಸಬೇಡಿ.",
+        "hi": "डेंगू बुखार का संदेह। खूब तरल पदार्थ लें और PHC में NS1/प्लेटलेट जांच कराएं। इबुप्रोफेन, एस्पिरिन या डाइक्लोफेनाक बिल्कुल न लें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Advise PHC visit for NS1 antigen and CBC/platelet monitoring",
+          "Warn against NSAIDs; watch daily for abdominal pain, vomiting, or bleeding"
+        ],
+        "kn": [
+          "NS1 ಮತ್ತು ಪ್ಲೇಟ್‌ಲೆಟ್ ಪರೀಕ್ಷೆಗಾಗಿ PHC ಗೆ ಕಳುಹಿಸಿ",
+          "ನೋವು ನಿವಾರಕ ಮಾತ್ರೆ ಬೇಡವೆಂದು ತಿಳಿಸಿ; ರಕ್ತಸ್ರಾವ/ಹೊಟ್ಟೆನೋವು ಗಮನಿಸಿ"
+        ],
+        "hi": [
+          "NS1 और प्लेटलेट जांच के लिए PHC भेजें",
+          "दर्द निवारक दवाओं से मना करें; पेट दर्द, उल्टी या रक्तस्राव पर नज़र रखें"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["Paracetamol tablet only (safe antipyretic)", "ORS packet"],
+        "kn": ["ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಮಾತ್ರೆ ಮಾತ್ರ", "ORS ಪ್ಯಾಕೆಟ್"],
+        "hi": ["केवल पैरासिटामोल गोली", "ORS पैकेट"]
+      },
+      "self_care": {
+        "en": [
+          "Drink ORS, coconut water, and clean fluids frequently",
+          "Rest and return immediately if vomiting, abdominal pain, or bleeding occurs"
+        ],
+        "kn": [
+          "ORS, ಎಳನೀರು ಮತ್ತು ಶುದ್ಧ ದ್ರವಗಳನ್ನು ಪದೇ ಪದೇ ಕುಡಿಯಿರಿ",
+          "ಸಂಪೂರ್ಣ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ; ರಕ್ತಸ್ರಾವ ಅಥವಾ ವಾಂತಿಯಾದರೆ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಬನ್ನಿ"
+        ],
+        "hi": [
+          "बार-बार ORS, नारियल पानी और तरल पदार्थ पिएं",
+          "आराम करें और उल्टी, पेट दर्द या खून आने पर तुरंत अस्पताल जाएं"
+        ]
+      },
+      "differentials": ["malaria", "typhoid"]
+    },
+    {
+      "id": "typhoid",
+      "name": { "en": "Typhoid (Enteric Fever)", "kn": "ಟೈಫಾಯಿಡ್ ಜ್ವರ", "hi": "टाइफाइड बुखार" },
+      "base_risk": "MEDIUM",
+      "urgency": "ROUTINE",
+      "refer": false,
+      "reason_category": "HIGH_FEVER",
+      "min_score": 3.5,
+      "symptom_weights": {
+        "high_fever": 2.0,
+        "fever": 1.5,
+        "abdominal_pain": 1.5,
+        "headache": 1.2,
+        "fatigue": 0.8,
+        "vomiting": 0.8,
+        "watery_diarrhea": 0.8
+      },
+      "vital_boosts": [
+        { "code": "temperature_c", "op": ">=", "value": 38.5, "boost": 1.2 },
+        { "code": "heart_rate", "op": "<", "value": 70, "boost": 0.5 }
+      ],
+      "escalations": [
+        {
+          "when": {
+            "patient": "symptom_duration_days",
+            "op": ">=",
+            "value": 5
+          },
+          "risk": "HIGH",
+          "call_108": false
+        },
+        {
+          "when": {
+            "any": [
+              { "symptom": "severe_abdominal_pain" },
+              { "symptom": "altered_sensorium" },
+              {
+                "all": [
+                  { "symptom": "blood_in_stool" },
+                  { "vital": "bp_systolic", "op": "<", "value": 90 }
+                ]
+              }
+            ]
+          },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.typhoid",
+      "advice": {
+        "en": "Suspected Typhoid / sustained fever. Visit PHC doctor for clinical evaluation and blood culture/Typhidot test before starting antibiotics.",
+        "kn": "ಟೈಫಾಯಿಡ್ ಜ್ವರದ ಶಂಕೆ. ರಕ್ತ ಪರೀಕ್ಷೆ ಮತ್ತು ವೈದ್ಯರ ಸಲಹೆಗಾಗಿ PHC ಗೆ ಭೇಟಿ ನೀಡಿ.",
+        "hi": "टाइफाइड का संदेह। एंटीबायोटिक शुरू करने से पहले जांच और सलाह के लिए PHC डॉक्टर से मिलें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Refer to PHC for blood test and physician-prescribed therapy",
+          "Counsel family on boiled drinking water and handwashing with soap"
+        ],
+        "kn": [
+          "ರಕ್ತ ಪರೀಕ್ಷೆ ಮತ್ತು ವೈದ್ಯರ ಚಿಕಿತ್ಸೆಗಾಗಿ PHC ಗೆ ಕಳುಹಿಸಿ",
+          "ಕುದಿಸಿ ಆರಿಸಿದ ನೀರು ಮತ್ತು ಕೈ ತೊಳೆಯುವ ಬಗ್ಗೆ ತಿಳಿಸಿ"
+        ],
+        "hi": [
+          "रक्त जांच और डॉक्टर के उपचार के लिए PHC भेजें",
+          "उबला पानी पीने और साबुन से हाथ धोने की सलाह दें"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["Paracetamol tablet", "ORS packet"],
+        "kn": ["ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಮಾತ್ರೆ", "ORS ಪ್ಯಾಕೆಟ್"],
+        "hi": ["पैरासिटामोल गोली", "ORS पैकेट"]
+      },
+      "self_care": {
+        "en": [
+          "Drink boiled/safe water and eat soft, easily digestible food",
+          "Wash hands thoroughly after toilet use and before eating"
+        ],
+        "kn": [
+          "ಕುದಿಸಿ ಆರಿಸಿದ ಶುದ್ಧ ನೀರು ಕುಡಿಯಿರಿ ಮತ್ತು ಮೃದುವಾದ ಆಹಾರ ಸೇವಿಸಿ",
+          "ಶೌಚಾಲಯದ ನಂತರ ಮತ್ತು ಊಟಕ್ಕೆ ಮೊದಲು ಕೈ ತೊಳೆಯಿರಿ"
+        ],
+        "hi": [
+          "उबला हुआ सुरक्षित पानी पिएं और हल्का सुपाच्य भोजन करें",
+          "शौच के बाद और खाने से पहले साबुन से हाथ धोएं"
+        ]
+      },
+      "differentials": ["malaria", "dengue"]
+    },
+    {
+      "id": "tuberculosis",
+      "name": { "en": "Tuberculosis (TB)", "kn": "ಕ್ಷಯರೋಗ (TB)", "hi": "तपेदिक / टीबी (TB)" },
+      "base_risk": "HIGH",
+      "urgency": "URGENT",
+      "refer": true,
+      "reason_category": "RESPIRATORY_DISTRESS",
+      "min_score": 3.0,
+      "symptom_weights": {
+        "cough_2_weeks": 3.0,
+        "night_sweats": 2.0,
+        "weight_loss": 2.0,
+        "hemoptysis": 3.0,
+        "fever": 1.0,
+        "chest_pain": 1.0,
+        "fatigue": 0.5
+      },
+      "vital_boosts": [
+        { "code": "temperature_c", "op": ">=", "value": 37.8, "boost": 0.8 }
+      ],
+      "escalations": [
+        {
+          "when": {
+            "any": [
+              { "symptom": "hemoptysis" },
+              { "symptom": "shortness_of_breath" }
+            ]
+          },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.tuberculosis",
+      "advice": {
+        "en": "Presumptive TB (cough >= 2 weeks or TB symptoms). Refer urgently to PHC/NTEP DOTS centre for sputum AFB / CBNAAT test and free treatment.",
+        "kn": "ಕ್ಷಯರೋಗ (TB) ಶಂಕೆ (2 ವಾರಕ್ಕೂ ಹೆಚ್ಚು ಕೆಮ್ಮು). ಕಫ ಪರೀಕ್ಷೆ (AFB/CBNAAT) ಮತ್ತು ಉಚಿತ DOTS ಚಿಕಿತ್ಸೆಗಾಗಿ ತಕ್ಷಣ PHC ಗೆ ಕಳುಹಿಸಿ.",
+        "hi": "टीबी का संदेह (2 सप्ताह से अधिक खांसी)। बलगम जांच (AFB/CBNAAT) और मुफ्त DOTS उपचार के लिए तुरंत PHC/NTEP केंद्र भेजें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Refer to PHC/NTEP DMC for 2 sputum samples (spot + early morning) / CBNAAT",
+          "Advise cough hygiene (mask/cloth) and screen household contacts",
+          "Follow up in 7 days for sputum results and DOTS linkage"
+        ],
+        "kn": [
+          "2 ಕಫದ ಮಾದರಿ ಪರೀಕ್ಷೆಗಾಗಿ PHC/NTEP ಕೇಂದ್ರಕ್ಕೆ ಕಳುಹಿಸಿ",
+          "ಮಾಸ್ಕ್ ಧರಿಸಲು ತಿಳಿಸಿ ಮತ್ತು ಮನೆಯವರ ತಪಾಸಣೆ ಮಾಡಿ",
+          "7 ದಿನಗಳಲ್ಲಿ ವರದಿ ಮತ್ತು DOTS ಚಿಕಿತ್ಸೆ ಖಚಿತಪಡಿಸಿ"
+        ],
+        "hi": [
+          "बलगम जांच (CBNAAT) के लिए PHC/NTEP केंद्र भेजें",
+          "मास्क पहनने की सलाह दें और परिवार के सदस्यों की जांच करें",
+          "7 दिनों में रिपोर्ट और DOTS शुरू होने का फॉलो-अप करें"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["Mask for cough hygiene (refer to NTEP for free TB drugs)"],
+        "kn": ["ಮಾಸ್ಕ್ (ಉಚಿತ TB ಔಷಧಿಗಾಗಿ PHC ಗೆ ಕಳುಹಿಸಿ)"],
+        "hi": ["खांसी स्वच्छता हेतु मास्क (मुफ्त टीबी दवा के लिए PHC भेजें)"]
+      },
+      "self_care": {
+        "en": [
+          "Cover mouth and nose when coughing/sneezing and sleep in a well-ventilated room",
+          "Eat nutritious protein-rich food and complete sputum testing promptly"
+        ],
+        "kn": [
+          "ಕೆಮ್ಮುವಾಗ ಬಾಯಿ ಮುಚ್ಚಿಕೊಳ್ಳಿ ಮತ್ತು ಗಾಳಿಯಾಡುವ ಕೋಣೆಯಲ್ಲಿ ಇರಿ",
+          "ಪೌಷ್ಟಿಕ ಆಹಾರ ಸೇವಿಸಿ ಮತ್ತು ತಕ್ಷಣ ಕಫ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ"
+        ],
+        "hi": [
+          "खांसते समय मुंह ढकें और हवादार कमरे में रहें",
+          "पौष्टिक आहार लें और तुरंत बलगम की जांच कराएं"
+        ]
+      },
+      "differentials": ["pneumonia"]
+    },
+    {
+      "id": "pneumonia",
+      "name": { "en": "Pneumonia / Acute Respiratory Infection", "kn": "ನ್ಯುಮೋನಿಯಾ / ತೀವ್ರ ಶ್ವಾಸಕೋಶದ ಸೋಂಕು", "hi": "निमोनिया / तीव्र श्वसन संक्रमण" },
+      "base_risk": "HIGH",
+      "urgency": "URGENT",
+      "refer": true,
+      "reason_category": "RESPIRATORY_DISTRESS",
+      "min_score": 3.5,
+      "symptom_weights": {
+        "cough": 1.5,
+        "shortness_of_breath": 2.5,
+        "chest_indrawing": 3.0,
+        "chest_pain": 1.5,
+        "fever": 1.2,
+        "high_fever": 1.8,
+        "chills_rigors": 1.0,
+        "sore_throat": 0.5,
+        "loss_of_taste_smell": 0.5
+      },
+      "vital_boosts": [
+        { "code": "resp_rate", "op": ">=", "value": 25, "boost": 2.0 },
+        { "code": "spo2", "op": "<", "value": 95, "boost": 2.0 },
+        { "code": "temperature_c", "op": ">=", "value": 38.0, "boost": 1.0 }
+      ],
+      "escalations": [
+        {
+          "when": {
+            "any": [
+              { "vital": "spo2", "op": "<", "value": 92 },
+              { "symptom": "chest_indrawing" },
+              { "vital": "resp_rate", "op": ">=", "value": 30 }
+            ]
+          },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.pneumonia",
+      "advice": {
+        "en": "Suspected Pneumonia / lower respiratory infection. Urgent PHC/CHC doctor evaluation required for antibiotic therapy and oxygen assessment.",
+        "kn": "ನ್ಯುಮೋನಿಯಾ ಶಂಕೆ. ಆಮ್ಲಜನಕ ಪರೀಕ್ಷೆ ಮತ್ತು ಚಿಕಿತ್ಸೆಗಾಗಿ ತಕ್ಷಣ PHC/CHC ವೈದ್ಯರಿಗೆ ತೋರಿಸಿ.",
+        "hi": "निमोनिया का संदेह। एंटीबायोटिक उपचार और ऑक्सीजन जांच के लिए तुरंत PHC/CHC डॉक्टर को दिखाएं।"
+      },
+      "asha_actions": {
+        "en": [
+          "Count respiratory rate for full 60 seconds and check SpO2",
+          "Refer urgently to PHC/CHC; call 108 if SpO2 < 92% or chest indrawing"
+        ],
+        "kn": [
+          "ಪೂರ್ಣ 1 ನಿಮಿಷ ಉಸಿರಾಟದ ದರ ಮತ್ತು SpO2 ಪರೀಕ್ಷಿಸಿ",
+          "ತಕ್ಷಣ PHC/CHC ಗೆ ಕಳುಹಿಸಿ; SpO2 < 92% ಇದ್ದರೆ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ"
+        ],
+        "hi": [
+          "पूरे 60 सेकंड तक सांस की दर गिनें और SpO2 जांचें",
+          "तुरंत PHC/CHC रेफर करें; SpO2 < 92% या पसली धंसने पर 108 बुलाएं"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["Paracetamol tablet (for fever)", "ORS packet (hydration)"],
+        "kn": ["ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಮಾತ್ರೆ", "ORS ಪ್ಯಾಕೆಟ್"],
+        "hi": ["पैरासिटामोल गोली", "ORS पैकेट"]
+      },
+      "self_care": {
+        "en": [
+          "Keep warm, take small sips of warm fluids, and avoid smoke/dust",
+          "Watch closely for faster breathing or bluish lips and seek immediate help"
+        ],
+        "kn": [
+          "ಬೆಚ್ಚಗಿರಿ, ಬಿಸಿ ದ್ರವಗಳನ್ನು ಕುಡಿಯಿರಿ ಮತ್ತು ಹೊಗೆ/ಧೂಳಿನಿಂದ ದೂರವಿರಿ",
+          "ಉಸಿರಾಟ ವೇಗವಾದರೆ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ"
+        ],
+        "hi": [
+          "गर्म रहें, गुनगुने तरल पदार्थ पिएं और धुएं से बचें",
+          "सांस तेज़ चलने पर तुरंत अस्पताल जाएं"
+        ]
+      },
+      "differentials": ["tuberculosis", "malaria"]
+    },
+    {
+      "id": "diarrhoea",
+      "name": { "en": "Acute Diarrhoea / Gastroenteritis", "kn": "ತೀವ್ರ ಭೇದಿ / ಕರುಳಿನ ಸೋಂಕು", "hi": "तीव्र दस्त / आंत्रशोथ" },
+      "base_risk": "LOW",
+      "urgency": "ROUTINE",
+      "refer": false,
+      "reason_category": "OTHER",
+      "min_score": 2.5,
+      "symptom_weights": {
+        "watery_diarrhea": 2.5,
+        "rice_water_stool": 3.5,
+        "blood_in_stool": 4.0,
+        "vomiting": 1.2,
+        "persistent_vomiting": 2.0,
+        "abdominal_pain": 1.0,
+        "sunken_eyes": 2.5
+      },
+      "vital_boosts": [
+        { "code": "bp_systolic", "op": "<", "value": 90, "boost": 2.0 },
+        { "code": "heart_rate", "op": ">=", "value": 110, "boost": 1.0 }
+      ],
+      "escalations": [
+        {
+          "when": {
+            "any": [
+              { "symptom": "blood_in_stool" },
+              { "symptom": "persistent_vomiting" }
+            ]
+          },
+          "risk": "HIGH",
+          "call_108": false
+        },
+        {
+          "when": {
+            "any": [
+              { "symptom": "rice_water_stool" },
+              { "symptom": "sunken_eyes" },
+              { "vital": "bp_systolic", "op": "<", "value": 90 }
+            ]
+          },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.diarrhoea",
+      "advice": {
+        "en": "Acute diarrhoea. Start low-osmolarity ORS after every loose stool and Zinc supplementation (for children). Watch for dehydration signs.",
+        "kn": "ತೀವ್ರ ಭೇದಿ. ಪ್ರತಿ ಭೇದಿಯ ನಂತರ ORS ದ್ರಾವಣ ಮತ್ತು ಮಕ್ಕಳಿಗೆ ಜಿಂಕ್ ಮಾತ್ರೆ ನೀಡಿ. ನಿರ್ಜಲೀಕರಣದ ಲಕ್ಷಣಗಳನ್ನು ಗಮನಿಸಿ.",
+        "hi": "दस्त की समस्या। हर दस्त के बाद कम ऑस्मोलैरिटी वाला ORS और बच्चों को जिंक दें। पानी की कमी के लक्षणों पर नज़र रखें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Provide ORS packets and demonstrate correct preparation (1 packet in 1L clean water)",
+          "Provide Zinc 20 mg/day for 14 days (10 mg for infants < 6 months) and follow up in 48 hours"
+        ],
+        "kn": [
+          "ORS ಪ್ಯಾಕೆಟ್ ನೀಡಿ ಮತ್ತು ಸರಿಯಾಗಿ ತಯಾರಿಸುವ ವಿಧಾನ ತೋರಿಸಿ",
+          "ಮಕ್ಕಳಿಗೆ 14 ದಿನಗಳ ಜಿಂಕ್ ಮಾತ್ರೆ ನೀಡಿ ಮತ್ತು 2 ದಿನಗಳಲ್ಲಿ ಪರಿಶೀಲಿಸಿ"
+        ],
+        "hi": [
+          "ORS पैकेट दें और 1 लीटर साफ पानी में घोलना सिखाएं",
+          "बच्चों को 14 दिन तक जिंक की गोली दें और 48 घंटे में फॉलो-अप करें"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["ORS (Low-osmolarity) packet", "Zinc sulfate dispersible tablets"],
+        "kn": ["ORS ಪ್ಯಾಕೆಟ್", "ಜಿಂಕ್ ಮಾತ್ರೆಗಳು"],
+        "hi": ["ORS पैकेट", "जिंक की गोलियां"]
+      },
+      "self_care": {
+        "en": [
+          "Drink ORS frequently in small sips and continue normal soft food / breastfeeding",
+          "Return immediately if sunken eyes, persistent vomiting, blood in stool, or lethargy appears"
+        ],
+        "kn": [
+          "ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ORS ಕುಡಿಯುತ್ತಿರಿ ಮತ್ತು ಸಾಮಾನ್ಯ ಆಹಾರ/ತಾಯಿ ಹಾಲು ಮುಂದುವರಿಸಿ",
+          "ವಾಂತಿ ನಿಲ್ಲದಿದ್ದರೆ ಅಥವಾ ಮಲದಲ್ಲಿ ರಕ್ತ ಕಂಡರೆ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ"
+        ],
+        "hi": [
+          "थोड़ा-थोड़ा करके ORS पिएं और सामान्य नरम भोजन/स्तनपान जारी रखें",
+          "लगातार उल्टी, मल में खून या सुस्ती होने पर तुरंत अस्पताल जाएं"
+        ]
+      },
+      "differentials": ["typhoid"]
+    },
+    {
+      "id": "anaemia",
+      "name": { "en": "Anaemia", "kn": "ರಕ್ತಹೀನತೆ", "hi": "एनीमिया (खून की कमी)" },
+      "base_risk": "MEDIUM",
+      "urgency": "ROUTINE",
+      "refer": false,
+      "reason_category": "SEVERE_ANAEMIA",
+      "min_score": 2.5,
+      "symptom_weights": {
+        "pallor": 2.5,
+        "fatigue": 1.5,
+        "dizziness": 1.5,
+        "shortness_of_breath": 1.0
+      },
+      "vital_boosts": [
+        { "code": "hemoglobin", "op": "<", "value": 11.0, "boost": 2.5 },
+        { "code": "hemoglobin", "op": "<", "value": 9.0, "boost": 1.5 },
+        { "code": "hemoglobin", "op": "<", "value": 7.0, "boost": 2.0 }
+      ],
+      "escalations": [
+        {
+          "when": {
+            "any": [
+              { "vital": "hemoglobin", "op": "<", "value": 9.0 },
+              {
+                "all": [
+                  { "patient": "is_pregnant", "op": "==", "value": true },
+                  { "vital": "hemoglobin", "op": "<", "value": 11.0 }
+                ]
+              }
+            ]
+          },
+          "risk": "HIGH",
+          "call_108": false
+        },
+        {
+          "when": { "vital": "hemoglobin", "op": "<", "value": 7.0 },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.anaemia",
+      "advice": {
+        "en": "Suspected or confirmed Anaemia. Start/continue Iron and Folic Acid (IFA) supplementation per Anaemia Mukt Bharat protocol and get Hb rechecked.",
+        "kn": "ರಕ್ತಹೀನತೆ ಶಂಕೆ/ದೃಢೀಕರಣ. ಅನಿಮಿಯಾ ಮುಕ್ತ ಭಾರತ್ ನಿಯಮದಂತೆ ಕಬ್ಬಿಣಾಂಶ ಮತ್ತು ಫೋಲಿಕ್ ಆಸಿಡ್ (IFA) ಮಾತ್ರೆಗಳನ್ನು ಸೇವಿಸಿ ಮತ್ತು Hb ಮರುಪರೀಕ್ಷೆ ಮಾಡಿಸಿ.",
+        "hi": "एनीमिया का संदेह/पुष्टि। एनीमिया मुक्त भारत प्रोटोकॉल के अनुसार आयरन और फोलिक एसिड (IFA) की गोलियां लें और Hb की दोबारा जांच कराएं।"
+      },
+      "asha_actions": {
+        "en": [
+          "Check Hemoglobin with digital hemoglobinometer; dispense IFA tablets per protocol",
+          "Refer to PHC if Hb < 9 g/dL or pregnant with moderate/severe anaemia; call 108 if Hb < 7 g/dL"
+        ],
+        "kn": [
+          "ಡಿಜಿಟಲ್ ಮೀಟರ್ ಮೂಲಕ Hb ಪರೀಕ್ಷಿಸಿ ಮತ್ತು IFA ಮಾತ್ರೆ ನೀಡಿ",
+          "Hb < 9 ಇದ್ದರೆ PHC ಗೆ ಕಳುಹಿಸಿ; Hb < 7 ಇದ್ದರೆ ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ"
+        ],
+        "hi": [
+          "डिजिटल हीमोग्लोबिनोमीटर से Hb जांचें और IFA की गोलियां दें",
+          "Hb < 9 होने पर PHC भेजें; Hb < 7 होने पर तुरंत 108 पर कॉल करें"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["Iron and Folic Acid (IFA) tablets", "Albendazole 400 mg (deworming per guideline)"],
+        "kn": ["IFA (ಕಬ್ಬಿಣಾಂಶ ಮತ್ತು ಫೋಲಿಕ್ ಆಸಿಡ್) ಮಾತ್ರೆಗಳು", "ಅಲ್ಬೆಂಡಜೋಲ್ 400 mg"],
+        "hi": ["आयरन और फोलिक एसिड (IFA) की गोलियां", "एल्बेंडाजोल 400 mg"]
+      },
+      "self_care": {
+        "en": [
+          "Eat iron-rich foods (green leafy vegetables, jaggery, pulses, sprouted grams) with vitamin C (lemon/amla)",
+          "Avoid tea/coffee within 1 hour of taking IFA tablets"
+        ],
+        "kn": [
+          "ಸೊಪ್ಪು, ಬೆಲ್ಲ, ಕಾಳುಗಳು ಮತ್ತು ನಿಂಬೆಹಣ್ಣು/ನೆಲ್ಲಿಕಾಯಿ ಸೇವಿಸಿ",
+          "IFA ಮಾತ್ರೆ ತೆಗೆದುಕೊಂಡ 1 ಗಂಟೆಯೊಳಗೆ ಚಹಾ/ಕಾಫಿ ಕುಡಿಯಬೇಡಿ"
+        ],
+        "hi": [
+          "हरी पत्तेदार सब्जियां, गुड़, दालें और विटामिन C (नींबू/आंवला) खाएं",
+          "IFA गोली लेने के 1 घंटे के भीतर चाय या कॉफी न पिएं"
+        ]
+      },
+      "differentials": ["malaria", "maternal_danger"]
+    },
+    {
+      "id": "hypertension",
+      "name": { "en": "Hypertension (High BP)", "kn": "ಅಧಿಕ ರಕ್ತದೊತ್ತಡ", "hi": "उच्च रक्तचाप (हाई बीपी)" },
+      "base_risk": "MEDIUM",
+      "urgency": "ROUTINE",
+      "refer": false,
+      "reason_category": "OTHER",
+      "min_score": 2.5,
+      "symptom_weights": {
+        "headache": 1.2,
+        "severe_headache": 1.8,
+        "dizziness": 1.2,
+        "blurred_vision": 1.8,
+        "chest_pain": 1.5
+      },
+      "vital_boosts": [
+        { "code": "bp_systolic", "op": ">=", "value": 140, "boost": 2.5 },
+        { "code": "bp_diastolic", "op": ">=", "value": 90, "boost": 2.5 },
+        { "code": "bp_systolic", "op": ">=", "value": 160, "boost": 1.5 }
+      ],
+      "escalations": [
+        {
+          "when": {
+            "any": [
+              { "vital": "bp_systolic", "op": ">=", "value": 160 },
+              { "vital": "bp_diastolic", "op": ">=", "value": 110 },
+              { "patient": "is_pregnant", "op": "==", "value": true }
+            ]
+          },
+          "risk": "HIGH",
+          "call_108": false
+        },
+        {
+          "when": {
+            "any": [
+              { "vital": "bp_systolic", "op": ">=", "value": 180 },
+              { "vital": "bp_diastolic", "op": ">=", "value": 120 },
+              {
+                "all": [
+                  { "symptom": "chest_pain" },
+                  { "symptom": "shortness_of_breath" }
+                ]
+              }
+            ]
+          },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.hypertension",
+      "advice": {
+        "en": "Elevated Blood Pressure (>= 140/90 mmHg). Confirm with repeat resting measurement and consult PHC doctor for antihypertensive management.",
+        "kn": "ಅಧಿಕ ರಕ್ತದೊತ್ತಡ (>= 140/90 mmHg). ವಿಶ್ರಾಂತಿ ನಂತರ ಮತ್ತೊಮ್ಮೆ ಬಿಪಿ ಪರೀಕ್ಷಿಸಿ ಮತ್ತು PHC ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+        "hi": "उच्च रक्तचाप (>= 140/90 mmHg)। आराम के बाद दोबारा बीपी जांचें और उपचार के लिए PHC डॉक्टर से मिलें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Repeat resting BP after 15 minutes; check medication adherence if already diagnosed",
+          "Refer to PHC within 7 days (same day if BP >= 160/100 or pregnant)"
+        ],
+        "kn": [
+          "15 ನಿಮಿಷಗಳ ವಿಶ್ರಾಂತಿ ನಂತರ ಮತ್ತೆ ಬಿಪಿ ಅಳೆಯಿರಿ",
+          "7 ದಿನಗಳಲ್ಲಿ PHC ಗೆ ಕಳುಹಿಸಿ (ಬಿಪಿ >= 160/100 ಅಥವಾ ಗರ್ಭಿಣಿಯಾಗಿದ್ದರೆ ಅದೇ ದಿನ)"
+        ],
+        "hi": [
+          "15 मिनट आराम के बाद दोबारा बीपी मापें; पुरानी दवा की नियमितता जांचें",
+          "7 दिनों में PHC भेजें (बीपी >= 160/100 या गर्भवती होने पर उसी दिन)"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["No ASHA-kit BP drug; refer to Medical Officer for antihypertensive Rx"],
+        "kn": ["ASHA ಕಿಟ್‌ನಲ್ಲಿ ಬಿಪಿ ಔಷಧಿ ಇಲ್ಲ; ವೈದ್ಯರ ಬಳಿ ಕಳುಹಿಸಿ"],
+        "hi": ["ASHA किट में बीपी की दवा नहीं है; डॉक्टर के पास भेजें"]
+      },
+      "self_care": {
+        "en": [
+          "Reduce salt intake (< 5g/day), avoid pickles/papads, and walk 30 minutes daily",
+          "Take prescribed BP medicines regularly without skipping doses"
+        ],
+        "kn": [
+          "ಉಪ್ಪು ಸೇವನೆ ಕಡಿಮೆ ಮಾಡಿ (< 5 ಗ್ರಾಂ/ದಿನ) ಮತ್ತು ದಿನವೂ 30 ನಿಮಿಷ ನಡೆಯಿರಿ",
+          "ವೈದ್ಯರು ನೀಡಿದ ಬಿಪಿ ಮಾತ್ರೆಗಳನ್ನು ತಪ್ಪದೇ ಸೇವಿಸಿ"
+        ],
+        "hi": [
+          "नमक कम खाएं (< 5 ग्राम/दिन) और रोज 30 मिनट टहलें",
+          "डॉक्टर द्वारा बताई बीपी की दवा नियमित रूप से लें"
+        ]
+      },
+      "differentials": ["maternal_danger"]
+    },
+    {
+      "id": "diabetes",
+      "name": { "en": "Diabetes Mellitus", "kn": "ಮಧುಮೇಹ (ಸಕ್ಕರೆ ಕಾಯಿಲೆ)", "hi": "मधुमेह (डायबिटीज)" },
+      "base_risk": "MEDIUM",
+      "urgency": "ROUTINE",
+      "refer": false,
+      "reason_category": "LAB_ABNORMALITY",
+      "min_score": 3.0,
+      "symptom_weights": {
+        "polyuria": 2.0,
+        "polydipsia": 2.0,
+        "tingling_feet": 1.8,
+        "weight_loss": 1.2,
+        "fatigue": 0.8,
+        "blurred_vision": 1.0
+      },
+      "vital_boosts": [
+        { "code": "blood_glucose_fasting", "op": ">=", "value": 126, "boost": 3.0 },
+        { "code": "blood_glucose_random", "op": ">=", "value": 200, "boost": 3.0 },
+        { "code": "blood_glucose_random", "op": "<", "value": 70, "boost": 3.0 }
+      ],
+      "escalations": [
+        {
+          "when": {
+            "any": [
+              { "vital": "blood_glucose_random", "op": ">=", "value": 250 },
+              { "vital": "blood_glucose_fasting", "op": ">=", "value": 200 }
+            ]
+          },
+          "risk": "HIGH",
+          "call_108": false
+        },
+        {
+          "when": {
+            "any": [
+              { "vital": "blood_glucose_random", "op": ">", "value": 300 },
+              { "vital": "blood_glucose_random", "op": "<", "value": 70 },
+              { "symptom": "altered_sensorium" }
+            ]
+          },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.diabetes",
+      "advice": {
+        "en": "Suspected or uncontrolled Diabetes. Visit PHC for confirmatory fasting/PP blood glucose and physician-guided treatment.",
+        "kn": "ಮಧುಮೇಹ ಶಂಕೆ ಅಥವಾ ಅನಿಯಂತ್ರಿತ ರಕ್ತದ ಸಕ್ಕರೆ. ದೃಢೀಕರಣ ಮತ್ತು ಚಿಕಿತ್ಸೆಗಾಗಿ PHC ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಿ.",
+        "hi": "डायबिटीज या अनियंत्रित शुगर का संदेह। जांच की पुष्टि और उपचार के लिए PHC डॉक्टर से मिलें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Refer to PHC for Fasting/Postprandial glucose and HbA1c evaluation",
+          "If sugar < 70 mg/dL and conscious, give oral glucose/sugar water immediately and refer urgently"
+        ],
+        "kn": [
+          "ರಕ್ತದ ಸಕ್ಕರೆ ಪರೀಕ್ಷೆಗಾಗಿ PHC ಗೆ ಕಳುಹಿಸಿ",
+          "ಸಕ್ಕರೆ ಮಟ್ಟ < 70 ಇದ್ದರೆ ತಕ್ಷಣ ಸಕ್ಕರೆ ನೀರು ಕೊಟ್ಟು ಆಸ್ಪತ್ರೆಗೆ ಕಳುಹಿಸಿ"
+        ],
+        "hi": [
+          "फास्टिंग/पीपी शुगर जांच के लिए PHC भेजें",
+          "शुगर < 70 mg/dL होने और होश में होने पर तुरंत चीनी का घोल पिलाएं और अस्पताल भेजें"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["Oral glucose / sugar (only if conscious hypoglycemia < 70 mg/dL)"],
+        "kn": ["ಗ್ಲೂಕೋಸ್/ಸಕ್ಕರೆ ನೀರು (ಕಡಿಮೆ ಸಕ್ಕರೆ < 70 ಇದ್ದಲ್ಲಿ ಮಾತ್ರ)"],
+        "hi": ["ग्लूकोज / चीनी का घोल (केवल लो शुगर < 70 mg/dL होने पर)"]
+      },
+      "self_care": {
+        "en": [
+          "Avoid sugar, sweets, and sugary drinks; eat balanced high-fibre meals and walk 30 min daily",
+          "Check feet daily for cuts or numbness and never walk barefoot"
+        ],
+        "kn": [
+          "ಸಿಹಿ ಪದಾರ್ಥಗಳನ್ನು ತ್ಯಜಿಸಿ, ನಿಯಮಿತವಾಗಿ ನಾರಿನಾಂಶದ ಆಹಾರ ಸೇವಿಸಿ ಮತ್ತು 30 ನಿಮಿಷ ನಡೆಯಿರಿ",
+          "ಪ್ರತಿದಿನ ಪಾದಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ ಮತ್ತು ಬರಿಗಾಲಿನಲ್ಲಿ ನಡೆಯಬೇಡಿ"
+        ],
+        "hi": [
+          "चीनी और मीठे पेय से बचें, संतुलित आहार लें और रोज 30 मिनट टहलें",
+          "पैरों में चोट या सुन्नपन रोज जांचें और नंगे पैर न चलें"
+        ]
+      },
+      "differentials": ["hypertension"]
+    },
+    {
+      "id": "maternal_danger",
+      "name": { "en": "Maternal Obstetric Risk / Complication", "kn": "ಗರ್ಭಾವಸ್ಥೆಯ ಅಪಾಯ / ತೊಡಕು", "hi": "मातृ गर्भावस्था जोखिम / जटिलता" },
+      "when": { "patient": "is_pregnant", "op": "==", "value": true },
+      "base_risk": "HIGH",
+      "urgency": "URGENT",
+      "refer": true,
+      "reason_category": "SUSPECTED_PREECLAMPSIA",
+      "min_score": 2.5,
+      "symptom_weights": {
+        "vaginal_bleeding": 4.0,
+        "convulsions": 4.0,
+        "reduced_fetal_movement": 3.5,
+        "leaking_fluid": 3.5,
+        "severe_abdominal_pain": 3.0,
+        "severe_headache": 2.5,
+        "blurred_vision": 2.5,
+        "swelling_face_hands": 2.5,
+        "headache": 1.5,
+        "high_fever": 2.0
+      },
+      "vital_boosts": [
+        { "code": "bp_systolic", "op": ">=", "value": 140, "boost": 3.0 },
+        { "code": "bp_diastolic", "op": ">=", "value": 90, "boost": 3.0 },
+        { "code": "hemoglobin", "op": "<", "value": 7.0, "boost": 2.5 },
+        { "code": "fetal_heart_rate", "op": "<", "value": 110, "boost": 3.0 },
+        { "code": "fetal_heart_rate", "op": ">", "value": 160, "boost": 3.0 }
+      ],
+      "escalations": [
+        {
+          "when": {
+            "any": [
+              { "symptom": "vaginal_bleeding" },
+              { "symptom": "convulsions" },
+              { "symptom": "reduced_fetal_movement" },
+              { "symptom": "leaking_fluid" },
+              { "symptom": "severe_abdominal_pain" },
+              { "vital": "hemoglobin", "op": "<", "value": 7.0 },
+              {
+                "all": [
+                  { "vital": "bp_systolic", "op": ">=", "value": 140 },
+                  { "symptom_any": ["headache", "severe_headache", "blurred_vision", "swelling_face_hands"] }
+                ]
+              }
+            ]
+          },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.maternal_danger",
+      "advice": {
+        "en": "High-risk obstetric finding in pregnancy. Immediate medical officer / FRU evaluation is required.",
+        "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಗಂಭೀರ ಅಪಾಯ ಕಂಡುಬಂದಿದೆ. ತಕ್ಷಣ ವೈದ್ಯರು / FRU ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ತಪಾಸಣೆ ಅಗತ್ಯವಿದೆ.",
+        "hi": "गर्भावस्था में उच्च जोखिम के संकेत। तुरंत चिकित्सा अधिकारी / FRU में जांच आवश्यक है।"
+      },
+      "asha_actions": {
+        "en": [
+          "Coordinate urgent transport (108/102) to FRU/CHC and alert Medical Officer",
+          "Carry MCP card and latest vitals record"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ 108/102 ಆಂಬ್ಯುಲೆನ್ಸ್ ಮೂಲಕ FRU/CHC ಗೆ ಕರೆದೊಯ್ಯಿರಿ",
+          "ತಾಯಿ ಕಾರ್ಡ್ (MCP) ಮತ್ತು ಇತ್ತೀಚಿನ ವರದಿಗಳನ್ನು ಜೊತೆಯಲ್ಲಿ ಕೊಂಡೊಯ್ಯಿರಿ"
+        ],
+        "hi": [
+          "108/102 एम्बुलेंस द्वारा तुरंत FRU/CHC ले जाएं",
+          "MCP कार्ड और ताजा जांच रिपोर्ट साथ रखें"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["IFA / Calcium per ANC card (do not delay emergency transfer)"],
+        "kn": ["ANC ಕಾರ್ಡ್ ಪ್ರಕಾರ IFA/ಕ್ಯಾಲ್ಸಿಯಂ (ತುರ್ತು ಸ್ಥಳಾಂತರ ವಿಳಂಬ ಮಾಡಬೇಡಿ)"],
+        "hi": ["ANC कार्ड के अनुसार IFA/कैल्शियम (आपात रेफरल में देरी न करें)"]
+      },
+      "self_care": {
+        "en": [
+          "Lie on your left side while waiting for transport and do not eat/drink if surgery may be needed",
+          "Never ignore bleeding, headache, vision blur, swelling, or reduced baby movement"
+        ],
+        "kn": [
+          "ವಾಹನಕ್ಕಾಗಿ ಕಾಯುವಾಗ ಎಡಭಾಗಕ್ಕೆ ಮಲಗಿ",
+          "ರಕ್ತಸ್ರಾವ, ತಲೆನೋವು ಅಥವಾ ಮಗುವಿನ ಚಲನೆ ಕಡಿಮೆಯಾದರೆ ನಿರ್ಲಕ್ಷಿಸಬೇಡಿ"
+        ],
+        "hi": [
+          "एम्बुलेंस की प्रतीक्षा करते समय बाईं करवट लेटें",
+          "रक्तस्राव, सिरदर्द, सूजन या बच्चे की हलचल कम होने को अनदेखा न करें"
+        ]
+      },
+      "differentials": ["hypertension", "anaemia"]
+    },
+    {
+      "id": "jaundice_hepatitis",
+      "name": { "en": "Jaundice / Acute Hepatitis", "kn": "ಕಾಮಾಲೆ / ಯಕೃತ್ತಿನ ಉರಿಯೂತ", "hi": "पीलिया / तीव्र हेपेटाइटिस" },
+      "when": { "symptom_any": ["jaundice", "dark_urine"] },
+      "base_risk": "HIGH",
+      "urgency": "URGENT",
+      "refer": true,
+      "reason_category": "LAB_ABNORMALITY",
+      "min_score": 3.0,
+      "symptom_weights": {
+        "jaundice": 3.0,
+        "dark_urine": 2.5,
+        "abdominal_pain": 1.2,
+        "vomiting": 1.0,
+        "persistent_vomiting": 2.0,
+        "fatigue": 0.8,
+        "fever": 0.8
+      },
+      "vital_boosts": [
+        { "code": "temperature_c", "op": ">=", "value": 38.0, "boost": 0.5 }
+      ],
+      "escalations": [
+        {
+          "when": {
+            "any": [
+              { "symptom": "altered_sensorium" },
+              { "symptom": "bleeding_gums_nose" },
+              { "patient": "is_pregnant", "op": "==", "value": true }
+            ]
+          },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.jaundice_hepatitis",
+      "advice": {
+        "en": "Jaundice / suspected viral hepatitis. Refer urgently to PHC/CHC for liver function tests and safe supportive care. Avoid herbal concoctions.",
+        "kn": "ಕಾಮಾಲೆ / ಹೆಪಟೈಟಿಸ್ ಶಂಕೆ. ಯಕೃತ್ತಿನ ಪರೀಕ್ಷೆ ಮತ್ತು ವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆಗಾಗಿ ತಕ್ಷಣ PHC/CHC ಗೆ ಕಳುಹಿಸಿ. ನಾಟಿ ಔಷಧಿ ಸೇವಿಸಬೇಡಿ.",
+        "hi": "पीलिया / हेपेटाइटिस का संदेह। लिवर जांच और उचित उपचार के लिए तुरंत PHC/CHC भेजें। झाड़-फूंक या बिना जांच की जड़ी-बूटी से बचें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Refer urgently to PHC/CHC (emergency 108 if pregnant or drowsy/bleeding)",
+          "Warn strictly against unverified herbal medicines and alcohol/paracetamol overuse"
+        ],
+        "kn": [
+          "ತಕ್ಷಣ PHC/CHC ಗೆ ಕಳುಹಿಸಿ (ಗರ್ಭಿಣಿ ಅಥವಾ ಮಂಪರು ಇದ್ದರೆ 108 ಕರೆಸಿ)",
+          "ನಾಟಿ ಔಷಧಿ ಮತ್ತು ಅನಗತ್ಯ ನೋವು ಮಾತ್ರೆಗಳನ್ನು ತಪ್ಪಿಸಲು ತಿಳಿಸಿ"
+        ],
+        "hi": [
+          "तुरंत PHC/CHC भेजें (गर्भवती होने या सुस्ती/रक्तस्राव पर 108 बुलाएं)",
+          "अप्रमाणित जड़ी-बूटी और अनावश्यक दवाओं से सख्त मना करें"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["ORS packet (if dehydrated; avoid Paracetamol without doctor advice in jaundice)"],
+        "kn": ["ORS ಪ್ಯಾಕೆಟ್ (ವೈದ್ಯರ ಸಲಹೆ ಇಲ್ಲದೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್ ನೀಡಬೇಡಿ)"],
+        "hi": ["ORS पैकेट (पीलिया में डॉक्टर के बिना पैरासिटामोल न दें)"]
+      },
+      "self_care": {
+        "en": [
+          "Rest completely, drink boiled clean water, and eat light carbohydrate-rich meals",
+          "Seek emergency care immediately if drowsiness, confusion, or bleeding occurs"
+        ],
+        "kn": [
+          "ಸಂಪೂರ್ಣ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ, ಕುದಿಸಿದ ನೀರು ಕುಡಿಯಿರಿ ಮತ್ತು ಹಗುರ ಆಹಾರ ಸೇವಿಸಿ",
+          "ಮಂಪರು ಅಥವಾ ರಕ್ತಸ್ರಾವ ಕಾಣಿಸಿದರೆ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಧಾವಿಸಿ"
+        ],
+        "hi": [
+          "पूरा आराम करें, उबला हुआ साफ पानी पिएं और हल्का भोजन लें",
+          "सुस्ती, भ्रम या खून आने पर तुरंत अस्पताल जाएं"
+        ]
+      },
+      "differentials": ["malaria", "typhoid"]
+    },
+    {
+      "id": "snakebite",
+      "name": { "en": "Snakebite Envenomation", "kn": "ಹಾವು ಕಡಿತ ವಿಷಬಾಧೆ", "hi": "सर्पदंश विषाक्तता" },
+      "base_risk": "EMERGENCY",
+      "urgency": "EMERGENCY",
+      "refer": true,
+      "reason_category": "OTHER",
+      "min_score": 5.0,
+      "symptom_weights": {
+        "snakebite": 5.0,
+        "altered_sensorium": 2.0,
+        "bleeding_gums_nose": 2.0,
+        "shortness_of_breath": 2.0,
+        "vomiting": 1.0
+      },
+      "vital_boosts": [
+        { "code": "bp_systolic", "op": "<", "value": 90, "boost": 2.0 },
+        { "code": "spo2", "op": "<", "value": 92, "boost": 2.0 }
+      ],
+      "escalations": [
+        {
+          "when": { "symptom": "snakebite" },
+          "risk": "EMERGENCY",
+          "call_108": true
+        }
+      ],
+      "advice_key": "cond.snakebite",
+      "advice": {
+        "en": "EMERGENCY: Snakebite requires immediate Anti-Snake Venom (ASV) at a hospital. Call 108 now and immobilize the limb.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ಹಾವು ಕಡಿತಕ್ಕೆ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ತಕ್ಷಣ ASV ಚಿಕಿತ್ಸೆ ಅಗತ್ಯ. ಈಗಲೇ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ.",
+        "hi": "आपातकाल: सर्पदंश के लिए अस्पताल में तुरंत एंटी-स्नेक वेनम (ASV) की आवश्यकता है। अभी 108 पर कॉल करें।"
+      },
+      "asha_actions": {
+        "en": [
+          "Call 108 immediately for transfer to CHC/DH with ASV stock",
+          "Keep patient calm and immobilize bitten limb"
+        ],
+        "kn": [
+          "ASV ಲಭ್ಯವಿರುವ CHC/DH ಗೆ ಕಳುಹಿಸಲು ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ",
+          "ರೋಗಿಯನ್ನು ಶಾಂತವಾಗಿರಿಸಿ ಮತ್ತು ಕಡಿದ ಭಾಗವನ್ನು ಅಲ್ಲಾಡಿಸಬೇಡಿ"
+        ],
+        "hi": [
+          "ASV वाले CHC/DH में ले जाने के लिए तुरंत 108 पर कॉल करें",
+          "मरीज को शांत रखें और काटे हुए अंग को स्थिर रखें"
+        ]
+      },
+      "asha_kit_medicines": {
+        "en": ["None — urgent hospital ASV only"],
+        "kn": ["ಯಾವುದೂ ಇಲ್ಲ — ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ASV ಮಾತ್ರ"],
+        "hi": ["कोई नहीं — तुरंत अस्पताल में ASV ही उपचार है"]
+      },
+      "self_care": {
+        "en": [
+          "Do not walk or run; keep bitten limb still and remove tight rings/bangles",
+          "Never waste time with traditional remedies or cutting the wound"
+        ],
+        "kn": [
+          "ನಡೆಯಬೇಡಿ ಅಥವಾ ಓಡಬೇಡಿ; ಉಂಗುರ/ಬಳೆಗಳನ್ನು ತೆಗೆಯಿರಿ",
+          "ನಾಟಿ ಚಿಕಿತ್ಸೆಯಲ್ಲಿ ಸಮಯ ವ್ಯರ್ಥ ಮಾಡಬೇಡಿ"
+        ],
+        "hi": [
+          "चलें या दौड़ें नहीं; अंग को स्थिर रखें और तंग गहने उतार दें",
+          "झाड़-फूंक में समय बर्बाद न करें"
+        ]
+      },
+      "differentials": []
+    }
+  ],
+  "default_advice": {
+    "LOW": {
+      "advice_key": "default.low",
+      "advice": {
+        "en": "Low risk based on current inputs. Monitor symptoms at home, stay hydrated, and contact your ASHA or PHC if symptoms worsen or persist beyond 48 hours.",
+        "kn": "ಪ್ರಸ್ತುತ ಮಾಹಿತಿಯ ಪ್ರಕಾರ ಕಡಿಮೆ ಅಪಾಯವಿದೆ. ಮನೆಯಲ್ಲಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ, ನೀರು ಕುಡಿಯಿರಿ. 48 ಗಂಟೆಗಳಲ್ಲಿ ಸುಧಾರಿಸದಿದ್ದರೆ ASHA ಅಥವಾ PHC ಯನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+        "hi": "वर्तमान लक्षणों के आधार पर कम जोखिम है। घर पर आराम करें, पानी पिएं और यदि 48 घंटे में सुधार न हो या लक्षण बढ़ें तो ASHA या PHC से संपर्क करें।"
+      },
+      "asha_actions": {
+        "en": ["Counsel on home care, hydration, and warning signs to return"],
+        "kn": ["ಮನೆ ಆರೈಕೆ, ನೀರು ಕುಡಿಯುವಿಕೆ ಮತ್ತು ಅಪಾಯದ ಲಕ್ಷಣಗಳ ಬಗ್ಗೆ ತಿಳಿಸಿ"],
+        "hi": ["घरेलू देखभाल, तरल पदार्थ और खतरे के लक्षणों के बारे में समझाएं"]
+      },
+      "self_care": {
+        "en": ["Rest adequately, drink clean water, and eat nutritious meals"],
+        "kn": ["ಸಾಕಷ್ಟು ವಿಶ್ರಾಂತಿ, ಶುದ್ಧ ನೀರು ಮತ್ತು ಪೌಷ್ಟಿಕ ಆಹಾರ ಸೇವಿಸಿ"],
+        "hi": ["पर्याप्त आराम करें, साफ पानी पिएं और पौष्टिक भोजन लें"]
+      }
+    },
+    "MEDIUM": {
+      "advice_key": "default.medium",
+      "advice": {
+        "en": "Moderate risk or abnormal vital reading detected. Schedule a PHC visit or teleconsultation within 24–48 hours and monitor closely.",
+        "kn": "ಮಧ್ಯಮ ಅಪಾಯ ಅಥವಾ ಅಸಹಜ ವರದಿ ಕಂಡುಬಂದಿದೆ. 24–48 ಗಂಟೆಗಳಲ್ಲಿ PHC ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಿ ಮತ್ತು ಲಕ್ಷಣಗಳನ್ನು ಗಮನಿಸಿ.",
+        "hi": "मध्यम जोखिम या असामान्य जांच पाई गई है। 24–48 घंटों में PHC डॉक्टर से मिलें और लक्षणों पर नज़र रखें।"
+      },
+      "asha_actions": {
+        "en": ["Repeat abnormal vital measurement and assist with PHC appointment booking"],
+        "kn": ["ಅಸಹಜ ವೈಟಲ್ ಪರೀಕ್ಷೆಯನ್ನು ಮರುಪರಿಶೀಲಿಸಿ ಮತ್ತು PHC ಭೇಟಿಗೆ ಸಹಾಯ ಮಾಡಿ"],
+        "hi": ["असामान्य वाइटल को दोबारा जांचें और PHC अपॉइंटमेंट में मदद करें"]
+      },
+      "self_care": {
+        "en": ["Rest, stay hydrated, and visit PHC promptly if new symptoms develop"],
+        "kn": ["ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ ಮತ್ತು ಹೊಸ ಲಕ್ಷಣ ಕಾಣಿಸಿದರೆ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಭೇಟಿ ನೀಡಿ"],
+        "hi": ["आराम करें, पानी पिएं और नए लक्षण दिखने पर तुरंत PHC जाएं"]
+      }
+    },
+    "HIGH": {
+      "advice_key": "default.high",
+      "advice": {
+        "en": "High risk detected. Urgent medical evaluation by a doctor at PHC/CHC is recommended today.",
+        "kn": "ಹೆಚ್ಚಿನ ಅಪಾಯ ಕಂಡುಬಂದಿದೆ. ಇಂದೇ PHC/CHC ವೈದ್ಯರಿಂದ ತುರ್ತು ತಪಾಸಣೆ ಮಾಡಿಸಿಕೊಳ್ಳಿ.",
+        "hi": "उच्च जोखिम पाया गया है। आज ही PHC/CHC में डॉक्टर से तत्काल जांच कराना आवश्यक है।"
+      },
+      "asha_actions": {
+        "en": ["Initiate urgent referral and follow up to ensure patient reaches facility"],
+        "kn": ["ತುರ್ತು ರೆಫರಲ್ ಮಾಡಿ ಮತ್ತು ರೋಗಿ ಆಸ್ಪತ್ರೆ ತಲುಪಿದ್ದನ್ನು ಖಚಿತಪಡಿಸಿ"],
+        "hi": ["तत्काल रेफरल बनाएं और मरीज के अस्पताल पहुंचने की पुष्टि करें"]
+      },
+      "self_care": {
+        "en": ["Visit PHC/CHC today; do not delay medical evaluation"],
+        "kn": ["ಇಂದೇ PHC/CHC ಗೆ ಭೇಟಿ ನೀಡಿ; ವಿಳಂಬ ಮಾಡಬೇಡಿ"],
+        "hi": ["आज ही PHC/CHC जाएं; जांच में देरी न करें"]
+      }
+    },
+    "EMERGENCY": {
+      "advice_key": "default.emergency",
+      "advice": {
+        "en": "EMERGENCY: Critical vital sign or danger sign detected. Call 108 immediately and go to the nearest emergency hospital.",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ: ಗಂಭೀರ ಅಪಾಯದ ಲಕ್ಷಣ ಕಂಡುಬಂದಿದೆ. ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯಿರಿ.",
+        "hi": "आपातकाल: गंभीर खतरे का संकेत मिला है। तुरंत 108 पर कॉल करें और नजदीकी आपातकालीन अस्पताल जाएं।"
+      },
+      "asha_actions": {
+        "en": ["Call 108 immediately and notify receiving CHC/FRU facility"],
+        "kn": ["ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ ಮತ್ತು CHC/FRU ಗೆ ಮಾಹಿತಿ ನೀಡಿ"],
+        "hi": ["तुरंत 108 पर कॉल करें और CHC/FRU को सूचित करें"]
+      },
+      "self_care": {
+        "en": ["Call 108 now; keep patient safe and calm during emergency transfer"],
+        "kn": ["ಈಗಲೇ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ; ರೋಗಿಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಿ"],
+        "hi": ["अभी 108 पर कॉल करें; अस्पताल ले जाते समय मरीज को सुरक्षित रखें"]
+      }
+    }
+  },
+  "anc_schedule": [
+    {
+      "visit_number": 1,
+      "min_weeks": 0,
+      "max_weeks": 12,
+      "label": {
+        "en": "ANC 1 (First Trimester, <= 12 weeks)",
+        "kn": "ANC 1 (ಮೊದಲ ತ್ರೈಮಾಸಿಕ, <= 12 ವಾರಗಳು)",
+        "hi": "ANC 1 (पहली तिमाही, <= 12 सप्ताह)"
+      },
+      "checks": {
+        "en": ["Registration & MCP card", "BP, Weight, Hb, Urine Albumin/Sugar", "Folic acid", "Td-1"],
+        "kn": ["ನೋಂದಣಿ ಮತ್ತು ತಾಯಿ ಕಾರ್ಡ್", "ಬಿಪಿ, ತೂಕ, Hb, ಮೂತ್ರ ಪರೀಕ್ಷೆ", "ಫೋಲಿಕ್ ಆಸಿಡ್", "Td-1"],
+        "hi": ["पंजीकरण और MCP कार्ड", "बीपी, वजन, Hb, यूरिन जांच", "फोलिक एसिड", "Td-1"]
+      }
+    },
+    {
+      "visit_number": 2,
+      "min_weeks": 14,
+      "max_weeks": 26,
+      "label": {
+        "en": "ANC 2 (Second Trimester, 14–26 weeks)",
+        "kn": "ANC 2 (ಎರಡನೇ ತ್ರೈಮಾಸಿಕ, 14–26 ವಾರಗಳು)",
+        "hi": "ANC 2 (दूसरी तिमाही, 14–26 सप्ताह)"
+      },
+      "checks": {
+        "en": ["BP, Weight, Hb, Fundal height, FHR", "GDM screening (OGTT)", "Start IFA & Calcium", "Td-2"],
+        "kn": ["ಬಿಪಿ, ತೂಕ, Hb, ಗರ್ಭದ ಎತ್ತರ, FHR", "ಮಧುಮೇಹ ಪರೀಕ್ಷೆ", "IFA ಮತ್ತು ಕ್ಯಾಲ್ಸಿಯಂ", "Td-2"],
+        "hi": ["बीपी, वजन, Hb, फंडल हाइट, FHR", "शुगर जांच", "IFA और कैल्शियम शुरू", "Td-2"]
+      }
+    },
+    {
+      "visit_number": 3,
+      "min_weeks": 28,
+      "max_weeks": 34,
+      "label": {
+        "en": "ANC 3 (Third Trimester, 28–34 weeks)",
+        "kn": "ANC 3 (ಮೂರನೇ ತ್ರೈಮಾಸಿಕ, 28–34 ವಾರಗಳು)",
+        "hi": "ANC 3 (तीसरी तिमाही, 28–34 सप्ताह)"
+      },
+      "checks": {
+        "en": ["BP, Weight, Hb repeat, FHR, Fetal lie", "Urine albumin", "Danger signs counselling"],
+        "kn": ["ಬಿಪಿ, ತೂಕ, Hb ಮರುಪರೀಕ್ಷೆ, FHR", "ಮೂತ್ರ ಆಲ್ಬುಮಿನ್", "ಅಪಾಯದ ಲಕ್ಷಣಗಳ ಸಲಹೆ"],
+        "hi": ["बीपी, वजन, Hb दोबारा जांच, FHR", "यूरिन एल्ब्यूमिन", "खतरे के लक्षणों की सलाह"]
+      }
+    },
+    {
+      "visit_number": 4,
+      "min_weeks": 36,
+      "max_weeks": 42,
+      "label": {
+        "en": "ANC 4 (Term, 36–40 weeks)",
+        "kn": "ANC 4 (ಪ್ರಸವ ಪೂರ್ವ, 36–40 ವಾರಗಳು)",
+        "hi": "ANC 4 (अंतिम महीना, 36–40 सप्ताह)"
+      },
+      "checks": {
+        "en": ["BP, Hb, FHR, Presentation", "Birth preparedness & institutional delivery plan"],
+        "kn": ["ಬಿಪಿ, Hb, FHR, ಮಗುವಿನ ಸ್ಥಾನ", "ಆಸ್ಪತ್ರೆ ಹೆರಿಗೆ ಸಿದ್ಧತೆ"],
+        "hi": ["बीपी, Hb, FHR, शिशु की स्थिति", "अस्पताल में प्रसव की तैयारी"]
+      }
+    }
+  ],
+  "pregnancy_high_risk_rules": [
+    {
+      "id": "HRP_TEEN_PREGNANCY",
+      "rule": {
+        "all": [
+          { "patient": "is_pregnant", "op": "==", "value": true },
+          { "patient": "age_years", "op": "<", "value": 18 }
+        ]
+      },
+      "risk": "HIGH",
+      "label": {
+        "en": "High-risk pregnancy: Maternal age < 18 years",
+        "kn": "ಹೆಚ್ಚು ಅಪಾಯದ ಗರ್ಭಧಾರಣೆ: ವಯಸ್ಸು < 18 ವರ್ಷ",
+        "hi": "उच्च जोखिम गर्भावस्था: आयु < 18 वर्ष"
+      }
+    },
+    {
+      "id": "HRP_ELDERLY_GRAVIDA",
+      "rule": {
+        "all": [
+          { "patient": "is_pregnant", "op": "==", "value": true },
+          { "patient": "age_years", "op": ">", "value": 35 }
+        ]
+      },
+      "risk": "HIGH",
+      "label": {
+        "en": "High-risk pregnancy: Maternal age > 35 years",
+        "kn": "ಹೆಚ್ಚು ಅಪಾಯದ ಗರ್ಭಧಾರಣೆ: ವಯಸ್ಸು > 35 ವರ್ಷ",
+        "hi": "उच्च जोखिम गर्भावस्था: आयु > 35 वर्ष"
+      }
+    },
+    {
+      "id": "HRP_MODERATE_ANAEMIA",
+      "rule": {
+        "all": [
+          { "patient": "is_pregnant", "op": "==", "value": true },
+          { "vital": "hemoglobin", "op": "<", "value": 11.0 }
+        ]
+      },
+      "risk": "HIGH",
+      "label": {
+        "en": "High-risk pregnancy: Anaemia in pregnancy (Hb < 11 g/dL)",
+        "kn": "ಹೆಚ್ಚು ಅಪಾಯದ ಗರ್ಭಧಾರಣೆ: ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ರಕ್ತಹೀನತೆ (Hb < 11)",
+        "hi": "उच्च जोखिम गर्भावस्था: गर्भावस्था में एनीमिया (Hb < 11)"
+      }
+    },
+    {
+      "id": "HRP_SHORT_STATURE",
+      "rule": {
+        "all": [
+          { "patient": "is_pregnant", "op": "==", "value": true },
+          { "vital": "height_cm", "op": "<", "value": 145 }
+        ]
+      },
+      "risk": "HIGH",
+      "label": {
+        "en": "High-risk pregnancy: Maternal height < 145 cm",
+        "kn": "ಹೆಚ್ಚು ಅಪಾಯದ ಗರ್ಭಧಾರಣೆ: ಎತ್ತರ < 145 ಸೆಂ.ಮೀ",
+        "hi": "उच्च जोखिम गर्भावस्था: ऊंचाई < 145 सेमी"
+      }
+    }
+  ],
+  "uip_schedule": [
+    {
+      "id": "UIP_BIRTH",
+      "age_weeks": 0,
+      "age_label": { "en": "At Birth", "kn": "ಜನನದ ಸಮಯ", "hi": "जन्म के समय" },
+      "vaccines": ["BCG", "OPV-0", "HepB-Birth"]
+    },
+    {
+      "id": "UIP_6W",
+      "age_weeks": 6,
+      "age_label": { "en": "6 Weeks", "kn": "6 ವಾರಗಳು", "hi": "6 सप्ताह" },
+      "vaccines": ["OPV-1", "Penta-1", "RVV-1", "fIPV-1", "PCV-1"]
+    },
+    {
+      "id": "UIP_10W",
+      "age_weeks": 10,
+      "age_label": { "en": "10 Weeks", "kn": "10 ವಾರಗಳು", "hi": "10 सप्ताह" },
+      "vaccines": ["OPV-2", "Penta-2", "RVV-2"]
+    },
+    {
+      "id": "UIP_14W",
+      "age_weeks": 14,
+      "age_label": { "en": "14 Weeks", "kn": "14 ವಾರಗಳು", "hi": "14 सप्ताह" },
+      "vaccines": ["OPV-3", "Penta-3", "RVV-3", "fIPV-2", "PCV-2"]
+    },
+    {
+      "id": "UIP_9M",
+      "age_weeks": 39,
+      "age_label": { "en": "9–12 Months", "kn": "9–12 ತಿಂಗಳು", "hi": "9–12 महीने" },
+      "vaccines": ["MR-1", "PCV-Booster", "JE-1", "VitA-1", "fIPV-3"]
+    },
+    {
+      "id": "UIP_16M",
+      "age_weeks": 70,
+      "age_label": { "en": "16–24 Months", "kn": "16–24 ತಿಂಗಳು", "hi": "16–24 महीने" },
+      "vaccines": ["MR-2", "JE-2", "DPT-B1", "OPV-B", "VitA-2"]
+    },
+    {
+      "id": "UIP_5Y",
+      "age_weeks": 260,
+      "age_label": { "en": "5–6 Years", "kn": "5–6 ವರ್ಷ", "hi": "5–6 वर्ष" },
+      "vaccines": ["DPT-B2"]
+    },
+    {
+      "id": "UIP_10Y",
+      "age_weeks": 520,
+      "age_label": { "en": "10 & 16 Years", "kn": "10 ಮತ್ತು 16 ವರ್ಷ", "hi": "10 व 16 वर्ष" },
+      "vaccines": ["Td-10", "Td-16"]
+    }
+  ],
+  "referral_categories": {
+    "SUSPECTED_PREECLAMPSIA": {
+      "en": "Suspected Pre-eclampsia / Maternal High Risk",
+      "kn": "ಪ್ರಿ-ಎಕ್ಲಾಂಪ್ಸಿಯಾ ಶಂಕೆ / ಗರ್ಭಾವಸ್ಥೆಯ ಅಪಾಯ",
+      "hi": "प्री-एक्लम्पसिया संदेह / मातृ उच्च जोखिम"
+    },
+    "HIGH_FEVER": {
+      "en": "High Fever / Vector-Borne Illness",
+      "kn": "ತೀವ್ರ ಜ್ವರ",
+      "hi": "तेज़ बुखार"
+    },
+    "NEWBORN_DANGER": {
+      "en": "Newborn Danger Sign",
+      "kn": "ನವಜಾತ ಶಿಶುವಿನ ಅಪಾಯದ ಲಕ್ಷಣ",
+      "hi": "नवजात शिशु में खतरे का लक्षण"
+    },
+    "LAB_ABNORMALITY": {
+      "en": "Abnormal Lab / Vital Reading",
+      "kn": "ಅಸಹಜ ಪ್ರಯೋಗಾಲಯ ವರದಿ",
+      "hi": "असामान्य लैब रिपोर्ट"
+    },
+    "RESPIRATORY_DISTRESS": {
+      "en": "Respiratory Distress / Suspected TB or Pneumonia",
+      "kn": "ಉಸಿರಾಟದ ತೊಂದರೆ / ಕ್ಷಯ ಅಥವಾ ನ್ಯುಮೋನಿಯಾ ಶಂಕೆ",
+      "hi": "श्वसन संकट / टीबी या निमोनिया संदेह"
+    },
+    "SEVERE_ANAEMIA": {
+      "en": "Severe Anaemia",
+      "kn": "ತೀವ್ರ ರಕ್ತಹೀನತೆ",
+      "hi": "गंभीर एनीमिया"
+    },
+    "OTHER": {
+      "en": "Other Clinical Referral",
+      "kn": "ಇತರ ವೈದ್ಯಕೀಯ ರೆಫರಲ್",
+      "hi": "अन्य क्लिनिकल रेफरल"
+    }
+  }
+}

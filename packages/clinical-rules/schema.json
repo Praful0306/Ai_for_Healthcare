@@ -1,0 +1,493 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sahayak.ai/schemas/clinical-rules.schema.json",
+  "title": "Sahayak AI Clinical Ruleset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "disclaimer",
+    "symptoms",
+    "vital_ranges",
+    "red_flags",
+    "conditions",
+    "default_advice",
+    "anc_schedule",
+    "pregnancy_high_risk_rules",
+    "uip_schedule",
+    "referral_categories"
+  ],
+  "definitions": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "kn", "hi"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "kn": { "type": "string", "minLength": 1 },
+        "hi": { "type": "string", "minLength": 1 }
+      }
+    },
+    "localizedStringList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "kn", "hi"],
+      "properties": {
+        "en": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "kn": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "hi": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH", "EMERGENCY"]
+    },
+    "urgency": {
+      "type": "string",
+      "enum": ["EMERGENCY", "URGENT", "ROUTINE"]
+    },
+    "reasonCategory": {
+      "type": "string",
+      "enum": [
+        "SUSPECTED_PREECLAMPSIA",
+        "HIGH_FEVER",
+        "NEWBORN_DANGER",
+        "LAB_ABNORMALITY",
+        "RESPIRATORY_DISTRESS",
+        "SEVERE_ANAEMIA",
+        "OTHER"
+      ]
+    },
+    "symptomCode": {
+      "type": "string",
+      "enum": [
+        "fever",
+        "high_fever",
+        "chills_rigors",
+        "headache",
+        "severe_headache",
+        "blurred_vision",
+        "swelling_face_hands",
+        "vaginal_bleeding",
+        "convulsions",
+        "reduced_fetal_movement",
+        "leaking_fluid",
+        "cough",
+        "cough_2_weeks",
+        "night_sweats",
+        "weight_loss",
+        "hemoptysis",
+        "shortness_of_breath",
+        "chest_pain",
+        "chest_indrawing",
+        "retro_orbital_pain",
+        "joint_pain",
+        "rash",
+        "bleeding_gums_nose",
+        "watery_diarrhea",
+        "rice_water_stool",
+        "blood_in_stool",
+        "vomiting",
+        "persistent_vomiting",
+        "abdominal_pain",
+        "severe_abdominal_pain",
+        "sunken_eyes",
+        "pallor",
+        "fatigue",
+        "jaundice",
+        "dark_urine",
+        "altered_sensorium",
+        "snakebite",
+        "polyuria",
+        "polydipsia",
+        "tingling_feet",
+        "loss_of_taste_smell",
+        "sore_throat",
+        "dizziness"
+      ]
+    },
+    "observationCode": {
+      "type": "string",
+      "enum": [
+        "bp_systolic",
+        "bp_diastolic",
+        "heart_rate",
+        "temperature_c",
+        "spo2",
+        "resp_rate",
+        "weight_kg",
+        "height_cm",
+        "muac_cm",
+        "blood_glucose_random",
+        "blood_glucose_fasting",
+        "hemoglobin",
+        "fetal_heart_rate",
+        "fundal_height_cm",
+        "urine_albumin",
+        "urine_sugar",
+        "platelets",
+        "wbc",
+        "creatinine"
+      ]
+    },
+    "comparator": {
+      "type": "string",
+      "enum": [">=", ">", "<=", "<", "==", "!="]
+    },
+    "dslNode": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["all"],
+          "properties": {
+            "all": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/definitions/dslNode" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["any"],
+          "properties": {
+            "any": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/definitions/dslNode" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["not"],
+          "properties": {
+            "not": { "$ref": "#/definitions/dslNode" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["symptom"],
+          "properties": {
+            "symptom": { "$ref": "#/definitions/symptomCode" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["symptom_any"],
+          "properties": {
+            "symptom_any": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/definitions/symptomCode" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["vital", "op", "value"],
+          "properties": {
+            "vital": { "$ref": "#/definitions/observationCode" },
+            "op": { "$ref": "#/definitions/comparator" },
+            "value": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["patient", "op", "value"],
+          "properties": {
+            "patient": {
+              "type": "string",
+              "enum": ["is_pregnant", "age_years", "sex", "gestation_weeks", "symptom_duration_days"]
+            },
+            "op": { "$ref": "#/definitions/comparator" },
+            "value": {
+              "oneOf": [{ "type": "boolean" }, { "type": "number" }, { "type": "string" }]
+            }
+          }
+        }
+      ]
+    },
+    "thresholdBand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "low": { "type": "number" },
+        "high": { "type": "number" },
+        "call_108": { "type": "boolean" }
+      }
+    }
+  },
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]+$"
+    },
+    "disclaimer": { "$ref": "#/definitions/localizedText" },
+    "symptoms": {
+      "type": "object",
+      "minProperties": 43,
+      "maxProperties": 43,
+      "propertyNames": { "$ref": "#/definitions/symptomCode" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["labels", "synonyms", "category"],
+        "properties": {
+          "labels": { "$ref": "#/definitions/localizedText" },
+          "synonyms": { "$ref": "#/definitions/localizedStringList" },
+          "category": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "vital_ranges": {
+      "type": "object",
+      "minProperties": 11,
+      "propertyNames": { "$ref": "#/definitions/observationCode" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["unit", "normal"],
+        "properties": {
+          "unit": { "type": "string", "minLength": 1 },
+          "normal": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "min": { "type": "number" },
+              "max": { "type": "number" }
+            }
+          },
+          "medium": { "$ref": "#/definitions/thresholdBand" },
+          "high": { "$ref": "#/definitions/thresholdBand" },
+          "critical": { "$ref": "#/definitions/thresholdBand" }
+        }
+      }
+    },
+    "red_flags": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rule",
+          "risk",
+          "call_108",
+          "urgency",
+          "reason_category",
+          "advice_key",
+          "title",
+          "advice",
+          "asha_actions"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^RF_[A-Z0-9_]+$" },
+          "rule": { "$ref": "#/definitions/dslNode" },
+          "risk": { "type": "string", "enum": ["HIGH", "EMERGENCY"] },
+          "call_108": { "type": "boolean" },
+          "urgency": { "type": "string", "enum": ["URGENT", "EMERGENCY"] },
+          "reason_category": { "$ref": "#/definitions/reasonCategory" },
+          "advice_key": { "type": "string", "minLength": 1 },
+          "title": { "$ref": "#/definitions/localizedText" },
+          "advice": { "$ref": "#/definitions/localizedText" },
+          "asha_actions": { "$ref": "#/definitions/localizedStringList" }
+        }
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "base_risk",
+          "urgency",
+          "refer",
+          "reason_category",
+          "min_score",
+          "symptom_weights",
+          "vital_boosts",
+          "escalations",
+          "advice_key",
+          "advice",
+          "asha_actions",
+          "asha_kit_medicines",
+          "self_care",
+          "differentials"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "$ref": "#/definitions/localizedText" },
+          "base_risk": { "$ref": "#/definitions/riskLevel" },
+          "urgency": { "$ref": "#/definitions/urgency" },
+          "refer": { "type": "boolean" },
+          "reason_category": { "$ref": "#/definitions/reasonCategory" },
+          "when": { "$ref": "#/definitions/dslNode" },
+          "min_score": { "type": "number", "minimum": 0 },
+          "symptom_weights": {
+            "type": "object",
+            "propertyNames": { "$ref": "#/definitions/symptomCode" },
+            "additionalProperties": { "type": "number", "minimum": 0 }
+          },
+          "vital_boosts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "op", "value", "boost"],
+              "properties": {
+                "code": { "$ref": "#/definitions/observationCode" },
+                "op": { "$ref": "#/definitions/comparator" },
+                "value": { "type": "number" },
+                "boost": { "type": "number", "minimum": 0 }
+              }
+            }
+          },
+          "escalations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["when", "risk", "call_108"],
+              "properties": {
+                "when": { "$ref": "#/definitions/dslNode" },
+                "risk": { "$ref": "#/definitions/riskLevel" },
+                "call_108": { "type": "boolean" },
+                "advice": { "$ref": "#/definitions/localizedText" }
+              }
+            }
+          },
+          "advice_key": { "type": "string", "minLength": 1 },
+          "advice": { "$ref": "#/definitions/localizedText" },
+          "asha_actions": { "$ref": "#/definitions/localizedStringList" },
+          "asha_kit_medicines": { "$ref": "#/definitions/localizedStringList" },
+          "self_care": { "$ref": "#/definitions/localizedStringList" },
+          "differentials": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "default_advice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["LOW", "MEDIUM", "HIGH", "EMERGENCY"],
+      "properties": {
+        "LOW": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["advice_key", "advice", "asha_actions", "self_care"],
+          "properties": {
+            "advice_key": { "type": "string" },
+            "advice": { "$ref": "#/definitions/localizedText" },
+            "asha_actions": { "$ref": "#/definitions/localizedStringList" },
+            "self_care": { "$ref": "#/definitions/localizedStringList" }
+          }
+        },
+        "MEDIUM": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["advice_key", "advice", "asha_actions", "self_care"],
+          "properties": {
+            "advice_key": { "type": "string" },
+            "advice": { "$ref": "#/definitions/localizedText" },
+            "asha_actions": { "$ref": "#/definitions/localizedStringList" },
+            "self_care": { "$ref": "#/definitions/localizedStringList" }
+          }
+        },
+        "HIGH": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["advice_key", "advice", "asha_actions", "self_care"],
+          "properties": {
+            "advice_key": { "type": "string" },
+            "advice": { "$ref": "#/definitions/localizedText" },
+            "asha_actions": { "$ref": "#/definitions/localizedStringList" },
+            "self_care": { "$ref": "#/definitions/localizedStringList" }
+          }
+        },
+        "EMERGENCY": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["advice_key", "advice", "asha_actions", "self_care"],
+          "properties": {
+            "advice_key": { "type": "string" },
+            "advice": { "$ref": "#/definitions/localizedText" },
+            "asha_actions": { "$ref": "#/definitions/localizedStringList" },
+            "self_care": { "$ref": "#/definitions/localizedStringList" }
+          }
+        }
+      }
+    },
+    "anc_schedule": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["visit_number", "min_weeks", "max_weeks", "label", "checks"],
+        "properties": {
+          "visit_number": { "type": "integer", "minimum": 1 },
+          "min_weeks": { "type": "integer", "minimum": 0 },
+          "max_weeks": { "type": "integer", "minimum": 1 },
+          "label": { "$ref": "#/definitions/localizedText" },
+          "checks": { "$ref": "#/definitions/localizedStringList" }
+        }
+      }
+    },
+    "pregnancy_high_risk_rules": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "rule", "risk", "label"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "rule": { "$ref": "#/definitions/dslNode" },
+          "risk": { "$ref": "#/definitions/riskLevel" },
+          "label": { "$ref": "#/definitions/localizedText" }
+        }
+      }
+    },
+    "uip_schedule": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "age_weeks", "age_label", "vaccines"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "age_weeks": { "type": "integer", "minimum": 0 },
+          "age_label": { "$ref": "#/definitions/localizedText" },
+          "vaccines": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "referral_categories": {
+      "type": "object",
+      "minProperties": 7,
+      "maxProperties": 7,
+      "propertyNames": { "$ref": "#/definitions/reasonCategory" },
+      "additionalProperties": { "$ref": "#/definitions/localizedText" }
+    }
+  }
+}

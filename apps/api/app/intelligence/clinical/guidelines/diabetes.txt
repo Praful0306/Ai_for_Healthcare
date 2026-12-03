@@ -1,0 +1,9 @@
+ICMR Guideline: Type 2 Diabetes Mellitus
+Disease: Diabetes Mellitus
+Key Symptoms: Polyuria (frequent urination), polydipsia (excessive thirst), polyphagia, unexplained weight loss, fatigue, blurred vision, slow-healing wounds, recurrent skin/urinary infections, tingling/numbness in feet.
+Red Flag / Warning Signs: Fruity breath odor, rapid deep breathing, severe dehydration, confusion or drowsiness (DKA/HHS), blood sugar > 300 mg/dL or < 70 mg/dL (hypoglycemia with sweating/tremors), infected foot ulcer.
+Screening & Diagnostics: Fasting Blood Glucose (>= 126 mg/dL), Postprandial 2-hr Glucose (>= 200 mg/dL), HbA1c (>= 6.5%).
+Recommended Management: Lifestyle modification (low glycemic diet, 30 min daily walk), Metformin first-line as prescribed by physician, regular foot and eye screening.
+Hospital Referral Criteria: Suspected DKA, severe hypoglycemia, diabetic foot ulcer with cellulitis, or persistently uncontrolled sugar > 300 mg/dL.
+Follow-up: Reassess in 14 days for glycemic log and medication adherence.
+

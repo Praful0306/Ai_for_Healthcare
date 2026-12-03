@@ -1,0 +1,9 @@
+ICMR Guideline: Typhoid Fever
+Disease: Enteric Fever (Salmonella Typhi)
+Key Symptoms: Step-ladder sustained high fever (> 5 days), dull frontal headache, abdominal pain or tenderness, constipation or pea-soup diarrhea, coated tongue, malaise, relative bradycardia.
+Red Flag / Warning Signs: Severe abdominal pain with guarding (intestinal perforation), gastrointestinal bleeding (melena), confusion/delirium, persistent vomiting, hypotension.
+Screening & Diagnostics: Blood culture (gold standard in week 1), Typhidot IgM / Widal test (interpreted with clinical correlation after day 5).
+Recommended Management: Oral Azithromycin or Cefixime per physician prescription, antipyretics, adequate hydration, soft diet, hand hygiene.
+Hospital Referral Criteria: Suspected intestinal perforation, GI bleed, encephalopathy, or inability to tolerate oral therapy.
+Follow-up: Reassess in 3 days for fever trend.
+

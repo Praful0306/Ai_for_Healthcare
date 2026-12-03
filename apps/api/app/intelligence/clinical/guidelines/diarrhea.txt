@@ -1,0 +1,9 @@
+ICMR Guideline: Acute Diarrheal Disease
+Disease: Acute Gastroenteritis / Diarrhea
+Key Symptoms: >= 3 loose or watery stools in 24 hours, abdominal cramps, nausea, vomiting, mild fever, thirst.
+Red Flag / Warning Signs: Blood or mucus in stool (dysentery), sunken eyes, dry mouth, skin pinch > 2 seconds, persistent vomiting, high fever, lethargy, oliguria.
+Screening & Diagnostics: Clinical dehydration assessment (no/some/severe dehydration).
+Recommended Management: Low-osmolarity ORS after every loose stool, Zinc 20 mg/day for 14 days (10 mg for infants < 6 months), continued breastfeeding/nutrition.
+Hospital Referral Criteria: Severe dehydration, blood in stool with high fever, or failure of oral rehydration.
+Follow-up: Reassess in 2 days.
+
