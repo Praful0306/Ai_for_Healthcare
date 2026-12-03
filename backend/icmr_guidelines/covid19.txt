@@ -1,0 +1,9 @@
+ICMR Guideline: COVID-19
+Disease: SARS-CoV-2 Infection (COVID-19)
+Key Symptoms: Fever, dry cough, sore throat, fatigue, loss of taste or smell (anosmia/ageusia), body aches, nasal congestion, shortness of breath.
+Red Flag / Warning Signs: SpO2 <= 93% on room air, respiratory rate > 24/min, persistent chest pain or pressure, confusion, bluish lips/face, worsening fever after day 5.
+Screening & Diagnostics: Rapid Antigen Test (RAT) or RT-PCR, pulse oximetry (SpO2) 6-minute walk test.
+Recommended Management: Home isolation for mild cases, hydration, Paracetamol, twice-daily SpO2 and temperature monitoring, mask hygiene.
+Hospital Referral Criteria: SpO2 <= 93%, persistent high fever/cough > 5 days, breathlessness, or high-risk comorbidities (elderly, uncontrolled diabetes, pregnancy).
+Follow-up: Reassess in 2 days (48 hours) with SpO2 check.
+

@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahayak AI - Intelligent Medical Care</title>
+  <style>
+    @font-face {
+      font-family: "Oswald Variable";
+      src: url(https://cdn.jsdelivr.net/fontsource/fonts/oswald:vf@latest/latin-wght-normal.woff2) format("woff2-variations");
+      font-weight: 200 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans Variable";
+      src: url(https://cdn.jsdelivr.net/fontsource/fonts/plus-jakarta-sans:vf@latest/latin-wght-normal.woff2) format("woff2-variations");
+      font-weight: 200 800;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #09090d;
+      --head: #060609;
+      --text: #f5f2eb;
+      --muted: #a19eb0;
+      --body: #dcd8e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0 solid;
+    }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #22d3ee #060b14;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #04080f;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #22d3ee, #10b981, #f59e0b, #fb7185);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #eef6ff;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      cursor: none;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans Variable", sans-serif;
+      font-weight: 300;
+      line-height: 1.5;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    canvas.webgl-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    @media (min-width: 640px) { .container { max-width: 640px; } }
+    @media (min-width: 768px) { .container { max-width: 768px; } }
+    @media (min-width: 1024px) { .container { max-width: 1024px; } }
+    @media (min-width: 1280px) { .container { max-width: 1280px; } }
+    @media (min-width: 1536px) { .container { max-width: 1536px; } }
+
+    .text-outline {
+      color: transparent;
+      -webkit-text-stroke: 1px #f5f2eb;
+    }
+    @media (min-width: 1024px) {
+      .text-outline {
+        -webkit-text-stroke: 2px #f5f2eb;
+      }
+    }
+
+    .title {
+      font-family: "Oswald Variable", sans-serif;
+      font-weight: 600;
+      line-height: 1em;
+      color: #f5f2eb;
+      margin-bottom: 1rem;
+      font-size: 50px;
+    }
+    @media (min-width: 768px) { .title { font-size: 84px; } }
+    @media (min-width: 1280px) { .title { font-size: 104px; } }
+
+    .subtitle {
+      font-family: "Plus Jakarta Sans Variable", sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--body);
+    }
+    @media (min-width: 1024px) { .subtitle { font-size: 1.12rem; } }
+    .subtitle strong {
+      font-weight: 600;
+      color: #f5f2eb;
+    }
+
+    /* Fixed Header */
+    #main-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 40;
+      background: rgba(9, 9, 13, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245, 242, 235, 0.1);
+      padding: 0.7rem 0;
+      opacity: 0;
+      transform: translateY(0);
+    }
+
+    #main-header nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 1.5rem;
+    }
+
+    .nav-liquid-tabs {
+      display: none;
+      width: 348px;
+      flex: none;
+    }
+    @media (min-width: 1024px) {
+      .nav-liquid-tabs {
+        display: inline-flex;
+      }
+    }
+
+    .lg-tab-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 46px;
+      padding: 0 4px;
+      border-radius: 999px;
+      user-select: none;
+      touch-action: none;
+      cursor: grab;
+    }
+    .lg-tab-wrap:active { cursor: grabbing; }
+
+    .lg-tab-base-glass {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(245, 242, 235, 0.14) 0%, rgba(18, 17, 26, 0.65) 60%, rgba(245, 242, 235, 0.1) 100%);
+      backdrop-filter: blur(24px) saturate(1.8);
+      -webkit-backdrop-filter: blur(24px) saturate(1.8);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.15),
+        0 0 0 1px rgba(245, 242, 235, 0.14);
+    }
+
+    .lg-tab-spec {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      opacity: 0.45;
+      padding: 1px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.55) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .lg-tab-base-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      padding: 0 4px;
+      pointer-events: none;
+    }
+
+    .lg-tab-grid {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+    }
+
+    .lg-tab-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 100%;
+      color: #a19eb0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .lg-tab-item-active {
+      color: #2dd4bf;
+    }
+
+    .lg-tab-lens {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      border-radius: 999px;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform;
+    }
+
+    .lg-tab-rest-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(245, 242, 235, 0.1);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .lg-tab-active-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 4px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .lg-tab-shell {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      opacity: 0;
+      backdrop-filter: saturate(1.75) contrast(1.06) brightness(1.06);
+      -webkit-backdrop-filter: saturate(1.75) contrast(1.06) brightness(1.06);
+      background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.14) 86%, rgba(255,255,255,0.26) 100%);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.28),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .lg-tab-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      padding: 1.5px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.82) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .lg-tab-chroma {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      opacity: 0.65;
+      padding: 2px;
+      background: linear-gradient(90deg, rgba(45,212,191,0.65) 0%, transparent 20%, transparent 80%, rgba(251,146,60,0.55) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .nav-dash-cta {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(34, 211, 238, 0.12);
+      color: #eef6ff;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-dash-cta:hover {
+      background: #22d3ee;
+      border-color: #22d3ee;
+      color: #04080f;
+    }
+
+    .logo {
+      font-family: "Montserrat Variable", sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      gap: 0.08em;
+    }
+
+    .logo i {
+      display: inline-block;
+      width: 0.45em;
+      height: 0.45em;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
+      flex: none;
+      margin: 0 0.15em;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 1.4rem;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .nav-list > li > a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+    }
+
+    .has-dropdown {
+      position: relative;
+    }
+
+    .burger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      cursor: none;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: max-content;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding-top: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .dropdown li {
+      transition: padding-right 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dropdown li:hover {
+      padding-right: 1rem;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 1rem 0;
+    }
+
+    .dropdown .close {
+      display: none;
+    }
+
+    @media (max-width: 1023px) {
+      .dropdown {
+        position: fixed;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 100vh;
+        padding-right: 1rem;
+        background: rgba(4, 8, 15, 0);
+      }
+
+      .dropdown .close {
+        display: block;
+        margin-top: 2.5rem;
+        text-decoration: underline;
+        padding: 1rem 0;
+        cursor: pointer;
+      }
+    }
+
+    /* Loader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: center;
+      font-family: "Montserrat Variable", sans-serif;
+      font-weight: 200;
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: #f5f2eb;
+      background: #09090d;
+    }
+
+    #loader-glass-logo {
+      width: 240px;
+      height: 240px;
+    }
+
+    .loader-text {
+      display: flex;
+      align-items: center;
+    }
+
+    #loader h3 {
+      margin-right: 0.5rem;
+      font-weight: 200;
+      font-size: 20px;
+    }
+
+    /* Cursor */
+    #cursor {
+      position: fixed;
+      width: 28px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1.5px solid rgba(45, 212, 191, 0.88);
+      background: rgba(45, 212, 191, 0.08);
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.32), inset 0 0 8px rgba(245, 194, 140, 0.16);
+      z-index: 100;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+      left: -40px;
+      top: -40px;
+      display: none;
+    }
+    #cursor::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #f5c28c;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 8px rgba(245, 194, 140, 0.9);
+    }
+    #cursor.is-hover {
+      border-color: rgba(245, 194, 140, 0.95);
+      background: rgba(245, 194, 140, 0.1);
+      box-shadow: 0 0 22px rgba(245, 194, 140, 0.35);
+    }
+    @media (min-width: 1024px) {
+      #cursor {
+        display: block;
+      }
+    }
+
+    /* Scroll Content */
+    #content {
+      opacity: 0;
+    }
+
+    /* Section 1: Hero */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 5rem 0 4rem;
+    }
+    @media (min-width: 1024px) {
+      #home {
+        padding: 0 0 9vh;
+        margin-bottom: 50vh;
+      }
+    }
+
+    #home .container {
+      max-width: none;
+      padding: 0 1rem;
+    }
+
+    #main-title {
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 0.9;
+      margin-bottom: 0.12em;
+      letter-spacing: 0.005em;
+      opacity: 0;
+      font-size: var(--fit, 100px);
+    }
+
+    #main-description {
+      max-width: 520px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      opacity: 0;
+    }
+    @media (min-width: 1024px) {
+      #main-description {
+        font-size: 1.12rem;
+      }
+    }
+    @media (min-width: 1920px) {
+      #main-description {
+        font-size: 1.3rem;
+        max-width: 640px;
+      }
+    }
+
+    .hero-details {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem 2rem;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(56, 189, 248, 0.25);
+      max-width: 920px;
+      opacity: 0;
+    }
+    @media (min-width: 768px) {
+      .hero-details {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .hero-detail-item h4 {
+      font-family: "Oswald Variable", sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 0.25rem;
+    }
+    .hero-detail-item:nth-child(1) h4 { color: #22d3ee; }
+    .hero-detail-item:nth-child(2) h4 { color: #f59e0b; }
+    .hero-detail-item:nth-child(3) h4 { color: #34d399; }
+    .hero-detail-item p {
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Section 2: Expertise */
+    #craft {
+      min-height: 100vh;
+      padding: 6rem 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (min-width: 1024px) {
+      #craft {
+        padding: 7rem 0;
+        margin-bottom: 50vh;
+      }
+    }
+
+    .ov {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .strip {
+      display: flex;
+      white-space: nowrap;
+      width: max-content;
+    }
+
+    .marquee {
+      font-family: "Oswald Variable", sans-serif;
+      font-weight: 600;
+      line-height: 1.05;
+      font-size: 60px;
+      margin-bottom: 16rem;
+    }
+    @media (min-width: 768px) { .marquee { font-size: 100px; } }
+    @media (min-width: 1280px) {
+      .marquee {
+        font-size: 140px;
+        margin-bottom: 22rem;
+      }
+    }
+
+    .marquee span {
+      margin-right: 2rem;
+    }
+    @media (min-width: 768px) { .marquee span { margin-right: 2.5rem; } }
+    @media (min-width: 1280px) { .marquee span { margin-right: 5rem; } }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    @media (min-width: 768px) {
+      .cols {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem 5rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .cols {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .cols h3 {
+      font-family: "Oswald Variable", sans-serif;
+      font-weight: 600;
+      font-size: 2rem;
+      line-height: 1.2;
+      border-bottom: 1px solid #38bdf8;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .cols > div:nth-child(1) h3 { color: #22d3ee; border-bottom-color: #22d3ee; }
+    .cols > div:nth-child(2) h3 { color: #f59e0b; border-bottom-color: #f59e0b; }
+    .cols > div:nth-child(3) h3 { color: #34d399; border-bottom-color: #34d399; }
+    .cols > div:nth-child(4) h3 { color: #a78bfa; border-bottom-color: #a78bfa; }
+
+    .cols li {
+      position: relative;
+      z-index: 10;
+      padding: 0.3rem 0;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .cols li::before {
+      content: "";
+      position: absolute;
+      left: -0.5rem;
+      right: -0.5rem;
+      bottom: 0.3rem;
+      top: 100%;
+      background: #ffffff;
+      transition: all 0.7s cubic-bezier(0, 0, 0.2, 1);
+      z-index: 0;
+    }
+
+    .cols li:hover::before {
+      top: 0;
+    }
+
+    .cols li > div {
+      position: relative;
+      z-index: 1;
+      mix-blend-mode: difference;
+    }
+
+    /* Section 3: Team */
+    #guild {
+      min-height: 100vh;
+      padding: 5rem 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (min-width: 1024px) {
+      #guild {
+        padding: 10rem 0;
+      }
+    }
+
+    .guild-copy {
+      max-width: 460px;
+      margin: 0 auto;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .guild-copy .subtitle {
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+
+    .strip-row {
+      font-family: "Oswald Variable", sans-serif;
+      font-weight: 600;
+      line-height: 1em;
+      font-size: 48px;
+    }
+    @media (min-width: 1024px) { .strip-row { font-size: 80px; } }
+    @media (min-width: 1536px) { .strip-row { font-size: 92px; } }
+
+    .strip-row.first {
+      margin-top: 4rem;
+    }
+    @media (min-width: 1024px) {
+      .strip-row.first {
+        margin-top: 6rem;
+      }
+    }
+
+    .strip-row:not(.first) {
+      margin-top: 2.25rem;
+    }
+
+    .member {
+      display: inline-flex;
+      align-items: flex-start;
+      margin-right: 2rem;
+    }
+    @media (min-width: 768px) { .member { margin-right: 2.5rem; } }
+    @media (min-width: 1024px) { .member { margin-right: 3rem; } }
+
+    .member::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22d3ee;
+      margin: 0.5em 0 0 2rem;
+      flex: none;
+    }
+    @media (min-width: 768px) { .member::after { margin-left: 2.5rem; } }
+    @media (min-width: 1024px) { .member::after { margin-left: 3rem; } }
+
+    .who {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .role {
+      font-family: "Montserrat Variable", sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      margin-top: 0.6rem;
+      color: var(--muted);
+    }
+    @media (min-width: 1024px) { .role { font-size: 1rem; } }
+
+    a.in {
+      font-family: "Montserrat Variable", sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #67e8f9;
+      padding: 0.25rem 0.4rem;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+    }
+    @media (min-width: 1024px) { a.in { font-size: 1rem; } }
+
+    #end {
+      height: 30vh;
+    }
+
+    /* Role Login Modal */
+    body:has(#auth-modal.open) #cursor {
+      opacity: 0;
+    }
+
+    #auth-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(6, 6, 10, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      cursor: auto;
+    }
+
+    #auth-modal.open {
+      display: flex;
+    }
+
+    #auth-modal * {
+      cursor: auto;
+    }
+
+    .auth-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(14, 13, 20, 0.78);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid rgba(245, 242, 235, 0.16);
+      border-radius: 16px;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --role-a: #f59e0b;
+      --role-b: #fb923c;
+      --role-glow: rgba(245, 158, 11, 0.22);
+    }
+
+    .auth-card[data-auth-role="patient"] {
+      --role-a: #10b981;
+      --role-b: #2dd4bf;
+      --role-glow: rgba(45, 212, 191, 0.22);
+    }
+
+    .auth-card[data-auth-role="doctor"] {
+      --role-a: #2dd4bf;
+      --role-b: #a78bfa;
+      --role-glow: rgba(167, 139, 250, 0.22);
+    }
+
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--role-a), var(--role-b));
+    }
+
+    .auth-card::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--role-glow), transparent 70%);
+      pointer-events: none;
+    }
+
+    .auth-role-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--role-a);
+      margin-bottom: 0.25rem;
+    }
+
+    .auth-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+      padding-bottom: 0.85rem;
+    }
+
+    .auth-card-head h3 {
+      font-family: "Oswald Variable", sans-serif;
+      font-weight: 600;
+      font-size: 1.65rem;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f5f2eb;
+    }
+
+    .auth-close-btn {
+      background: rgba(245, 242, 235, 0.06);
+      color: #a19eb0;
+      border: 1px solid rgba(245, 242, 235, 0.16);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      cursor: pointer !important;
+      transition: all 0.18s ease;
+    }
+
+    .auth-close-btn:hover {
+      color: #f5f2eb;
+      border-color: var(--role-a);
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 0.45rem;
+      background: rgba(9, 9, 13, 0.6);
+      padding: 0.25rem;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 242, 235, 0.1);
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.45rem;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #a19eb0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer !important;
+      transition: all 0.18s ease;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(90deg, var(--role-a), var(--role-b));
+      color: #09090d;
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .auth-field label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #a19eb0;
+      font-weight: 600;
+    }
+
+    .auth-field input {
+      width: 100%;
+      background: rgba(9, 9, 13, 0.65);
+      border: 1px solid rgba(245, 242, 235, 0.15);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      color: #f5f2eb;
+      font-family: "Montserrat Variable", sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .auth-field input:focus {
+      border-color: var(--role-a);
+      box-shadow: 0 0 0 3px var(--role-glow);
+    }
+
+    .auth-submit {
+      width: 100%;
+      background: linear-gradient(90deg, var(--role-a), var(--role-b));
+      color: #09090d;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: "Montserrat Variable", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer !important;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .auth-submit:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .auth-secondary {
+      background: rgba(245, 242, 235, 0.04);
+      color: #f5f2eb;
+      border: 1px dashed rgba(245, 242, 235, 0.25);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer !important;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .auth-secondary:hover {
+      border-color: var(--role-a);
+      background: rgba(245, 242, 235, 0.08);
+    }
+
+    .auth-msg {
+      font-size: 0.82rem;
+      color: var(--role-a);
+      min-height: 1.2em;
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+        "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <header id="main-header">
+    <nav>
+      <a href="#home" data-cursor="400" class="logo" aria-label="Sahayak AI home">SAHAYAK<i></i>AI</a>
+      <div id="nav-liquid-tabs" class="nav-liquid-tabs" data-cursor="100"></div>
+      <ul class="nav-list">
+        <li><a href="#craft" data-cursor="100">Protocols</a></li>
+        <li><a href="#guild" data-cursor="100">Guild</a></li>
+        <li class="has-dropdown">
+          <span class="burger" data-cursor="100" aria-label="Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+          </span>
+          <ul class="dropdown">
+            <li><a href="#home">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="#craft">Care &amp; RAG</a></li>
+            <li><a href="#guild">12 Protocols</a></li>
+            <li class="close"><span>close</span></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="loader">
+    <div id="loader-glass-logo"></div>
+    <div class="loader-text"><h3>SAHAYAK AI</h3><span id="counter">0</span><span>%</span></div>
+  </div>
+
+  <div id="cursor"></div>
+
+  <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <div>
+          <span class="auth-role-tag" id="auth-role-tag">SAHAYAK AI</span>
+          <h3 id="auth-modal-title">Sign In</h3>
+        </div>
+        <button type="button" class="auth-close-btn" id="auth-modal-close">Close</button>
+      </div>
+      <div id="auth-modal-body"></div>
+      <p id="auth-modal-msg" class="auth-msg"></p>
+    </div>
+  </div>
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <main id="content">
+        <section id="home">
+          <div class="container">
+            <h1 id="main-title" class="title">CARE <span class="text-outline">WITH</span> CLARITY</h1>
+            <p id="main-description" class="subtitle"><strong>Sahayak AI</strong> is a voice-first rural health platform that transcribes symptoms in <strong>Kannada, Hindi &amp; English</strong>, runs <strong>12 ICMR clinical protocols</strong> via a 4-tier LLM &amp; RAG chain, and connects <strong>ASHA workers, patients &amp; doctors</strong> even offline.</p>
+            <div id="hero-details" class="hero-details">
+              <div class="hero-detail-item">
+                <h4>Voice AI &amp; 12 ICMR Protocols</h4>
+                <p>4-tier LLM fallback (Groq, Gemini, HuggingFace, offline rule engine) with RAG over Indian clinical guidelines, hospital referral flags &amp; TTS.</p>
+              </div>
+              <div class="hero-detail-item">
+                <h4>Offline Sync &amp; Outbreak Radar</h4>
+                <p>IndexedDB offline queue, district-level epidemic alerts, daily proactive ASHA briefings, and one-click monthly HMIS government reports.</p>
+              </div>
+              <div class="hero-detail-item">
+                <h4>Reports, Share Codes &amp; Appointments</h4>
+                <p>2-stage AI vitals extraction from PDF/image lab reports, OTP share-code doctor unlock, PDF referral letters, and voice appointment booking.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="craft">
+          <div class="ov">
+            <h3 class="marquee strip" data-duration="30">
+              <span class="text-outline">Our care</span><span>Our care</span>
+            </h3>
+          </div>
+          <div class="container">
+            <div class="cols">
+              <div class="words-splitted" data-amount="1">
+                <h3>Voice &amp; RAG AI</h3>
+                <ul>
+                  <li><div>Kannada / Hindi / English ASR</div></li>
+                  <li><div>4-Tier LLM + FAISS RAG</div></li>
+                  <li><div>12 ICMR Clinical Protocols</div></li>
+                </ul>
+              </div>
+              <div class="words-splitted" data-amount="1">
+                <h3>ASHA &amp; Alerts</h3>
+                <ul>
+                  <li><div>Proactive Daily Briefings</div></li>
+                  <li><div>District Outbreak Heatmaps</div></li>
+                  <li><div>HMIS Reports &amp; Gamification</div></li>
+                </ul>
+              </div>
+              <div class="words-splitted" data-amount="1">
+                <h3>Patient Care</h3>
+                <ul>
+                  <li><div>2-Stage AI Report Extraction</div></li>
+                  <li><div>Vitals &amp; Risk Tracking</div></li>
+                  <li><div>Voice Appointment Booking</div></li>
+                </ul>
+              </div>
+              <div class="words-splitted" data-amount="1">
+                <h3>Doctor &amp; Sync</h3>
+                <ul>
+                  <li><div>OTP Share-Code Unlock</div></li>
+                  <li><div>PDF Referral Letters</div></li>
+                  <li><div>IndexedDB Offline Sync</div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="guild">
+          <div class="container">
+            <div class="guild-copy words-splitted" data-amount="3">
+              <h2 class="title">OUR<br><span class="text-outline">CLINICAL</span><br>GUILD</h2>
+              <p class="subtitle">Built for <strong>ASHA workers</strong>, <strong>patients</strong> and <strong>rural doctors</strong>, uniting multilingual voice AI, ICMR clinical guidelines and offline-first sync for accessible primary care.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="ov">
+          <h3 class="strip-row strip first" data-duration="32">
+            <span class="member"><span class="who"><span class="name">Malaria</span><span class="role">ICMR RDT + ACT Protocol</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+            <span class="member"><span class="who"><span class="name text-outline">Dengue</span><span class="role">NS1 &amp; Platelet Monitoring</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+            <span class="member"><span class="who"><span class="name">Tuberculosis</span><span class="role">NTEP / DOTS Screening</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+            <span class="member"><span class="who"><span class="name text-outline">Maternal Care</span><span class="role">ANC &amp; 108 Emergency Referral</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+          </h3>
+          <h3 class="strip-row strip" data-duration="35" data-direction="reverse">
+            <span class="member"><span class="who"><span class="name">Diabetes</span><span class="role">Glycemic &amp; Foot Screening</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+            <span class="member"><span class="who"><span class="name text-outline">Hypertension</span><span class="role">BP Crisis &amp; DASH Protocol</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+            <span class="member"><span class="who"><span class="name">Anaemia</span><span class="role">Hb &amp; IFA Supplementation</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+            <span class="member"><span class="who"><span class="name text-outline">Pneumonia</span><span class="role">SpO2 &amp; IMNCI Triage</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+          </h3>
+          <h3 class="strip-row strip" data-duration="30">
+            <span class="member"><span class="who"><span class="name">Cholera</span><span class="role">ORS &amp; IDSP Outbreak Alert</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+            <span class="member"><span class="who"><span class="name text-outline">Typhoid</span><span class="role">Enteric Fever Protocol</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+            <span class="member"><span class="who"><span class="name">FAISS RAG</span><span class="role">4-Tier LLM Clinical Chain</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+            <span class="member"><span class="who"><span class="name text-outline">Offline Sync</span><span class="role">IndexedDB + HMIS Reports</span><a href="dashboard.html" class="in" data-cursor="60">→</a></span></span>
+          </h3>
+        </div>
+
+        <div id="end"></div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+    import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+    import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+    import gsap from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger.js";
+    import { ScrollSmoother } from "gsap/ScrollSmoother.js";
+    import { SplitText } from "gsap/SplitText.js";
+    import { mountLiquidGlassLogoReveal } from "./src/components/LiquidGlassLogoReveal.js";
+    import { mountLiquidGlassTabBar } from "./src/components/LiquidGlassTabBar.js";
+
+    gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = () => window.innerWidth <= 768;
+    const isDesktop = () => window.innerWidth >= 1024;
+
+    // Title Fitting
+    const mainTitle = document.getElementById("main-title");
+    function fitTitle() {
+      const container = mainTitle.parentElement;
+      const style = getComputedStyle(container);
+      const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      const availableWidth = container.clientWidth - padX;
+      mainTitle.style.display = "inline-block";
+      mainTitle.style.setProperty("--fit", "100px");
+      const measuredWidth = mainTitle.getBoundingClientRect().width;
+      mainTitle.style.display = "";
+      if (measuredWidth > 0) {
+        const fit = Math.min(100 * availableWidth / measuredWidth, window.innerHeight * 0.26);
+        mainTitle.style.setProperty("--fit", `${fit}px`);
+      }
+    }
+
+    // Three.js Setup
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const renderer = new THREE.WebGLRenderer({ antialias: (window.devicePixelRatio || 1) < 2 });
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.domElement.className = "webgl-bg";
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 0, reducedMotion ? 12 : 60);
+
+    // Raycast plane
+    const raycaster = new THREE.Raycaster();
+    const rayPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(200, 200),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    rayPlane.position.z = 1;
+    scene.add(rayPlane);
+
+    // Mouse / Cursor state
+    const Ra = new THREE.Vector2(-0.85, -0.45);
+    let Nh = 1;
+    let Oh = 28;
+    let currentCursorWidth = 28;
+    const cursorEl = document.getElementById("cursor");
+
+    // Glow sprite (desktop only)
+    let glowSprite = null;
+    if (!isMobile()) {
+      const glowCanvas = document.createElement("canvas");
+      glowCanvas.width = 256;
+      glowCanvas.height = 256;
+      const gctx = glowCanvas.getContext("2d");
+      gctx.fillStyle = "#ffffff";
+      gctx.beginPath();
+      gctx.arc(128, 128, 128, 0, Math.PI * 2);
+      gctx.fill();
+      const glowTex = new THREE.CanvasTexture(glowCanvas);
+      const glowMat = new THREE.SpriteMaterial({
+        map: glowTex,
+        transparent: true,
+        opacity: 0.15,
+        depthWrite: false
+      });
+      glowSprite = new THREE.Sprite(glowMat);
+      glowSprite.position.set(0, 0, 1);
+      scene.add(glowSprite);
+    }
+
+    // Shared particle uniforms
+    const sharedUniforms = {
+      uOpacity: { value: isMobile() ? 0.5 : 1.0 },
+      uProgress: { value: 0 },
+      uIntro: { value: reducedMotion ? 1.0 : 0.0 },
+      uTime: { value: 0 },
+      uCursor: { value: new THREE.Vector2(0, 0) },
+      uColorA: { value: new THREE.Color("#f5c28c") }, // Warm Champagne
+      uColorD: { value: new THREE.Color("#f43f5e") }  // Velvet Rose-Coral
+    };
+
+    const vertexShader = /* glsl */ `
+      attribute vec3 position2;
+      attribute vec3 position3;
+      attribute float opacity;
+      attribute float scale;
+
+      uniform float uProgress;
+      uniform float uTime;
+      uniform vec2 uCursor;
+
+      varying float vOpacity;
+      varying float vScale;
+      varying vec3 vPos;
+      varying vec3 vColor;
+      varying float vVawe;
+
+      void main() {
+        float progress = uProgress * 1.999;
+        float f = fract(progress);
+
+        vec3 posA = mix(position, position2, step(1.0, progress));
+        vec3 posB = mix(position2, position3, step(1.0, progress));
+        vec3 mixed = mix(posA, posB, smoothstep(0.01, 0.99, f));
+
+        float vawe = sin(smoothstep(0.1, 0.95, f) * 3.14);
+        vawe = vawe * vawe * vawe;
+        vec3 pos = mixed * (1.0 + vawe * 5.0);
+
+        vec4 world = modelMatrix * vec4(pos, 1.0);
+        world.xyz += normalize(normal) * vawe * 6.0 * scale;
+
+        float sf = scale * 2.0 - 1.0;
+        float off = scale * 10.0;
+        float intensity = (0.05 + vawe * 0.2) * sf;
+        world.x += sin(uTime * scale + off) * intensity;
+        world.y += cos(uTime * scale + off) * intensity;
+
+        vec2 diff = world.xy - uCursor;
+        float near = 1.0 - smoothstep(0.0, 4.0, length(diff));
+        world.xyz += normalize(vec3(diff, 1.0)) * near * (0.5 + vawe);
+
+        float size = clamp(6.0 * scale, 2.0, 6.0);
+        gl_PointSize = 1.45 * (size + (sin(uTime * 5.0 + off) * 0.5 + 0.5) * 1.9 * sf - 1.5 * vawe * sf) + near * 12.0;
+
+        gl_Position = projectionMatrix * viewMatrix * world;
+
+        vOpacity = opacity;
+        vScale = scale;
+        vPos = world.xyz;
+        vColor = color;
+        vVawe = vawe;
+      }
+    `;
+
+    const fragmentShader = /* glsl */ `
+      uniform float uIntro;
+      uniform float uTime;
+      uniform float uOpacity;
+      uniform vec3 uColorA;
+      uniform vec3 uColorD;
+
+      varying float vOpacity;
+      varying float vScale;
+      varying vec3 vPos;
+      varying vec3 vColor;
+      varying float vVawe;
+
+      vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+      vec4 perm(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
+
+      float noise3D(vec3 p) {
+        vec3 a = floor(p);
+        vec3 d = p - a;
+        d = d * d * (3.0 - 2.0 * d);
+
+        vec4 b = a.xxyy + vec4(0.0, 1.0, 0.0, 1.0);
+        vec4 k1 = perm(b.xyxy);
+        vec4 k2 = perm(k1.xyxy + b.zzww);
+
+        vec4 c = k2 + a.zzzz;
+        vec4 k3 = perm(c);
+        vec4 k4 = perm(c + 1.0);
+
+        vec4 o1 = fract(k3 * (1.0 / 41.0));
+        vec4 o2 = fract(k4 * (1.0 / 41.0));
+
+        vec4 o3 = o2 * d.z + o1 * (1.0 - d.z);
+        vec2 o4 = o3.yw * d.x + o3.xz * (1.0 - d.x);
+
+        return o4.y * d.y + o4.x * (1.0 - d.y);
+      }
+
+      void main() {
+        float strength = smoothstep(0.7, 0.8, 1.0 - 2.0 * distance(gl_PointCoord, vec2(0.5)));
+        float pct = clamp(noise3D((vPos + uTime * 0.35) * 0.35) * 1.8 - 0.35, 0.0, 1.0);
+        vec3 midCol = vec3(0.769, 0.710, 0.992); // Soft Lavender (#c4b5fd)
+        vec3 grad = pct < 0.5
+          ? mix(uColorD, midCol, pct * 2.0)
+          : mix(midCol, uColorA, (pct - 0.5) * 2.0);
+        vec3 color = mix(grad, vColor, 0.12);
+        vec3 rgb = strength * color;
+
+        float a = vScale * vOpacity * uIntro;
+        a *= (1.0 - smoothstep(1.0, -3.0, vPos.z) * 0.8) * (1.0 - vVawe * 0.3);
+        a *= uOpacity;
+
+        gl_FragColor = vec4(rgb, a);
+      }
+    `;
+
+    // Background Dust (700 points)
+    const dustCount = 700;
+    const dustGeo = new THREE.BufferGeometry();
+    const dustPos = new Float32Array(dustCount * 3);
+    const dustNorm = new Float32Array(dustCount * 3);
+    const dustOpacity = new Float32Array(dustCount);
+    const dustScale = new Float32Array(dustCount);
+    const dustColor = new Float32Array(dustCount * 3);
+    const palette = [
+      new THREE.Color("#fb7185"), // Velvet Rose
+      new THREE.Color("#f5c28c"), // Warm Champagne
+      new THREE.Color("#c4b5fd"), // Soft Lavender
+      new THREE.Color("#5eead4"), // Mist Teal
+      new THREE.Color("#fda4af"), // Blush Coral
+      new THREE.Color("#f5f2eb")  // Warm Pearl
+    ];
+
+    for (let i = 0; i < dustCount; i++) {
+      dustPos[i * 3] = (Math.random() - 0.5) * 20;
+      dustPos[i * 3 + 1] = (Math.random() - 0.5) * 20;
+      dustPos[i * 3 + 2] = (Math.random() - 0.5) * 20;
+
+      const v = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+      dustNorm[i * 3] = v.x;
+      dustNorm[i * 3 + 1] = v.y;
+      dustNorm[i * 3 + 2] = v.z;
+
+      dustOpacity[i] = 1;
+      dustScale[i] = Math.random() * 2;
+
+      const c = palette[i % palette.length];
+      dustColor[i * 3] = c.r;
+      dustColor[i * 3 + 1] = c.g;
+      dustColor[i * 3 + 2] = c.b;
+    }
+
+    dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+    dustGeo.setAttribute("position2", new THREE.BufferAttribute(dustPos, 3));
+    dustGeo.setAttribute("position3", new THREE.BufferAttribute(dustPos, 3));
+    dustGeo.setAttribute("normal", new THREE.BufferAttribute(dustNorm, 3));
+    dustGeo.setAttribute("opacity", new THREE.BufferAttribute(dustOpacity, 1));
+    dustGeo.setAttribute("scale", new THREE.BufferAttribute(dustScale, 1));
+    dustGeo.setAttribute("color", new THREE.BufferAttribute(dustColor, 3));
+
+    const dustUniforms = {
+      ...sharedUniforms,
+      uProgress: { value: 0 }
+    };
+
+    const dustMat = new THREE.ShaderMaterial({
+      uniforms: dustUniforms,
+      vertexShader,
+      fragmentShader,
+      vertexColors: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      transparent: true
+    });
+
+    const dustPoints = new THREE.Points(dustGeo, dustMat);
+    scene.add(dustPoints);
+
+    // Post-processing Grain Pass
+    function getGrainSize() {
+      const w = window.innerWidth;
+      if (w < 540) return 40;
+      if (w < 768) return 80;
+      if (w < 1020) return 120;
+      if (w < 1400) return 200;
+      return 300;
+    }
+
+    const grainShader = {
+      uniforms: {
+        tDiffuse: { value: null },
+        uResolution: { value: new THREE.Vector2(window.innerWidth * dpr, window.innerHeight * dpr) },
+        uSize: { value: getGrainSize() },
+        uDpr: { value: dpr },
+        uIntro: sharedUniforms.uIntro,
+        uTime: sharedUniforms.uTime,
+        uBg: { value: new THREE.Color("#09090d") }
+      },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D tDiffuse;
+        uniform vec2 uResolution;
+        uniform float uSize;
+        uniform float uDpr;
+        uniform float uIntro;
+        uniform float uTime;
+        uniform vec3 uBg;
+
+        float random(vec2 st) {
+          return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
+        }
+
+        void main() {
+          vec2 res = uResolution;
+          vec2 st = gl_FragCoord.xy / res;
+          float aspect = res.y / res.x;
+          st.y *= aspect;
+
+          vec2 ipos = floor(st * uSize);
+          float dpr2 = uDpr * uDpr;
+          float dotVal = (1.0 - smoothstep(0.1, 0.3, length(ipos + 0.5 - st * uSize))) / dpr2;
+          dotVal *= random(ipos * (uTime * 0.001 + 1.0));
+
+          vec4 tex = texture2D(tDiffuse, gl_FragCoord.xy / res);
+          float tcp = max(tex.r, tex.g);
+
+          vec2 center = vec2(0.5, 0.5 * aspect) * uDpr;
+          vec3 grainBg = uBg + dotVal * 0.15 * (dpr2 - length(center - st)) * uIntro;
+          vec3 outCol = mix(uBg + tex.rgb, grainBg, 1.0 - smoothstep(0.0, 0.2, tcp));
+
+          gl_FragColor = vec4(outCol, 1.0);
+        }
+      `
+    };
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const grainPass = new ShaderPass(grainShader);
+    composer.addPass(grainPass);
+
+    // Procedural 3D Medical Particle Shapes (DNA Helix, Anatomical Heart + ECG, Caduceus)
+    function generateDnaHelixPositions(count) {
+      const out = new Float32Array(count * 3);
+      const length = 12.5;
+      const radius = 2.0;
+      const turns = 2.4;
+      const rungCount = 22;
+
+      for (let i = 0; i < count; i++) {
+        const u = Math.random();
+        let x, y, z;
+        if (u < 0.68) {
+          // Two helical backbone strands
+          const strand = Math.random() < 0.5 ? 0 : Math.PI;
+          const t = Math.random();
+          const angle = t * Math.PI * 2 * turns + strand;
+          x = (t - 0.5) * length;
+          const tubeR = 0.28 * Math.sqrt(Math.random());
+          const tubeA = Math.random() * Math.PI * 2;
+          y = Math.sin(angle) * radius + Math.sin(tubeA) * tubeR;
+          z = Math.cos(angle) * radius + Math.cos(tubeA) * tubeR;
+        } else {
+          // Base-pair rungs
+          const rIdx = Math.floor(Math.random() * rungCount);
+          const t = (rIdx + 0.5) / rungCount;
+          const angle = t * Math.PI * 2 * turns;
+          const s = (Math.random() - 0.5) * 2.0;
+          x = (t - 0.5) * length + (Math.random() - 0.5) * 0.08;
+          y = Math.sin(angle) * radius * s + (Math.random() - 0.5) * 0.08;
+          z = Math.cos(angle) * radius * s + (Math.random() - 0.5) * 0.08;
+        }
+        // Slight organic tilt
+        const tilt = 0.22;
+        const rx = x * Math.cos(tilt) - y * Math.sin(tilt);
+        const ry = x * Math.sin(tilt) + y * Math.cos(tilt);
+        out[i * 3] = rx;
+        out[i * 3 + 1] = ry;
+        out[i * 3 + 2] = z;
+      }
+      return out;
+    }
+
+    function generateMedicalHeartPositions(count) {
+      const out = new Float32Array(count * 3);
+
+      const tubeSample = (cx, cy, cz, tx, ty, tz, r) => {
+        // Random point inside/on a tube cross-section perpendicular to tangent
+        const len = Math.hypot(tx, ty, tz) || 1;
+        const nx = tx / len, ny = ty / len, nz = tz / len;
+        const ax = Math.abs(nx) < 0.9 ? 1 : 0, ay = Math.abs(nx) < 0.9 ? 0 : 1, az = 0;
+        // u = normalize(cross(n, a))
+        let ux = ny * az - nz * ay, uy = nz * ax - nx * az, uz = nx * ay - ny * ax;
+        const ul = Math.hypot(ux, uy, uz) || 1;
+        ux /= ul; uy /= ul; uz /= ul;
+        // v = cross(n, u)
+        const vx = ny * uz - nz * uy, vy = nz * ux - nx * uz, vz = nx * uy - ny * ux;
+        const a = Math.random() * Math.PI * 2;
+        const rr = r * (0.55 + 0.45 * Math.sqrt(Math.random()));
+        return [
+          cx + (ux * Math.cos(a) + vx * Math.sin(a)) * rr,
+          cy + (uy * Math.cos(a) + vy * Math.sin(a)) * rr,
+          cz + (uz * Math.cos(a) + vz * Math.sin(a)) * rr
+        ];
+      };
+
+      for (let i = 0; i < count; i++) {
+        const u = Math.random();
+        let x = 0, y = 0, z = 0;
+
+        if (u < 0.30) {
+          // Binaural ear tubes + ear tips (left & right)
+          const side = Math.random() < 0.5 ? -1 : 1;
+          const t = Math.random(); // 0 = Y-junction (0, 0.8), 1 = ear tip
+          if (t > 0.91 && Math.random() < 0.7) {
+            // Rounded ear tip olive
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            const r = 0.28 * Math.pow(Math.random(), 0.25);
+            x = side * 1.35 + r * Math.sin(phi) * Math.cos(theta);
+            y = 3.75 + r * Math.cos(phi);
+            z = 0.25 + r * Math.sin(phi) * Math.sin(theta);
+          } else {
+            const px = side * (2.2 * Math.sin(t * Math.PI * 0.72));
+            const py = 0.75 + t * 3.0;
+            const pz = Math.sin(t * Math.PI) * 0.35;
+            [x, y, z] = tubeSample(px, py, pz, side * 1.5, 3.0, 0.2, 0.16);
+          }
+        } else if (u < 0.66) {
+          // Sweeping acoustic tubing loop from Y-junction (0, 0.75) to chestpiece (2.5, -1.6)
+          const t = Math.random();
+          // Smooth cubic Bezier: P0(0, 0.75), P1(-0.2, -3.9), P2(-3.8, -3.5), P3(2.5, -1.6)
+          const mt = 1 - t;
+          const p0x = 0, p0y = 0.75, p0z = 0;
+          const p1x = -0.3, p1y = -4.2, p1z = -0.5;
+          const p2x = -4.0, p2y = -3.8, p2z = 0.6;
+          const p3x = 2.4, p3y = -1.65, p3z = 0.4;
+
+          const cx = mt*mt*mt*p0x + 3*mt*mt*t*p1x + 3*mt*t*t*p2x + t*t*t*p3x;
+          const cy = mt*mt*mt*p0y + 3*mt*mt*t*p1y + 3*mt*t*t*p2y + t*t*t*p3y;
+          const cz = mt*mt*mt*p0z + 3*mt*mt*t*p1z + 3*mt*t*t*p2z + t*t*t*p3z;
+
+          const tx = 3*mt*mt*(p1x-p0x) + 6*mt*t*(p2x-p1x) + 3*t*t*(p3x-p2x);
+          const ty = 3*mt*mt*(p1y-p0y) + 6*mt*t*(p2y-p1y) + 3*t*t*(p3y-p2y);
+          const tz = 3*mt*mt*(p1z-p0z) + 6*mt*t*(p2z-p1z) + 3*t*t*(p3z-p2z);
+          [x, y, z] = tubeSample(cx, cy, cz, tx, ty, tz, 0.22);
+        } else {
+          // Round diaphragm chestpiece at (2.4, -1.65, 0.4)
+          const cx = 2.4, cy = -1.65, cz = 0.4;
+          const R = 1.55;
+          const ang = Math.random() * Math.PI * 2;
+          const part = Math.random();
+          if (part < 0.55) {
+            // Outer metallic bevel rim
+            const rr = R * (0.86 + 0.14 * Math.random());
+            x = cx + Math.cos(ang) * rr;
+            y = cy + Math.sin(ang) * rr;
+            z = cz + (Math.random() - 0.5) * 0.48;
+          } else {
+            // Diaphragm face + inner bell ring
+            const rr = R * 0.85 * Math.pow(Math.random(), 0.45);
+            x = cx + Math.cos(ang) * rr;
+            y = cy + Math.sin(ang) * rr;
+            z = cz + (Math.random() < 0.5 ? 0.2 : -0.2);
+          }
+        }
+
+        out[i * 3] = x + 0.2;
+        out[i * 3 + 1] = y - 0.1;
+        out[i * 3 + 2] = z;
+      }
+      return out;
+    }
+
+    function generateCaduceusPositions(count) {
+      const out = new Float32Array(count * 3);
+      const height = 10.5;
+
+      for (let i = 0; i < count; i++) {
+        const u = Math.random();
+        let x = 0, y = 0, z = 0;
+
+        if (u < 0.32) {
+          // Central medical staff + top orb
+          if (Math.random() < 0.18) {
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            const r = 0.52 * Math.pow(Math.random(), 0.25);
+            x = r * Math.sin(phi) * Math.cos(theta);
+            y = height * 0.5 - 0.4 + r * Math.cos(phi);
+            z = r * Math.sin(phi) * Math.sin(theta);
+          } else {
+            const t = Math.random();
+            y = (t - 0.5) * (height - 0.8);
+            const r = (0.14 + 0.08 * t) * Math.sqrt(Math.random());
+            const a = Math.random() * Math.PI * 2;
+            x = Math.cos(a) * r;
+            z = Math.sin(a) * r;
+          }
+        } else if (u < 0.74) {
+          // Twin coiled serpents
+          const serpent = Math.random() < 0.5 ? 0 : Math.PI;
+          const t = Math.random();
+          y = -height * 0.45 + t * (height * 0.78);
+          const env = 0.55 + 1.05 * Math.sin(t * Math.PI * 0.92);
+          const angle = t * Math.PI * 2 * 3.0 + serpent;
+          const bodyR = 0.16 * Math.sqrt(Math.random());
+          const bodyA = Math.random() * Math.PI * 2;
+          x = Math.cos(angle) * env + Math.cos(bodyA) * bodyR;
+          z = Math.sin(angle) * env + Math.sin(bodyA) * bodyR;
+        } else {
+          // Spread wings near top of staff
+          const side = Math.random() < 0.5 ? -1 : 1;
+          const span = Math.pow(Math.random(), 0.7);
+          const wx = side * (0.4 + span * 3.8);
+          const arch = Math.sin(span * Math.PI * 0.85) * 1.45 - span * 0.45;
+          const feather = (Math.random() - 0.5) * (1.25 - span * 0.75);
+          x = wx;
+          y = height * 0.34 + arch + feather;
+          z = (Math.random() - 0.5) * 0.45 - span * 0.3;
+        }
+
+        out[i * 3] = x;
+        out[i * 3 + 1] = y;
+        out[i * 3 + 2] = z;
+      }
+      return out;
+    }
+
+    // Main Cloud
+    let cloud = null;
+    function updateCloudScale() {
+      if (!cloud) return;
+      const aspect = window.innerWidth / window.innerHeight;
+      const s = Math.min(1, aspect / 1.25, window.innerHeight / 720);
+      cloud.scale.set(s, s, s);
+    }
+
+    // Marquees
+    const marqueeTweens = [];
+    function initMarquees() {
+      document.querySelectorAll(".strip").forEach((strip) => {
+        const orig = strip.innerHTML;
+        strip.innerHTML = orig + orig + orig + orig;
+
+        const dur = parseFloat(strip.dataset.duration) || 30;
+        const rev = strip.dataset.direction === "reverse";
+        const fromX = rev ? -25 : 0;
+        const toX = rev ? 0 : -25;
+
+        const tw = gsap.fromTo(
+          strip,
+          { xPercent: fromX },
+          {
+            xPercent: toX,
+            duration: dur,
+            repeat: -1,
+            ease: "none",
+            paused: reducedMotion
+          }
+        );
+        marqueeTweens.push(tw);
+
+        let scaleTween = null;
+        strip.addEventListener("mouseenter", () => {
+          if (reducedMotion) return;
+          scaleTween = gsap.to(tw, { timeScale: 0.15, duration: 0.5, ease: "power3.out" });
+        });
+        strip.addEventListener("mouseleave", () => {
+          if (reducedMotion) return;
+          if (scaleTween) scaleTween.reverse();
+          else gsap.to(tw, { timeScale: 1, duration: 0.5, ease: "power3.out" });
+        });
+      });
+    }
+
+    // Menu Dropdown
+    function initMenu() {
+      const hasDropdown = document.querySelector(".has-dropdown");
+      const dropdown = document.querySelector(".dropdown");
+      const items = dropdown.querySelectorAll("li");
+      const burger = document.querySelector(".burger");
+      const closeBtn = dropdown.querySelector(".close");
+
+      const menuTl = gsap.timeline({
+        paused: true,
+        onStart: () => {
+          gsap.set(dropdown, { autoAlpha: 1 });
+        },
+        onReverseComplete: () => {
+          gsap.set(dropdown, { autoAlpha: 0 });
+        }
+      });
+
+      if (isMobile() || window.innerWidth < 1024) {
+        menuTl.to(dropdown, { backgroundColor: "rgba(4, 8, 15, 0.92)", duration: 0.3 }, 0);
+      }
+
+      menuTl.from(items, {
+        duration: 0.5,
+        ease: "back",
+        autoAlpha: 0,
+        y: -50,
+        stagger: { amount: 0.2 }
+      }, 0);
+
+      let isOpen = false;
+      hasDropdown.addEventListener("mouseenter", () => {
+        if (window.innerWidth >= 1024) {
+          menuTl.play();
+        }
+      });
+      hasDropdown.addEventListener("mouseleave", () => {
+        if (window.innerWidth >= 1024) {
+          menuTl.reverse();
+        }
+      });
+
+      burger.addEventListener("click", () => {
+        if (window.innerWidth < 1024) {
+          isOpen = !isOpen;
+          isOpen ? menuTl.play() : menuTl.reverse();
+        }
+      });
+
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        isOpen = false;
+        menuTl.reverse();
+      });
+
+      dropdown.querySelectorAll("a[href^='#']").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const hash = a.getAttribute("href");
+          isOpen = false;
+          menuTl.reverse();
+          if (smoother) smoother.scrollTo(hash, true);
+          else document.querySelector(hash)?.scrollIntoView({ behavior: "auto" });
+        });
+      });
+    }
+
+    // Scroll & Reveal System
+    let smoother = null;
+    function initScrollSystem() {
+      if (!reducedMotion) {
+        smoother = ScrollSmoother.create({
+          smooth: 1.5,
+          speed: 1,
+          smoothTouch: 0.2,
+          effects: true
+        });
+        smoother.scrollTo(0, false);
+      }
+
+      // Anchor links (excluding dropdown ones)
+      document.querySelectorAll("a[href^='#']").forEach((a) => {
+        if (a.closest(".dropdown")) return;
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const hash = a.getAttribute("href");
+          if (smoother) smoother.scrollTo(hash, true);
+          else document.querySelector(hash)?.scrollIntoView({ behavior: "auto" });
+        });
+      });
+
+      const sectionH = window.innerHeight * (isMobile() ? 1.3 : 1.5);
+
+      // Morph uProgress
+      gsap.to(sharedUniforms.uProgress, {
+        value: 1,
+        ease: "linear",
+        scrollTrigger: {
+          trigger: "#content",
+          scrub: reducedMotion ? true : 1,
+          start: "top top",
+          end: "+=" + sectionH * 2
+        }
+      });
+
+      // Dust rotation
+      gsap.to(dustPoints.rotation, {
+        x: Math.PI * 2,
+        y: Math.PI * 2,
+        ease: "none",
+        scrollTrigger: {
+          trigger: document.body,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: reducedMotion ? true : 1
+        }
+      });
+
+      // Object path
+      if (cloud) {
+        const m = isMobile() ? 0.5 : 1;
+        cloud.position.set(0, 2.45 * m, 0);
+
+        const Ql = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#content",
+            scrub: reducedMotion ? true : 1,
+            start: "top top",
+            end: "+=" + (sectionH * 2 * 7 / 6)
+          }
+        });
+
+        const pathEase = reducedMotion ? "none" : "power3.inOut";
+        Ql.to(cloud.position, {
+          x: 0,
+          y: -1.1 * m,
+          z: 0,
+          duration: 1,
+          ease: pathEase
+        }).to(cloud.position, {
+          x: 5.3 * m,
+          y: -0.4 * m,
+          z: 0,
+          duration: 1,
+          ease: pathEase
+        });
+      }
+
+      // Text reveals
+      document.querySelectorAll(".words-splitted").forEach((el) => {
+        const split = new SplitText(el, { type: "words,chars" });
+        split.words.forEach((w) => {
+          w.style.overflow = "hidden";
+        });
+        split.chars.forEach((c) => {
+          c.style.display = "inline-block";
+        });
+
+        if (reducedMotion) {
+          gsap.set(split.chars, { autoAlpha: 1, y: 0 });
+        } else {
+          gsap.set(split.chars, { autoAlpha: 0, y: 100 });
+          const amount = parseFloat(el.dataset.amount) || 1;
+          gsap.to(split.chars, {
+            y: 0,
+            rotate: 0,
+            autoAlpha: 1,
+            stagger: { amount: amount / 2 },
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: isMobile() ? "top 60%" : "top 90%",
+              once: true
+            }
+          });
+        }
+      });
+    }
+
+    // Intro Timeline
+    function playIntro() {
+      const loader = document.getElementById("loader");
+      const content = document.getElementById("content");
+      const header = document.getElementById("main-header");
+      const desc = document.getElementById("main-description");
+      const heroDetails = document.getElementById("hero-details");
+
+      if (reducedMotion) {
+        loader.style.display = "none";
+        gsap.set([header, content, mainTitle, desc, heroDetails], { autoAlpha: 1, opacity: 1 });
+        sharedUniforms.uIntro.value = 1;
+        camera.position.z = 12;
+        return;
+      }
+
+      const loaderSplit = new SplitText(loader.querySelector(".loader-text"), { type: "chars" });
+      const titleSplit = new SplitText(mainTitle, { type: "lines,words" });
+      titleSplit.lines.forEach((l) => { l.style.overflow = "hidden"; });
+      titleSplit.words.forEach((w) => { w.style.display = "inline-block"; });
+      const descSplit = new SplitText(desc, { type: "words,chars" });
+      descSplit.words.forEach((w) => { w.style.display = "inline-block"; });
+
+      const introTl = gsap.timeline();
+
+      // t = 0: Loader characters drop away
+      introTl.to(loaderSplit.chars, {
+        y: 200,
+        autoAlpha: 0,
+        duration: 0.8,
+        ease: "back.in",
+        stagger: { amount: 0.5 },
+        onComplete: () => {
+          loader.style.display = "none";
+        }
+      }, 0);
+
+      // t = 0.5: #content fade in & camera fly in
+      introTl.to(content, { autoAlpha: 1, duration: 0.5 }, 0.5);
+      introTl.to(camera.position, { z: 12, duration: 3, ease: "power4.out" }, 0.5);
+
+      // t = 1.3: Particles and grain uIntro
+      introTl.to(sharedUniforms.uIntro, { value: 1, duration: 3, ease: "power4.out" }, 1.3);
+
+      // t = 1.75: Title words rise
+      introTl.from(titleSplit.words, {
+        y: 200,
+        rotate: 15,
+        duration: 1,
+        stagger: 0.1,
+        ease: "power4.out",
+        onStart: () => {
+          mainTitle.style.opacity = "1";
+        }
+      }, 1.75);
+
+      // t = 2.0: Description characters & Header
+      introTl.set(desc, { opacity: 1 }, 2.0);
+      introTl.from(descSplit.chars, {
+        y: 50,
+        rotate: 15,
+        opacity: 0,
+        duration: 0.5,
+        stagger: { amount: 0.5 },
+        ease: "power4.out"
+      }, 2.0);
+
+      introTl.fromTo(
+        header,
+        { opacity: 0, y: -50 },
+        { opacity: 1, y: 0, duration: 1, ease: "power4.out" },
+        2.0
+      );
+
+      introTl.fromTo(
+        heroDetails,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+        2.15
+      );
+    }
+
+    // Mouse Events
+    window.addEventListener("mousemove", (e) => {
+      Ra.x = (2 * e.clientX) / window.innerWidth - 1;
+      Ra.y = (-2 * e.clientY) / window.innerHeight + 1;
+      if (cursorEl) {
+        cursorEl.style.left = `${e.clientX}px`;
+        cursorEl.style.top = `${e.clientY}px`;
+      }
+    });
+
+    const authModal = document.getElementById("auth-modal");
+    const authCard = authModal.querySelector(".auth-card");
+    const authModalTitle = document.getElementById("auth-modal-title");
+    const authModalBody = document.getElementById("auth-modal-body");
+    const authModalMsg = document.getElementById("auth-modal-msg");
+
+    function closeRoleLoginModal() {
+      if (reducedMotion) {
+        authModal.classList.remove("open");
+        return;
+      }
+      gsap.to(authCard, { y: 18, scale: 0.96, opacity: 0, duration: 0.2, ease: "power2.in" });
+      gsap.to(authModal, {
+        opacity: 0,
+        duration: 0.22,
+        ease: "power2.in",
+        onComplete: () => {
+          authModal.classList.remove("open");
+          gsap.set([authModal, authCard], { clearProps: "all" });
+        }
+      });
+    }
+
+    document.getElementById("auth-modal-close").addEventListener("click", closeRoleLoginModal);
+    authModal.addEventListener("click", (e) => {
+      if (e.target === authModal) closeRoleLoginModal();
+    });
+
+    function saveSessionAndGo(data, role) {
+      if (data.access_token) {
+        localStorage.setItem("sahayak_token", data.access_token);
+      }
+      localStorage.setItem("sahayak_active_role", role);
+      window.location.href = "dashboard.html";
+    }
+
+    function openRoleLoginModal(role) {
+      authModalMsg.textContent = "";
+      authCard.setAttribute("data-auth-role", role);
+      const roleTag = document.getElementById("auth-role-tag");
+      if (roleTag) {
+        roleTag.textContent = role === "asha" ? "Field Health Worker" : role === "doctor" ? "Clinical Physician" : "Patient Care Portal";
+      }
+      if (role === "asha") {
+        authModalTitle.textContent = "ASHA Worker Login";
+        authModalBody.innerHTML = `
+          <form id="hero-asha-form">
+            <div class="auth-field">
+              <label for="asha-id-input">ASHA Worker ID</label>
+              <input id="asha-id-input" name="asha_id" placeholder="e.g. ASHA-101" required />
+            </div>
+            <div class="auth-field">
+              <label for="asha-name-input">Name (Optional)</label>
+              <input id="asha-name-input" name="name" placeholder="Asha Devi" />
+            </div>
+            <div class="auth-field">
+              <label for="asha-dist-input">Assigned District</label>
+              <input id="asha-dist-input" name="district" value="Mysuru" />
+            </div>
+            <button type="submit" class="auth-submit">Sign In with ASHA ID</button>
+            <button type="button" class="auth-secondary" id="demo-asha-btn" style="width:100%;margin-top:0.5rem;">Demo ASHA Login (ASHA-101)</button>
+          </form>
+        `;
+        document.getElementById("demo-asha-btn").addEventListener("click", async () => {
+          document.getElementById("asha-id-input").value = "ASHA-101";
+          document.getElementById("asha-name-input").value = "Asha Devi";
+          document.getElementById("asha-dist-input").value = "Mysuru";
+          document.getElementById("hero-asha-form").requestSubmit();
+        });
+        document.getElementById("hero-asha-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          try {
+            const res = await fetch("/auth/asha-login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                asha_id: String(fd.get("asha_id")),
+                name: String(fd.get("name") || "") || null,
+                district: String(fd.get("district") || "") || null
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Login failed");
+            saveSessionAndGo(data, "asha");
+          } catch (err) {
+            authModalMsg.textContent = err.message;
+          }
+        });
+      } else if (role === "doctor") {
+        authModalTitle.textContent = "Doctor Login";
+        authModalBody.innerHTML = `
+          <form id="hero-doctor-form">
+            <div class="auth-field">
+              <label for="doc-id-input">Doctor ID / Registration No.</label>
+              <input id="doc-id-input" name="doctor_id" placeholder="e.g. DOC-204" required />
+            </div>
+            <div class="auth-field">
+              <label for="doc-name-input">Doctor Name (Optional)</label>
+              <input id="doc-name-input" name="name" placeholder="Dr. Arjun" />
+            </div>
+            <button type="submit" class="auth-submit">Sign In with Doctor ID</button>
+            <button type="button" class="auth-secondary" id="demo-doc-btn" style="width:100%;margin-top:0.5rem;">Demo Doctor Login (DOC-007)</button>
+          </form>
+        `;
+        document.getElementById("demo-doc-btn").addEventListener("click", () => {
+          document.getElementById("doc-id-input").value = "DOC-007";
+          document.getElementById("doc-name-input").value = "Dr. Praful";
+          document.getElementById("hero-doctor-form").requestSubmit();
+        });
+        document.getElementById("hero-doctor-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          try {
+            const res = await fetch("/auth/doctor-login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                doctor_id: String(fd.get("doctor_id")),
+                name: String(fd.get("name") || "") || null
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Login failed");
+            saveSessionAndGo(data, "doctor");
+          } catch (err) {
+            authModalMsg.textContent = err.message;
+          }
+        });
+      } else {
+        authModalTitle.textContent = "Patient Login";
+        let mode = "phone";
+        const renderPatientModal = () => {
+          authModalBody.innerHTML = `
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab ${mode === "phone" ? "active" : ""}" id="tab-phone">Phone + OTP</button>
+              <button type="button" class="auth-tab ${mode === "google" ? "active" : ""}" id="tab-google">Google Account</button>
+            </div>
+            ${mode === "phone" ? `
+              <form id="hero-patient-otp-form">
+                <div class="auth-field">
+                  <label for="pat-phone-input">Phone Number</label>
+                  <input id="pat-phone-input" name="phone" type="tel" placeholder="+91 9876543210" required />
+                </div>
+                <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;">
+                  <button type="button" class="auth-secondary" id="send-otp-btn">Send OTP</button>
+                </div>
+                <div class="auth-field">
+                  <label for="pat-otp-input">Enter 6-Digit OTP</label>
+                  <input id="pat-otp-input" name="otp" placeholder="6-digit OTP" required />
+                </div>
+                <button type="submit" class="auth-submit">Verify OTP &amp; Sign In</button>
+                <button type="button" class="auth-secondary" id="demo-patient-btn" style="width:100%;margin-top:0.5rem;">Demo Patient Login (+91 9876543210)</button>
+              </form>
+            ` : `
+              <form id="hero-patient-google-form">
+                <div class="auth-field">
+                  <label for="pat-google-email">Google Email</label>
+                  <input id="pat-google-email" name="email" type="email" placeholder="patient@gmail.com" required />
+                </div>
+                <div class="auth-field">
+                  <label for="pat-google-name">Full Name (Optional)</label>
+                  <input id="pat-google-name" name="name" placeholder="Ramesh" />
+                </div>
+                <button type="submit" class="auth-submit">Continue with Google</button>
+              </form>
+            `}
+          `;
+
+          document.getElementById("tab-phone").addEventListener("click", () => { mode = "phone"; authModalMsg.textContent = ""; renderPatientModal(); });
+          document.getElementById("tab-google").addEventListener("click", () => { mode = "google"; authModalMsg.textContent = ""; renderPatientModal(); });
+
+          if (mode === "phone") {
+            document.getElementById("send-otp-btn").addEventListener("click", async () => {
+              const phone = document.getElementById("pat-phone-input").value.trim();
+              if (!phone) { authModalMsg.textContent = "Enter phone number first."; return; }
+              try {
+                const res = await fetch("/auth/patient/send-otp", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ phone })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || "Failed to send OTP");
+                authModalMsg.textContent = `OTP sent to ${data.phone}. (Dev OTP: ${data.dev_otp})`;
+              } catch (err) {
+                authModalMsg.textContent = err.message;
+              }
+            });
+
+            document.getElementById("demo-patient-btn").addEventListener("click", async () => {
+              const phone = "+919876543210";
+              document.getElementById("pat-phone-input").value = phone;
+              try {
+                const sRes = await fetch("/auth/patient/send-otp", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ phone })
+                });
+                const sData = await sRes.json();
+                if (!sRes.ok) throw new Error(sData.detail || "Failed to send OTP");
+                document.getElementById("pat-otp-input").value = sData.dev_otp;
+                document.getElementById("hero-patient-otp-form").requestSubmit();
+              } catch (err) {
+                authModalMsg.textContent = err.message;
+              }
+            });
+
+            document.getElementById("hero-patient-otp-form").addEventListener("submit", async (e) => {
+              e.preventDefault();
+              const fd = new FormData(e.target);
+              try {
+                const res = await fetch("/auth/patient/verify-otp", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    phone: String(fd.get("phone")),
+                    otp: String(fd.get("otp"))
+                  })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || "Invalid OTP");
+                saveSessionAndGo(data, "patient");
+              } catch (err) {
+                authModalMsg.textContent = err.message;
+              }
+            });
+          } else {
+            document.getElementById("hero-patient-google-form").addEventListener("submit", async (e) => {
+              e.preventDefault();
+              const fd = new FormData(e.target);
+              try {
+                const res = await fetch("/auth/patient/google-login", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    email: String(fd.get("email")),
+                    name: String(fd.get("name") || "") || null
+                  })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || "Google sign-in failed");
+                saveSessionAndGo(data, "patient");
+              } catch (err) {
+                authModalMsg.textContent = err.message;
+              }
+            });
+          }
+        };
+        renderPatientModal();
+      }
+      authModal.classList.add("open");
+      if (!reducedMotion) {
+        gsap.fromTo(authModal, { opacity: 0 }, { opacity: 1, duration: 0.26, ease: "power2.out" });
+        gsap.fromTo(
+          authCard,
+          { opacity: 0, y: 28, scale: 0.94 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.5)" }
+        );
+        gsap.fromTo(
+          authModalBody.querySelectorAll(".auth-field, .auth-tabs, button"),
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.3, stagger: 0.045, delay: 0.08, ease: "power2.out" }
+        );
+      }
+    }
+
+    mountLiquidGlassTabBar(document.getElementById("nav-liquid-tabs"), {
+      onSelect: (role) => openRoleLoginModal(role)
+    });
+
+    document.querySelectorAll("[data-cursor]").forEach((el) => {
+      el.addEventListener("mouseenter", () => {
+        const raw = parseFloat(el.dataset.cursor) || 28;
+        Oh = Math.min(68, Math.max(42, raw * 0.45));
+        Nh = 0;
+        cursorEl?.classList.add("is-hover");
+      });
+      el.addEventListener("mouseleave", () => {
+        Oh = 28;
+        Nh = 1;
+        cursorEl?.classList.remove("is-hover");
+      });
+    });
+
+    // Resize
+    window.addEventListener("resize", () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      composer.setSize(w, h);
+
+      const newDpr = Math.min(window.devicePixelRatio || 1, 2);
+      grainPass.uniforms.uResolution.value.set(w * newDpr, h * newDpr);
+      grainPass.uniforms.uSize.value = getGrainSize();
+      grainPass.uniforms.uDpr.value = newDpr;
+
+      sharedUniforms.uOpacity.value = isMobile() ? 0.5 : 1.0;
+      updateCloudScale();
+      fitTitle();
+    });
+
+    // Animation Loop
+    const clock = new THREE.Clock();
+    const ndcRay = new THREE.Vector2();
+    let hitPoint = new THREE.Vector3(0, 0, 1);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.1);
+      const t = clock.elapsedTime;
+      sharedUniforms.uTime.value = t;
+
+      // Camera parallax
+      camera.position.x += (Ra.x * 4 - camera.position.x) * Math.min(1, dt * 4);
+      camera.position.y += (Ra.y * 4 - camera.position.y) * Math.min(1, dt * 4);
+      camera.lookAt(0, 0, 0);
+
+      composer.render();
+
+      // Raycast
+      ndcRay.copy(Ra);
+      raycaster.setFromCamera(ndcRay, camera);
+      const hits = raycaster.intersectObject(rayPlane);
+      if (hits.length > 0) {
+        hitPoint.copy(hits[0].point);
+      }
+
+      // Lerp cursor uniform
+      sharedUniforms.uCursor.value.x += (hitPoint.x - sharedUniforms.uCursor.value.x) * Math.min(1, dt * 4);
+      sharedUniforms.uCursor.value.y += (hitPoint.y - sharedUniforms.uCursor.value.y) * Math.min(1, dt * 4);
+
+      // Lerp glow sprite
+      if (glowSprite) {
+        const s = glowSprite.scale.x + (Nh - glowSprite.scale.x) * Math.min(1, dt * 10);
+        glowSprite.scale.set(s, s, 1);
+        glowSprite.position.x += (hitPoint.x - glowSprite.position.x) * Math.min(1, dt * 6);
+        glowSprite.position.y += (hitPoint.y - glowSprite.position.y) * Math.min(1, dt * 6);
+      }
+
+      // Lerp cursor dot width
+      if (cursorEl && isDesktop()) {
+        currentCursorWidth += (Oh - currentCursorWidth) * Math.min(1, dt * 10);
+        cursorEl.style.width = `${currentCursorWidth}px`;
+      }
+
+      // Cloud idle sway
+      if (cloud) {
+        cloud.rotation.y = Math.sin(t * 0.5) * 0.15;
+        cloud.rotation.z = Math.sin(-t * 0.5) * 0.15;
+      }
+    }
+    animate();
+
+    // Loading Sequence
+    let everythingBuilt = false;
+    function setProgress(n, onComplete) {
+      gsap.to("#counter", {
+        duration: 1,
+        innerText: n,
+        snap: { innerText: 1 },
+        onComplete
+      });
+    }
+
+    let disposeGlassLogo = null;
+    async function bootstrap() {
+      if (!reducedMotion) {
+        disposeGlassLogo = await mountLiquidGlassLogoReveal(document.getElementById("loader-glass-logo")).catch(() => null);
+      }
+      await document.fonts.ready;
+      fitTitle();
+
+      if (!reducedMotion) {
+        setProgress(25);
+      }
+
+      const count = isMobile() ? 25000 : 60000;
+      const generators = [
+        { fn: generateDnaHelixPositions, pct: 50 },
+        { fn: generateMedicalHeartPositions, pct: 75 },
+        { fn: generateCaduceusPositions, pct: 100 }
+      ];
+
+      const positions = [];
+      for (const gen of generators) {
+        positions.push(gen.fn(count));
+        if (!reducedMotion && gen.pct < 100) {
+          setProgress(gen.pct);
+        }
+      }
+
+      // Shuffle position (shape 1) only
+      const pos1 = positions[0];
+      for (let n = count - 1; n >= 1; n--) {
+        const i = Math.floor(Math.random() * (n - 1));
+        const n3 = n * 3;
+        const i3 = i * 3;
+        for (let k = 0; k < 3; k++) {
+          const tmp = pos1[n3 + k];
+          pos1[n3 + k] = pos1[i3 + k];
+          pos1[i3 + k] = tmp;
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      const norms = new Float32Array(count * 3);
+      const opacities = new Float32Array(count);
+      const scales = new Float32Array(count);
+      const colors = new Float32Array(count * 3);
+
+      for (let i = 0; i < count; i++) {
+        const v = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+        norms[i * 3] = v.x;
+        norms[i * 3 + 1] = v.y;
+        norms[i * 3 + 2] = v.z;
+
+        opacities[i] = 1;
+        scales[i] = Math.random();
+
+        const c = palette[i % palette.length];
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+
+      geo.setAttribute("position", new THREE.BufferAttribute(pos1, 3));
+      geo.setAttribute("position2", new THREE.BufferAttribute(positions[1], 3));
+      geo.setAttribute("position3", new THREE.BufferAttribute(positions[2], 3));
+      geo.setAttribute("normal", new THREE.BufferAttribute(norms, 3));
+      geo.setAttribute("opacity", new THREE.BufferAttribute(opacities, 1));
+      geo.setAttribute("scale", new THREE.BufferAttribute(scales, 1));
+      geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.ShaderMaterial({
+        uniforms: sharedUniforms,
+        vertexShader,
+        fragmentShader,
+        vertexColors: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        depthTest: true,
+        transparent: true
+      });
+
+      cloud = new THREE.Points(geo, mat);
+      scene.add(cloud);
+      updateCloudScale();
+
+      initMarquees();
+      initMenu();
+      initScrollSystem();
+      everythingBuilt = true;
+
+      if (reducedMotion) {
+        playIntro();
+      } else {
+        setTimeout(() => {
+          setProgress(100, () => {
+            if (disposeGlassLogo) disposeGlassLogo();
+            playIntro();
+          });
+        }, 1600);
+      }
+    }
+
+    // Failsafe: 9s after load
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        if (!everythingBuilt) return;
+        const content = document.getElementById("content");
+        const header = document.getElementById("main-header");
+        const desc = document.getElementById("main-description");
+        const heroDetails = document.getElementById("hero-details");
+        if (parseFloat(getComputedStyle(content).opacity) === 0 || parseFloat(getComputedStyle(header).opacity) === 0) {
+          gsap.set([header, content, mainTitle, desc, heroDetails], { autoAlpha: 1, opacity: 1 });
+          sharedUniforms.uIntro.value = 1;
+        }
+      }, 9000);
+    });
+
+    bootstrap();
+  </script>
+</body>
+</html>
+

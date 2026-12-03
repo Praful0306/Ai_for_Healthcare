@@ -1,0 +1,9 @@
+ICMR Guideline: Pneumonia
+Disease: Community-Acquired Pneumonia / Childhood ARI
+Key Symptoms: Fever with chills, productive cough (yellow/rusty sputum), pleuritic chest pain, fast breathing (tachypnea), nasal flaring, chest indrawing in children.
+Red Flag / Warning Signs: SpO2 < 92%, severe respiratory distress, lower chest wall indrawing, grunting, cyanosis, inability to feed/drink, convulsions, confusion (CURB-65).
+Screening & Diagnostics: Respiratory rate count (per IMNCI/ICMR), pulse oximetry (SpO2), chest X-ray if available.
+Recommended Management: Amoxicillin dispersible tablets (IMNCI) or physician-prescribed antibiotics, antipyretics, hydration, oxygen support if SpO2 < 92%.
+Hospital Referral Criteria: SpO2 < 92%, chest indrawing, fast breathing with danger signs, age < 2 months, or elderly with confusion/hypotension.
+Follow-up: Reassess in 2 days (48 hours) for breathing rate and fever reduction.
+
