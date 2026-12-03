@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
-
-const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function MotionPage({
   children,
@@ -11,44 +9,8 @@ export function MotionPage({
   children: React.ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-
-  return (
-    <motion.div
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.36, ease: EASE_OUT_EXPO }}
-      className={cn("space-y-6", className)}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={cn("panel-enter space-y-6", className)}>{children}</div>;
 }
-
-const staggerVariants: Variants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.055,
-      delayChildren: 0.04,
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 14, scale: 0.985 },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.38, ease: EASE_OUT_EXPO },
-  },
-};
-
-const reducedItemVariants: Variants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { duration: 0.2 } },
-};
 
 export function MotionStagger({
   children,
@@ -57,18 +19,7 @@ export function MotionStagger({
   children: React.ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-
-  return (
-    <motion.div
-      variants={reduce ? undefined : staggerVariants}
-      initial="hidden"
-      animate="show"
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={cn("stagger-group", className)}>{children}</div>;
 }
 
 export function MotionItem({
@@ -78,22 +29,13 @@ export function MotionItem({
   children: React.ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-
-  return (
-    <motion.div
-      variants={reduce ? reducedItemVariants : itemVariants}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={cn("panel-enter-item h-full", className)}>{children}</div>;
 }
 
 export function AnimatedNumber({ value }: { value: number | string }) {
   const reduce = useReducedMotion();
   const isPureNumber = typeof value === "number" && Number.isFinite(value);
-  const [display, setDisplay] = useState<number>(isPureNumber ? (reduce ? value : 0) : 0);
+  const [display, setDisplay] = useState<number>(isPureNumber ? value : 0);
 
   useEffect(() => {
     if (!isPureNumber) return;
@@ -103,7 +45,7 @@ export function AnimatedNumber({ value }: { value: number | string }) {
     }
 
     let rafId = 0;
-    const duration = 560;
+    const duration = 520;
     const startTime = performance.now();
 
     const step = (now: number) => {

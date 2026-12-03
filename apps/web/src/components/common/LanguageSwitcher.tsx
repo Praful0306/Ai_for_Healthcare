@@ -51,8 +51,8 @@ export function LanguageSwitcher({
       <SelectTrigger
         aria-label="Language"
         className={cn(
-          "min-h-11 gap-2 rounded-full border-[var(--border)] bg-[var(--card)] px-3 text-sm font-semibold",
-          compact ? "w-auto min-w-[110px]" : "w-[140px]",
+          "min-h-9 gap-1 rounded-full border-[var(--border)] bg-[var(--card)] text-xs font-semibold sm:min-h-10 sm:gap-1.5 sm:text-sm",
+          compact ? "w-auto min-w-[68px] px-2 sm:min-w-[100px] sm:px-3" : "w-[140px] px-3",
           className,
         )}
       >

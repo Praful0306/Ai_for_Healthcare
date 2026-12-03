@@ -15,17 +15,17 @@ export function HealthIdCard({ patient, className }: HealthIdCardProps) {
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-[18px] border border-[#2DD4BF]/40 bg-gradient-to-br from-[#0F766E] via-[#0B4F4A] to-[#081F26] p-6 text-white shadow-[0_24px_48px_-14px_rgba(15,118,110,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] transition-transform duration-300 hover:-translate-y-0.5",
+        "relative overflow-hidden rounded-[18px] border border-[#22C3B2]/35 bg-gradient-to-br from-[#0D524C] via-[#0B393B] to-[#08171D] p-6 text-white shadow-[0_24px_48px_-14px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-300 hover:-translate-y-0.5",
         className,
       )}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-14 -right-14 h-48 w-48 rounded-full bg-[#F59E0B]/25 blur-3xl"
+        className="pointer-events-none absolute -top-14 -right-14 h-48 w-48 rounded-full bg-[#DDB371]/18 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-16 -left-12 h-44 w-44 rounded-full bg-[#2DD4BF]/20 blur-3xl"
+        className="pointer-events-none absolute -bottom-16 -left-12 h-44 w-44 rounded-full bg-[#22C3B2]/16 blur-3xl"
       />
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-2.5">

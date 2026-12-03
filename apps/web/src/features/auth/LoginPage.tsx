@@ -30,6 +30,7 @@ export function LoginPage() {
     <div className="relative flex min-h-screen flex-col items-center justify-center px-4 py-10">
       <div className="fixed inset-0 -z-10">
         <ShaderBackground tone={theme} />
+        <div aria-hidden="true" className="ambient-grid pointer-events-none absolute inset-0" />
       </div>
 
       <div className="mb-6 flex w-full max-w-md items-center justify-between">

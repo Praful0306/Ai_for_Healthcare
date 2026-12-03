@@ -203,25 +203,25 @@ void main() {
 }`;
 
 const DARK_COLORS: [number, number, number][] = [
-  [0.024, 0.035, 0.047],
-  [0.043, 0.075, 0.086],
-  [0.055, 0.141, 0.145],
-  [0.075, 0.106, 0.125],
-  [0.086, 0.094, 0.082],
-  [0.047, 0.071, 0.082],
-  [0.027, 0.039, 0.051],
-  [0.027, 0.039, 0.051],
+  [0.024, 0.039, 0.055],
+  [0.035, 0.063, 0.078],
+  [0.043, 0.098, 0.106],
+  [0.051, 0.075, 0.094],
+  [0.027, 0.043, 0.059],
+  [0.024, 0.039, 0.055],
+  [0.024, 0.039, 0.055],
+  [0.024, 0.039, 0.055],
 ];
 
 const LIGHT_COLORS: [number, number, number][] = [
-  [0.886, 0.933, 0.929],
-  [0.925, 0.953, 0.953],
-  [0.957, 0.941, 0.91],
-  [0.949, 0.961, 0.969],
-  [0.949, 0.961, 0.969],
-  [0.949, 0.961, 0.969],
-  [0.949, 0.961, 0.969],
-  [0.949, 0.961, 0.969],
+  [0.922, 0.945, 0.949],
+  [0.945, 0.961, 0.965],
+  [0.965, 0.957, 0.941],
+  [0.953, 0.965, 0.973],
+  [0.953, 0.965, 0.973],
+  [0.953, 0.965, 0.973],
+  [0.953, 0.965, 0.973],
+  [0.953, 0.965, 0.973],
 ];
 
 const pendingContextReleases = new WeakMap<HTMLCanvasElement, number>();
@@ -297,7 +297,7 @@ export function ShaderBackground({ className, tone = "light" }: ShaderBackground
     gl.uniform3fv(uni.colors, new Float32Array(palette.flat()));
     gl.uniform4f(uni.shape, 2.0, 0.54, 0.47, 0.042);
     gl.uniform4f(uni.surface, 1.536, tone === "dark" ? 1.158 : 1.04, 0.0, 1.0);
-    gl.uniform4f(uni.finish, 0.0, tone === "dark" ? 0.21 : 0.04, 0.002, tone === "dark" ? 0.08 : 0.03);
+    gl.uniform4f(uni.finish, 0.0, tone === "dark" ? 0.24 : 0.04, 0.002, tone === "dark" ? 0.01 : 0.004);
     gl.uniform4f(uni.transform, 4012.0, 5.6549, 0.116, 0.0);
     gl.uniform4f(uni.cursor, 0, 2.0, 0.65, 0.46);
 
@@ -319,7 +319,7 @@ export function ShaderBackground({ className, tone = "light" }: ShaderBackground
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const rawWidth = Math.max(1, Math.round(bounds.width * dpr));
       const rawHeight = Math.max(1, Math.round(bounds.height * dpr));
-      const pixelScale = Math.min(1, Math.sqrt(360_000 / Math.max(1, rawWidth * rawHeight)));
+      const pixelScale = Math.min(1, Math.sqrt(780_000 / Math.max(1, rawWidth * rawHeight)));
       const width = Math.max(1, Math.round(rawWidth * pixelScale));
       const height = Math.max(1, Math.round(rawHeight * pixelScale));
       if (canvas.width !== width || canvas.height !== height) {

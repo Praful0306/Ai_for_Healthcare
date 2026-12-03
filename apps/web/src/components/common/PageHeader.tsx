@@ -11,6 +11,8 @@ export interface PageHeaderProps {
   className?: string;
 }
 
+const ASCII_WORD_RE = /^[A-Za-z0-9°+.-]+$/;
+
 export function PageHeader({
   title,
   subtitle,
@@ -20,9 +22,10 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   const words = title.trim().split(/\s+/);
-  const hasOutlineWord = words.length > 1;
-  const lead = hasOutlineWord ? words.slice(0, -1).join(" ") : title;
-  const tail = hasOutlineWord ? words[words.length - 1] : null;
+  const hasTail = words.length > 1;
+  const lead = hasTail ? words.slice(0, -1).join(" ") : title;
+  const tail = hasTail ? words[words.length - 1] : null;
+  const tailIsLatin = Boolean(tail && ASCII_WORD_RE.test(tail));
 
   return (
     <div
@@ -38,12 +41,12 @@ export function PageHeader({
             <span>{eyebrow}</span>
           </div>
         )}
-        <h1 className="font-display text-3xl font-bold leading-[0.98] tracking-wide uppercase text-[var(--fg)] sm:text-4xl">
+        <h1 className="font-display text-3xl font-bold leading-[1.04] tracking-wide uppercase text-[var(--fg)] sm:text-4xl">
           <span>{lead}</span>
           {tail && (
             <>
               {" "}
-              <span className="text-outline text-[var(--primary)]">{tail}</span>
+              <span className={tailIsLatin ? "text-outline" : "text-[var(--primary)]"}>{tail}</span>
             </>
           )}
         </h1>

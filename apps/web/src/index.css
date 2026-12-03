@@ -95,19 +95,67 @@ body {
 
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.25px currentColor;
+  -webkit-text-stroke: 1.5px rgba(12, 20, 28, 0.45);
+}
+
+.dark .text-outline {
+  -webkit-text-stroke: 1.5px rgba(243, 245, 247, 0.65);
 }
 
 @media (min-width: 1024px) {
   .text-outline {
-    -webkit-text-stroke: 2px currentColor;
+    -webkit-text-stroke: 2px rgba(12, 20, 28, 0.48);
   }
+  .dark .text-outline {
+    -webkit-text-stroke: 2px rgba(243, 245, 247, 0.72);
+  }
+}
+
+.ambient-grid {
+  background-image: radial-gradient(rgba(12, 20, 28, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .ambient-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0.96;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panelEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.panel-enter-item {
+  animation: panelEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-group > .panel-enter-item:nth-child(2) {
+  animation-delay: 40ms;
+}
+.stagger-group > .panel-enter-item:nth-child(3) {
+  animation-delay: 80ms;
+}
+.stagger-group > .panel-enter-item:nth-child(4) {
+  animation-delay: 120ms;
+}
+.stagger-group > .panel-enter-item:nth-child(5) {
+  animation-delay: 160ms;
 }
 
 .glass-panel {
   background: var(--rail);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
   border: 1px solid var(--border);
   box-shadow: var(--glass-shadow);
 }
@@ -115,11 +163,11 @@ body {
 .glass-card {
   position: relative;
   background: var(--card);
-  backdrop-filter: blur(20px) saturate(155%);
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
   border: 1px solid var(--border);
   box-shadow: var(--glass-shadow);
-  border-radius: 0.9rem;
+  border-radius: 14px;
 }
 
 .glass-interactive {

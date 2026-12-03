@@ -110,7 +110,10 @@ export function DoctorDashboardPage() {
             </CardHeader>
             <CardContent className="space-y-3 pt-4">
               {data.open_referrals.length === 0 ? (
-                <EmptyState title={t("dashboard.referralsEmpty")} />
+                <EmptyState
+                  title={t("dashboard.referralsEmpty")}
+                  className="border-0 bg-transparent py-6 shadow-none"
+                />
               ) : (
                 data.open_referrals.map((ref) => (
                   <div
@@ -150,7 +153,10 @@ export function DoctorDashboardPage() {
             </CardHeader>
             <CardContent className="space-y-3 pt-4">
               {data.todays_appointments.length === 0 ? (
-                <EmptyState title={t("dashboard.appointmentsEmpty")} />
+                <EmptyState
+                  title={t("dashboard.appointmentsEmpty")}
+                  className="border-0 bg-transparent py-6 shadow-none"
+                />
               ) : (
                 data.todays_appointments.map((appt) => (
                   <div
@@ -192,7 +198,10 @@ export function DoctorDashboardPage() {
             </CardHeader>
             <CardContent className="space-y-3 pt-4">
               {data.active_grants.length === 0 ? (
-                <EmptyState title={t("dashboard.grantsEmpty")} />
+                <EmptyState
+                  title={t("dashboard.grantsEmpty")}
+                  className="border-0 bg-transparent py-6 shadow-none"
+                />
               ) : (
                 <div className="space-y-3">
                   {data.active_grants.map((grant) => (

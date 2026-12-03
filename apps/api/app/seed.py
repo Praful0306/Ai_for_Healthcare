@@ -3,18 +3,19 @@
 from __future__ import annotations
 
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.core.ids import generate_asha_id, generate_public_code
+from app.core.ids import generate_access_code, generate_asha_id, generate_public_code
 from app.core.security import hash_password
-from app.core.time import today_ist, utcnow
-from app.db.b_models import DoctorAvailability
+from app.core.time import IST, today_ist, utcnow
+from app.db.b_models import Appointment, DoctorAvailability
 from app.db.session import system_session
+from app.modules.access.models import AccessCode, AccessGrant
 from app.modules.auth.models import (
     AshaProfile,
     AshaVillage,
@@ -26,6 +27,8 @@ from app.modules.encounters.models import Encounter, Observation, TriageAssessme
 from app.modules.facilities.models import Facility, Village
 from app.modules.notifications.models import Notification
 from app.modules.patients.models import Patient
+from app.modules.referrals.models import Referral, ReferralPacket
+from app.modules.referrals.packet_builder import build_packet_content
 from app.modules.tasks.models import Task
 
 
@@ -460,6 +463,92 @@ def run_seed_demo() -> None:
                     title="Welcome Sunita",
                     body="You have 1 ANC high-priority visit scheduled today in Garag.",
                     link="/a/today",
+                )
+            )
+        if db.scalar(select(Referral.id)) is None:
+            now = utcnow()
+            _, code_hash = generate_access_code()
+            access_code = AccessCode(
+                patient_id=lakshmi_patient.id,
+                code_hash=code_hash,
+                created_by=asha.id,
+                restricted_doctor_id=dr_patil.id,
+                restricted_facility_id=facilities["CHC Kalghatgi"].id,
+                purpose="REFERRAL",
+                redeem_by=now + timedelta(days=7),
+            )
+            db.add(access_code)
+            db.flush()
+
+            triage_id = db.scalar(
+                select(TriageAssessment.id)
+                .where(TriageAssessment.patient_id == lakshmi_patient.id)
+                .order_by(TriageAssessment.created_at.desc())
+                .limit(1)
+            )
+            referral = Referral(
+                patient_id=lakshmi_patient.id,
+                triage_id=triage_id,
+                from_user_id=asha.id,
+                to_facility_id=facilities["CHC Kalghatgi"].id,
+                to_doctor_id=dr_patil.id,
+                urgency="URGENT",
+                reason_category="SUSPECTED_PREECLAMPSIA",
+                reason_text="Rising BP (134/86 mmHg) at 32 weeks gestation; evaluate ANC plan.",
+                status="CREATED",
+                access_code_id=access_code.id,
+                created_by=asha.id,
+            )
+            db.add(referral)
+            db.flush()
+
+            packet_json = build_packet_content(
+                db,
+                patient=lakshmi_patient,
+                asha_user=asha,
+                triage_id=triage_id,
+                urgency="URGENT",
+                reason_category="SUSPECTED_PREECLAMPSIA",
+                reason_text=referral.reason_text,
+            )
+            db.add(
+                ReferralPacket(
+                    referral_id=referral.id,
+                    patient_id=lakshmi_patient.id,
+                    content=packet_json,
+                )
+            )
+
+            slot_dt = datetime.combine(today_ist(), time(11, 0), tzinfo=IST)
+            if slot_dt < now:
+                slot_dt = (now + timedelta(hours=2)).replace(minute=0, second=0, microsecond=0)
+            appt = Appointment(
+                patient_id=lakshmi_patient.id,
+                doctor_user_id=dr_patil.id,
+                facility_id=facilities["CHC Kalghatgi"].id,
+                slot_start=slot_dt,
+                slot_end=slot_dt + timedelta(minutes=15),
+                mode="IN_PERSON",
+                status="BOOKED",
+                reason="ANC 32w blood pressure follow-up",
+                booked_by_kind="ASHA",
+                booked_by_user_id=asha.id,
+                referral_id=referral.id,
+                confirmation_status="CONFIRMED_BY_PATIENT",
+                created_by=asha.id,
+            )
+            db.add(appt)
+            db.flush()
+            referral.appointment_id = appt.id
+
+            db.add(
+                AccessGrant(
+                    patient_id=lakshmi_patient.id,
+                    doctor_user_id=dr_patil.id,
+                    via="APPOINTMENT",
+                    source_id=appt.id,
+                    starts_at=now,
+                    expires_at=now + timedelta(hours=24),
                 )
             )
         db.flush()

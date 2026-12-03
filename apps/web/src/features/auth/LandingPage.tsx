@@ -69,6 +69,10 @@ export function LandingPage() {
   return (
     <div className="relative min-h-screen overflow-x-hidden">
       <ParticleSceneCanvas ready={introDone} tone={theme} />
+      <div
+        aria-hidden="true"
+        className="ambient-grid pointer-events-none fixed inset-0 z-0 opacity-65"
+      />
 
       {!introDone && (
         <div
@@ -133,12 +137,16 @@ export function LandingPage() {
       </header>
 
       <main className="relative z-10 pt-24">
-        <section className="mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-end px-4 pb-16 sm:px-6 lg:pb-24">
-          <div className="max-w-4xl space-y-6">
+        <section className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-end px-4 pb-16 sm:px-6 lg:pb-24">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-8 -left-16 h-[420px] w-[520px] rounded-full bg-[#22C3B2]/8 blur-[90px]"
+          />
+          <div className="relative max-w-4xl space-y-6">
             <h1 className="font-display text-5xl font-bold leading-[0.94] tracking-tight uppercase text-[var(--fg)] sm:text-7xl lg:text-8xl">
               {t("hero.headlineA")}{" "}
               <span className="text-outline">{t("hero.headlineOutline")}</span>{" "}
-              {t("hero.headlineB")}
+              <span className="text-[var(--primary)]">{t("hero.headlineB")}</span>
             </h1>
 
             <p className="max-w-2xl text-base leading-relaxed text-[var(--body)] sm:text-lg">

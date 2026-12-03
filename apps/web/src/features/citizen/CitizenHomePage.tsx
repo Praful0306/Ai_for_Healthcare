@@ -226,7 +226,7 @@ export function CitizenHomePage() {
         </MotionStagger>
       </div>
 
-      <div className="flex justify-end">
+      <div className="flex justify-start pb-10 lg:pb-2">
         <Button asChild variant="outline" size="sm" className="glass-interactive">
           <Link to="/c/vitals">
             <Activity className="h-4 w-4" />
