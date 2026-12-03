@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -14,10 +14,11 @@ import type {
   AssistantConfirmResponse,
   AssistantProposedAction,
   AssistantTurnResponse,
+  Lang,
 } from "@contracts";
 import { apiFetch, getAccessToken } from "@/lib/http";
 import { getAppLanguage, useT } from "@/lib/i18n";
-import { EmptyState, PageHeader, RiskBanner } from "@/components/common";
+import { EmptyState, MotionPage, PageHeader, RiskBanner } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -31,18 +32,77 @@ interface ChatTurn {
   triage?: AssistantTurnResponse["triage"];
 }
 
+interface SpeechRecognitionAlternativeLike {
+  transcript: string;
+}
+
+interface SpeechRecognitionResultLike {
+  isFinal: boolean;
+  0: SpeechRecognitionAlternativeLike;
+}
+
+interface SpeechRecognitionEventLike {
+  results: ArrayLike<SpeechRecognitionResultLike>;
+}
+
+interface SpeechRecognitionLike {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  onresult: ((ev: SpeechRecognitionEventLike) => void) | null;
+  onerror: ((ev: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
+
+function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
+  if (typeof window === "undefined") return null;
+  const win = window as unknown as {
+    SpeechRecognition?: SpeechRecognitionCtor;
+    webkitSpeechRecognition?: SpeechRecognitionCtor;
+  };
+  return win.SpeechRecognition ?? win.webkitSpeechRecognition ?? null;
+}
+
+function toBcp47(lang: Lang): string {
+  if (lang === "kn") return "kn-IN";
+  if (lang === "hi") return "hi-IN";
+  return "en-IN";
+}
+
 export function AssistantPage() {
   const t = useT("assistant");
+  const tc = useT("common");
   const lang = getAppLanguage();
 
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [input, setInput] = useState("");
   const [recording, setRecording] = useState(false);
+  const [liveTranscript, setLiveTranscript] = useState("");
   const [pendingAction, setPendingAction] = useState<AssistantProposedAction | null>(null);
   const [degradedReason, setDegradedReason] = useState<string | null>(null);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
+  const speechRef = useRef<SpeechRecognitionLike | null>(null);
+  const spokenRef = useRef("");
+  const usingSpeechRef = useRef(false);
   const chunksRef = useRef<BlobPart[]>([]);
+
+  useEffect(() => {
+    return () => {
+      try {
+        speechRef.current?.stop();
+      } catch {
+        // Ignore cleanup errors
+      }
+      if (recorderRef.current && recorderRef.current.state !== "inactive") {
+        recorderRef.current.stop();
+      }
+    };
+  }, []);
 
   const handleTurnResult = (res: AssistantTurnResponse) => {
     if (res.degraded_reason) setDegradedReason(res.degraded_reason);
@@ -134,16 +194,73 @@ export function AssistantPage() {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(turn.text);
-      utter.lang = lang === "kn" ? "kn-IN" : lang === "hi" ? "hi-IN" : "en-IN";
+      utter.lang = toBcp47(lang);
       window.speechSynthesis.speak(utter);
     }
   };
 
+  const sendText = (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    setInput("");
+    setLiveTranscript("");
+    textMutation.mutate(trimmed);
+  };
+
   const startRecording = async () => {
+    if (recording) {
+      stopRecording();
+      return;
+    }
+
+    spokenRef.current = "";
+    setLiveTranscript("");
+
+    const SpeechCtor = getSpeechRecognitionCtor();
+    if (SpeechCtor) {
+      try {
+        const recognition = new SpeechCtor();
+        recognition.lang = toBcp47(lang);
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        usingSpeechRef.current = true;
+
+        recognition.onresult = (event) => {
+          let assembled = "";
+          for (let i = 0; i < event.results.length; i += 1) {
+            assembled += `${event.results[i][0]?.transcript ?? ""} `;
+          }
+          const clean = assembled.trim();
+          spokenRef.current = clean;
+          setLiveTranscript(clean);
+          setInput(clean);
+        };
+
+        recognition.onerror = (ev) => {
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            toast.error(t("micDenied"));
+            setRecording(false);
+          }
+        };
+
+        recognition.onend = () => {
+          setRecording(false);
+        };
+
+        speechRef.current = recognition;
+        recognition.start();
+        setRecording(true);
+        return;
+      } catch {
+        usingSpeechRef.current = false;
+      }
+    }
+
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
       toast.error(t("micDenied"));
       return;
     }
+
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const rec = new MediaRecorder(stream);
@@ -157,6 +274,7 @@ export function AssistantPage() {
         if (blob.size > 0) audioMutation.mutate(blob);
       };
       recorderRef.current = rec;
+      usingSpeechRef.current = false;
       rec.start();
       setRecording(true);
     } catch {
@@ -165,27 +283,37 @@ export function AssistantPage() {
   };
 
   const stopRecording = () => {
+    setRecording(false);
+
+    if (usingSpeechRef.current && speechRef.current) {
+      try {
+        speechRef.current.stop();
+      } catch {
+        // Ignore stop errors
+      }
+      speechRef.current = null;
+      const finalSpoken = spokenRef.current.trim();
+      if (finalSpoken) {
+        sendText(finalSpoken);
+      } else {
+        toast.info(t("noSpeechHeard"));
+      }
+      return;
+    }
+
     if (recorderRef.current && recorderRef.current.state !== "inactive") {
       recorderRef.current.stop();
     }
-    setRecording(false);
-  };
-
-  const sendText = (text: string) => {
-    const trimmed = text.trim();
-    if (!trimmed) return;
-    setInput("");
-    textMutation.mutate(trimmed);
   };
 
   const busy = textMutation.isPending || audioMutation.isPending;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+    <MotionPage className="mx-auto max-w-3xl">
+      <PageHeader eyebrow={tc("roles.citizen")} title={t("title")} subtitle={t("subtitle")} />
 
       {degradedReason && (
-        <div className="rounded-[10px] border border-[#CA8A04]/40 bg-[#CA8A04]/10 px-4 py-2 text-xs font-semibold text-[#CA8A04]">
+        <div className="morphism-molten rounded-[12px] px-4 py-2 text-xs font-semibold text-[#F59E0B]">
           {t("degradedBanner", { reason: degradedReason })}
         </div>
       )}
@@ -199,6 +327,7 @@ export function AssistantPage() {
               type="button"
               variant="outline"
               size="sm"
+              className="morphism-clay-btn"
               disabled={busy}
               onClick={() => sendText(prompt)}
             >
@@ -208,13 +337,39 @@ export function AssistantPage() {
         })}
       </div>
 
-      <Card>
-        <CardContent className="space-y-4 p-4 sm:p-5">
+      <Card className="morphism-glass">
+        <CardContent className="space-y-4 p-4 sm:p-6">
+          {recording && (
+            <div className="morphism-molten flex items-center justify-between gap-3 rounded-[14px] px-4 py-3">
+              <div className="space-y-1">
+                <p className="text-xs font-bold tracking-wider uppercase text-[#F59E0B]">
+                  {t("listeningBanner")}
+                </p>
+                {liveTranscript && (
+                  <p className="text-sm font-semibold text-[var(--fg)]">{liveTranscript}</p>
+                )}
+              </div>
+              <div aria-hidden="true" className="flex items-end gap-1 h-5">
+                {[0, 1, 2, 3].map((bar) => (
+                  <span
+                    key={bar}
+                    className="w-1 rounded-full bg-[#F59E0B] animate-pulse"
+                    style={{
+                      height: `${10 + (bar % 2) * 8}px`,
+                      animationDelay: `${bar * 140}ms`,
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
           {turns.length === 0 ? (
             <EmptyState
               icon={<Mic className="h-6 w-6" />}
               title={t("emptyTitle")}
               hint={t("emptyHint")}
+              className="border-0 bg-transparent py-8 shadow-none"
             />
           ) : (
             <div className="space-y-3">
@@ -223,13 +378,13 @@ export function AssistantPage() {
                   key={turn.id}
                   className={
                     turn.role === "user"
-                      ? "ml-auto max-w-[85%] rounded-2xl bg-[var(--primary)] px-4 py-3 text-sm text-[var(--primary-fg)]"
-                      : "mr-auto max-w-[90%] space-y-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm text-[var(--fg)]"
+                      ? "ml-auto max-w-[85%] rounded-2xl border border-[#22D3EE]/35 bg-gradient-to-br from-[#0E7490] to-[#0D9488] px-4 py-3 text-sm font-medium text-white shadow-md"
+                      : "morphism-clay mr-auto max-w-[90%] space-y-2 rounded-2xl px-4 py-3.5 text-sm text-[var(--fg)]"
                   }
                 >
                   <p>{turn.text}</p>
                   {turn.role === "assistant" && (
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
                       <Button
                         type="button"
                         size="sm"
@@ -242,8 +397,8 @@ export function AssistantPage() {
                     </div>
                   )}
                   {turn.emergency && (
-                    <div className="rounded-[10px] border-2 border-[#DC2626] bg-[#DC2626]/10 p-3 space-y-2">
-                      <div className="flex items-center gap-2 font-bold text-[#DC2626]">
+                    <div className="space-y-2 rounded-[10px] border-2 border-[#EF4444] bg-[#EF4444]/12 p-3">
+                      <div className="flex items-center gap-2 font-bold text-[#EF4444]">
                         <AlertTriangle className="h-4 w-4" />
                         <span>{t("emergencyTitle")}</span>
                       </div>
@@ -263,9 +418,9 @@ export function AssistantPage() {
           )}
 
           {pendingAction && (
-            <div className="rounded-[12px] border border-[var(--primary)]/40 bg-[var(--primary)]/10 p-4 space-y-3">
+            <div className="morphism-molten space-y-3 rounded-[14px] p-4">
               <div className="flex items-center gap-2 font-bold text-[var(--fg)]">
-                <CheckCircle2 className="h-4 w-4 text-[var(--primary)]" />
+                <CheckCircle2 className="h-4 w-4 text-[#F59E0B]" />
                 <span>{t("confirmHeading")}</span>
               </div>
               <p className="text-sm text-[var(--fg)]">{pendingAction.summary}</p>
@@ -293,18 +448,12 @@ export function AssistantPage() {
               e.preventDefault();
               sendText(input);
             }}
-            className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)]"
+            className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3"
           >
             <Button
               type="button"
-              variant={recording ? "destructive" : "outline"}
-              onMouseDown={() => void startRecording()}
-              onMouseUp={stopRecording}
-              onTouchStart={() => void startRecording()}
-              onTouchEnd={stopRecording}
-              onClick={() => {
-                if (recording) stopRecording();
-              }}
+              variant={recording ? "destructive" : "accent"}
+              onClick={() => void startRecording()}
               aria-label={recording ? t("recording") : t("holdToTalk")}
             >
               {recording ? <Square className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
@@ -315,7 +464,7 @@ export function AssistantPage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={t("placeholder")}
-              className="flex-1 min-w-[200px]"
+              className="min-w-[200px] flex-1"
               disabled={busy}
             />
 
@@ -326,6 +475,6 @@ export function AssistantPage() {
           </form>
         </CardContent>
       </Card>
-    </div>
+    </MotionPage>
   );
 }

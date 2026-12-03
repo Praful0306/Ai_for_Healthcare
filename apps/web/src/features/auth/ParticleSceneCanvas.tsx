@@ -267,8 +267,8 @@ export function ParticleSceneCanvas({ ready, tone = "light" }: ParticleSceneCanv
       uIntro: { value: reducedMotion ? 1.0 : 0.0 },
       uTime: { value: 0 },
       uCursor: { value: new THREE.Vector2(0, 0) },
-      uColorA: { value: new THREE.Color(tone === "dark" ? "#22c3b2" : "#0d6960") },
-      uColorD: { value: new THREE.Color("#d4a359") },
+      uColorA: { value: new THREE.Color(tone === "dark" ? "#22D3EE" : "#0891B2") },
+      uColorD: { value: new THREE.Color("#F59E0B") },
     };
 
     const count = isMobile ? 16000 : 38000;
@@ -282,11 +282,11 @@ export function ParticleSceneCanvas({ ready, tone = "light" }: ParticleSceneCanv
     const scales = new Float32Array(count);
     const colors = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color("#0d6960"),
-      new THREE.Color("#22c3b2"),
-      new THREE.Color("#d4a359"),
-      new THREE.Color("#94a3b8"),
-      new THREE.Color("#047857"),
+      new THREE.Color("#22D3EE"),
+      new THREE.Color("#14B8A6"),
+      new THREE.Color("#F59E0B"),
+      new THREE.Color("#10B981"),
+      new THREE.Color("#38BDF8"),
     ];
 
     for (let i = 0; i < count; i++) {

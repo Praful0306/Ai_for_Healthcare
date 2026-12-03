@@ -4,23 +4,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[12px] text-sm font-semibold transition-[transform,box-shadow,background-color,border-color,filter] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-[var(--primary)] text-[var(--primary-fg)] shadow-sm hover:brightness-110 active:scale-[0.99]",
+          "bg-gradient-to-b from-[#38BDF8] to-[#0891B2] dark:from-[#22D3EE] dark:to-[#0D9488] text-[#031F26] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.55),inset_0_-2px_4px_rgba(0,0,0,0.28),0_10px_22px_-6px_rgba(34,211,238,0.4)] hover:brightness-105 active:translate-y-[1px] active:scale-[0.985]",
         destructive:
-          "bg-[#DC2626] text-white shadow-sm hover:bg-[#B91C1C]",
+          "bg-gradient-to-b from-[#EF4444] to-[#B91C1C] text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.35),0_10px_20px_-6px_rgba(220,38,38,0.45)] hover:brightness-110 active:translate-y-[1px]",
         outline:
-          "border border-[var(--border)] bg-transparent text-[var(--fg)] hover:bg-[var(--primary)]/10 hover:border-[var(--primary)]/50",
+          "border border-[var(--border)] bg-white/60 dark:bg-white/[0.04] text-[var(--fg)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:bg-[var(--primary)]/10 hover:border-[var(--primary)]/50 active:translate-y-[1px]",
         secondary:
-          "bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-white/10 dark:text-[var(--fg)] dark:hover:bg-white/15",
+          "morphism-clay text-[var(--fg)] hover:brightness-105",
         ghost:
           "text-[var(--fg)] hover:bg-[var(--primary)]/10",
         link: "text-[var(--primary)] underline-offset-4 hover:underline",
         accent:
-          "bg-[#F59E0B] text-slate-950 shadow-sm hover:bg-[#D97706] hover:text-white",
+          "bg-gradient-to-b from-[#FBBF24] to-[#D97706] text-[#1A0D02] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),inset_0_-2px_4px_rgba(0,0,0,0.3),0_10px_22px_-6px_rgba(245,158,11,0.45)] hover:brightness-105 active:translate-y-[1px]",
       },
       size: {
         default: "min-h-12 px-5 py-2.5",

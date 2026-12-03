@@ -31,3 +31,12 @@ export {
   StatusGlyph,
   type GlyphTone,
 } from "@/components/common/MotionKit";
+export {
+  TelemetryRing,
+  SpotlightCard,
+  PulseBeacon,
+  type TelemetryRingProps,
+  type SpotlightCardProps,
+  type PulseBeaconProps,
+  type TelemetryTone,
+} from "@/components/common/TelemetryWidgets";

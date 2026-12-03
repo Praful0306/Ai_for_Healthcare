@@ -1,5 +1,6 @@
 {
   "appName": "Sahayak AI",
+  "backToHome": "Back to Home",
   "tagline": "Multilingual Rural Health Platform",
   "loading": "Loading…",
   "retry": "Retry",
@@ -55,5 +56,12 @@
     "voice": "Voice Centre",
     "automation": "Automation",
     "audit": "Audit Log"
+  },
+  "telemetry": {
+    "liveRadar": "Live Telemetry",
+    "queueLoad": "Priority Load",
+    "completionRate": "Loop Completion",
+    "verificationRate": "Verified Pool",
+    "voiceReadiness": "Voice Engine"
   }
 }

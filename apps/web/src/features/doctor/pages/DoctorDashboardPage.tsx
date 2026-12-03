@@ -13,8 +13,11 @@ import {
   MotionPage,
   MotionStagger,
   PageHeader,
+  PulseBeacon,
+  SpotlightCard,
   StatCard,
   StatusGlyph,
+  TelemetryRing,
 } from "@/components/common";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -35,6 +38,8 @@ export function DoctorDashboardPage() {
   if (error || !data) return <ErrorState error={error} onRetry={() => void refetch()} />;
 
   const hasEmergency = data.open_referrals.some((r) => r.urgency === "EMERGENCY");
+  const reviewClearancePct = Math.max(15, 100 - data.pending_reviews_count * 12);
+  const referralLoadPct = Math.min(100, data.open_referrals.length * 18);
 
   return (
     <MotionPage>
@@ -97,6 +102,35 @@ export function DoctorDashboardPage() {
           </MotionItem>
         </dl>
       </MotionStagger>
+
+      <SpotlightCard surface={hasEmergency ? "molten" : "glass"} className="rounded-[22px] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1">
+            <PulseBeacon
+              tone={hasEmergency ? "danger" : "cyan"}
+              label={tc("telemetry.liveRadar")}
+            />
+            <p className="font-display text-lg font-bold text-[var(--fg)]">{t("dashboard.title")}</p>
+            <p className="text-xs text-[var(--muted)]">{t("dashboard.subtitle")}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-6">
+            <TelemetryRing
+              value={reviewClearancePct}
+              size={88}
+              strokeWidth={8}
+              tone="cyan"
+              label={tc("telemetry.completionRate")}
+            />
+            <TelemetryRing
+              value={referralLoadPct}
+              size={88}
+              strokeWidth={8}
+              tone={hasEmergency ? "danger" : "amber"}
+              label={tc("telemetry.queueLoad")}
+            />
+          </div>
+        </div>
+      </SpotlightCard>
 
       <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr] lg:items-start">
         <div className="space-y-6">
@@ -237,28 +271,28 @@ export function DoctorDashboardPage() {
             <CardContent className="grid gap-2.5 pt-4">
               <Link
                 to="/d/access"
-                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+                className="morphism-clay-btn flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
               >
                 <span>{t("nav.access")}</span>
                 <KeyRound className="h-4 w-4 text-[var(--primary)]" />
               </Link>
               <Link
                 to="/d/review"
-                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+                className="morphism-clay-btn flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
               >
                 <span>{t("nav.review")}</span>
                 <ClipboardCheck className="h-4 w-4 text-[var(--primary)]" />
               </Link>
               <Link
                 to="/d/availability"
-                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+                className="morphism-clay-btn flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
               >
                 <span>{t("nav.availability")}</span>
                 <Calendar className="h-4 w-4 text-[var(--primary)]" />
               </Link>
               <Link
                 to="/d/ashas"
-                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+                className="morphism-clay-btn flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
               >
                 <span>{t("nav.ashas")}</span>
                 <ArrowRight className="h-4 w-4 text-[var(--primary)]" />

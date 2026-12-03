@@ -31,37 +31,55 @@ def simulate_tts(text: str, *, language: Lang) -> bytes:
 
 def simulate_llm_reply(query: str, *, language: Lang) -> str:
     """Return a concise guideline-grounded response in the user's language."""
+    q = query.strip().lower()
+    if any(w in q for w in ("hello", "hi ", "hey", "namaste", "namaskara", "ನಮಸ್ಕಾರ", "नमस्ते")):
+        greetings: dict[Lang, str] = {
+            "en": (
+                "Namaskara! I heard you clearly. Tell me how you feel today, or ask about "
+                "your appointments, medicines, ASHA visits, or symptom check."
+            ),
+            "kn": (
+                "ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಮಾತು ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸಿತು. ಇಂದು ನಿಮ್ಮ ಆರೋಗ್ಯ ಹೇಗಿದೆ ತಿಳಿಸಿ, "
+                "ಅಥವಾ ಭೇಟಿಗಳು, ಔಷಧಿ ಮತ್ತು ಆಶಾ ಭೇಟಿಯ ಬಗ್ಗೆ ಕೇಳಿ."
+            ),
+            "hi": (
+                "नमस्ते! मैंने आपकी बात सुन ली है। बताएं आज आप कैसा महसूस कर रहे हैं, "
+                "या अपने अपॉइंटमेंट, दवाइयों या आशा विज़िट के बारे में पूछें।"
+            ),
+        }
+        return greetings.get(language, greetings["en"])
+
     docs = search_guidelines(query, top_k=1)
     if docs:
         topic = docs[0].title.replace("ICMR Guideline:", "").strip()
         templates: dict[Lang, str] = {
             "en": (
-                f"Based on ICMR guidance on {topic}: stay hydrated, monitor warning signs, "
-                "and consult your ASHA or PHC doctor for proper evaluation."
+                f"Regarding '{query.strip()}' (ICMR {topic} guidance): stay hydrated, monitor "
+                "warning signs closely, and consult your ASHA or PHC doctor for full evaluation."
             ),
             "kn": (
-                f"{topic} ಕುರಿತು ICMR ಮಾರ್ಗಸೂಚಿ ಪ್ರಕಾರ: ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ, "
+                f"'{query.strip()}' ಕುರಿತು ({topic} ICMR ಮಾರ್ಗಸೂಚಿ): ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ, "
                 "ಅಪಾಯದ ಲಕ್ಷಣಗಳನ್ನು ಗಮನಿಸಿ ಮತ್ತು ನಿಮ್ಮ ASHA ಅಥವಾ PHC ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ."
             ),
             "hi": (
-                f"{topic} पर ICMR दिशानिर्देश के अनुसार: पर्याप्त पानी पिएं, खतरे के लक्षणों "
-                "पर ध्यान दें और सही जांच के लिए अपनी ASHA या PHC डॉक्टर से मिलें।"
+                f"'{query.strip()}' के संदर्भ में ({topic} ICMR दिशानिर्देश): पर्याप्त पानी पिएं, "
+                "खतरे के लक्षणों पर ध्यान दें और अपनी ASHA दीदी या PHC डॉक्टर से परामर्श लें।"
             ),
         }
         return templates.get(language, templates["en"])
 
     fallback: dict[Lang, str] = {
         "en": (
-            "Please monitor your health, stay hydrated, and talk to your ASHA worker or "
-            "nearest PHC doctor if you feel unwell."
+            f'I received your question: "{query.strip()}". Monitor your vitals and symptoms, '
+            "rest well, and reach out to your ASHA worker or PHC doctor if symptoms worsen."
         ),
         "kn": (
-            "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಆರೋಗ್ಯವನ್ನು ಗಮನಿಸಿ, ನೀರು ಕುಡಿಯಿರಿ ಮತ್ತು ತೊಂದರೆಯಿದ್ದರೆ "
-            "ನಿಮ್ಮ ASHA ಕಾರ್ಯಕರ್ತೆ ಅಥವಾ PHC ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ."
+            f"ನಿಮ್ಮ ಪ್ರಶ್ನೆ \"{query.strip()}\" ಸ್ವೀಕರಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಆರೋಗ್ಯ "
+            "ಗಮನಿಸಿ ಮತ್ತು ತೊಂದರೆ ಹೆಚ್ಚಾದರೆ ನಿಮ್ಮ ASHA ಕಾರ್ಯಕರ್ತೆ ಅಥವಾ PHC ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ."
         ),
         "hi": (
-            "कृपया अपने स्वास्थ्य पर ध्यान दें, पर्याप्त पानी पिएं और परेशानी होने पर "
-            "अपनी ASHA दीदी या नजदीकी PHC डॉक्टर से बात करें।"
+            f"आपका सवाल \"{query.strip()}\" मिल गया है। कृपया अपने स्वास्थ्य पर ध्यान दें "
+            "और परेशानी बढ़ने पर अपनी ASHA कार्यकर्ता या PHC डॉक्टर से संपर्क करें।"
         ),
     }
     return fallback.get(language, fallback["en"])

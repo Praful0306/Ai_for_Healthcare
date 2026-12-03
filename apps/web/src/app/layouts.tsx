@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { LogOut, Menu, type LucideIcon } from "lucide-react";
+import { Home, LogOut, Menu, type LucideIcon } from "lucide-react";
 import type { Role } from "@contracts";
 import { useAuth } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
@@ -52,7 +52,7 @@ function BrandMark() {
   return (
     <Link
       to="/"
-      className="inline-flex shrink-0 items-center gap-2 font-display text-base font-extrabold tracking-[0.12em] whitespace-nowrap uppercase text-[var(--fg)] transition-opacity hover:opacity-85 sm:text-lg"
+      className="inline-flex shrink-0 items-center gap-2 font-display text-sm font-extrabold tracking-[0.08em] whitespace-nowrap uppercase text-[var(--fg)] transition-opacity hover:opacity-85 sm:text-lg sm:tracking-[0.12em]"
     >
       <span>{t("appName")}</span>
       <StatusGlyph tone="teal" className="hidden sm:inline-flex" />
@@ -119,7 +119,7 @@ function UnifiedPortalShell({
                     <motion.span
                       layoutId={`sidebar-pill-${role}`}
                       transition={reduce ? { duration: 0.01 } : PILL_SPRING}
-                      className="glass-card absolute inset-0 rounded-[11px] border-[var(--primary)]/40 bg-[var(--primary)]/14"
+                      className="morphism-clay absolute inset-0 rounded-[12px] border-[var(--primary)]/45 bg-[var(--primary)]/14"
                     />
                   )}
                   <Icon
@@ -136,9 +136,9 @@ function UnifiedPortalShell({
         })}
       </nav>
 
-      <div className="space-y-3 border-t border-[var(--border)] pt-4">
+      <div className="space-y-2.5 border-t border-[var(--border)] pt-4">
         {me && (
-          <div className="glass-card rounded-[12px] p-3">
+          <div className="morphism-clay rounded-[14px] p-3">
             <div className="flex items-center justify-between gap-2">
               <p className="truncate text-sm font-bold text-[var(--fg)]">{me.full_name}</p>
               <StatusGlyph tone="success" />
@@ -153,6 +153,14 @@ function UnifiedPortalShell({
           <NotificationBell />
           <ThemeToggle />
         </div>
+        <Link
+          to="/"
+          onClick={() => setOpen(false)}
+          className="morphism-clay-btn inline-flex h-10 w-full items-center justify-start gap-2.5 px-3.5 text-sm font-semibold text-[var(--fg)]"
+        >
+          <Home className="h-4 w-4 shrink-0 text-[var(--primary)]" />
+          <span className="truncate">{t("backToHome")}</span>
+        </Link>
         <Button
           type="button"
           variant="outline"
@@ -179,16 +187,16 @@ function UnifiedPortalShell({
         <div aria-hidden="true" className="ambient-grid pointer-events-none absolute inset-0" />
       </div>
 
-      <aside className="glass-panel hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:border-y-0 lg:border-l-0">
+      <aside className="morphism-glass hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:rounded-none lg:border-y-0 lg:border-l-0">
         {navContent}
       </aside>
 
-      <header className="glass-panel sticky top-0 z-30 flex items-center justify-between gap-2 border-x-0 border-t-0 px-3 py-2 lg:hidden">
-        <div className="flex min-w-0 items-center gap-2">
+      <header className="morphism-glass sticky top-0 z-30 flex items-center justify-between gap-2 rounded-none border-x-0 border-t-0 px-2.5 py-2 lg:hidden">
+        <div className="flex min-w-0 items-center gap-1.5">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button type="button" variant="outline" size="icon" className="h-10 w-10 shrink-0" aria-label="Menu">
-                <Menu className="h-5 w-5" />
+              <Button type="button" variant="outline" size="icon" className="h-9 w-9 shrink-0" aria-label="Menu">
+                <Menu className="h-4 w-4" />
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="p-0">
@@ -200,7 +208,15 @@ function UnifiedPortalShell({
           </Sheet>
           <BrandMark />
         </div>
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1">
+          <Link
+            to="/"
+            title={t("backToHome")}
+            aria-label={t("backToHome")}
+            className="morphism-clay-btn inline-flex h-8 w-8 shrink-0 items-center justify-center text-[var(--primary)]"
+          >
+            <Home className="h-3.5 w-3.5" />
+          </Link>
           <LanguageSwitcher compact syncProfile />
           <NotificationBell />
           <ThemeToggle />

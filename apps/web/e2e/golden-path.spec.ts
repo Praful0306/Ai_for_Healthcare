@@ -27,6 +27,7 @@ test.describe("Sahayak AI Golden Path & Security Guards", () => {
     await page.keyboard.press("Escape");
 
     await page.goto("/admin/doctors");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const approveBtn = page.getByRole("button", { name: /Approve/i }).first();
     if (await approveBtn.isVisible()) {
       await approveBtn.click();
@@ -34,6 +35,7 @@ test.describe("Sahayak AI Golden Path & Security Guards", () => {
     }
 
     await page.goto("/admin/voice");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByText(/Emergency Kill Switch/i).first()).toBeVisible();
 
     await page.goto("/admin/audit");

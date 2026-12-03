@@ -1,5 +1,6 @@
 {
   "appName": "ಸಹಾಯಕ AI",
+  "backToHome": "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
   "tagline": "ಬಹುಭಾಷಾ ಗ್ರಾಮೀಣ ಆರೋಗ್ಯ ವೇದಿಕೆ",
   "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
   "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
@@ -55,5 +56,12 @@
     "voice": "ಧ್ವನಿ ಕೇಂದ್ರ",
     "automation": "ಸ್ವಯಂಚಾಲನೆ",
     "audit": "ಆಡಿಟ್ ಲಾಗ್"
+  },
+  "telemetry": {
+    "liveRadar": "ನೇರ ಟೆಲಿಮೆಟ್ರಿ",
+    "queueLoad": "ಆದ್ಯತೆ ಪ್ರಮಾಣ",
+    "completionRate": "ಕಾರ್ಯ ಪೂರ್ಣತೆ",
+    "verificationRate": "ಪರಿಶೀಲಿತ ದರ",
+    "voiceReadiness": "ಧ್ವನಿ ಎಂಜಿನ್"
   }
 }

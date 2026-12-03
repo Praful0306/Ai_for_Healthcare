@@ -1,4 +1,5 @@
 import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
 import { LanguageSwitcher, ShaderBackground, ThemeToggle } from "@/components/common";
@@ -33,13 +34,13 @@ export function LoginPage() {
         <div aria-hidden="true" className="ambient-grid pointer-events-none absolute inset-0" />
       </div>
 
-      <div className="mb-6 flex w-full max-w-md items-center justify-between">
+      <div className="mb-5 flex w-full max-w-md items-center justify-between gap-2">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-display text-xl font-extrabold tracking-[0.14em] uppercase text-[var(--fg)]"
+          className="morphism-clay inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-xs font-bold tracking-wider uppercase text-[var(--fg)] hover:border-[var(--primary)]"
         >
-          <span>{tc("appName")}</span>
-          <span className="h-2.5 w-2.5 rounded-full bg-[#0F766E] dark:bg-[#2DD4BF]" />
+          <ArrowLeft className="h-3.5 w-3.5 text-[var(--primary)]" />
+          <span>{tc("backToHome")}</span>
         </Link>
         <div className="flex items-center gap-2">
           <LanguageSwitcher compact />

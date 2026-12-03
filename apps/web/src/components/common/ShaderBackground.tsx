@@ -203,25 +203,25 @@ void main() {
 }`;
 
 const DARK_COLORS: [number, number, number][] = [
-  [0.024, 0.039, 0.055],
-  [0.035, 0.063, 0.078],
-  [0.043, 0.098, 0.106],
-  [0.051, 0.075, 0.094],
-  [0.027, 0.043, 0.059],
-  [0.024, 0.039, 0.055],
-  [0.024, 0.039, 0.055],
-  [0.024, 0.039, 0.055],
+  [0.027, 0.043, 0.078],
+  [0.047, 0.118, 0.196],
+  [0.055, 0.251, 0.306],
+  [0.067, 0.157, 0.22],
+  [0.141, 0.094, 0.047],
+  [0.039, 0.086, 0.145],
+  [0.027, 0.043, 0.078],
+  [0.027, 0.043, 0.078],
 ];
 
 const LIGHT_COLORS: [number, number, number][] = [
-  [0.922, 0.945, 0.949],
-  [0.945, 0.961, 0.965],
-  [0.965, 0.957, 0.941],
-  [0.953, 0.965, 0.973],
-  [0.953, 0.965, 0.973],
-  [0.953, 0.965, 0.973],
-  [0.953, 0.965, 0.973],
-  [0.953, 0.965, 0.973],
+  [0.867, 0.941, 0.957],
+  [0.922, 0.961, 0.973],
+  [0.98, 0.945, 0.89],
+  [0.945, 0.965, 0.98],
+  [0.945, 0.965, 0.98],
+  [0.945, 0.965, 0.98],
+  [0.945, 0.965, 0.98],
+  [0.945, 0.965, 0.98],
 ];
 
 const pendingContextReleases = new WeakMap<HTMLCanvasElement, number>();
@@ -401,8 +401,8 @@ export function ShaderBackground({ className, tone = "light" }: ShaderBackground
         className={cn(
           "pointer-events-none",
           tone === "dark"
-            ? "bg-[radial-gradient(circle_at_18%_18%,rgba(34,195,178,0.14),transparent_48%),radial-gradient(circle_at_82%_78%,rgba(221,179,113,0.08),transparent_52%),#070a0e]"
-            : "bg-[radial-gradient(circle_at_15%_15%,rgba(13,105,96,0.09),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(156,98,22,0.07),transparent_45%),#f2f5f7]",
+            ? "bg-[radial-gradient(circle_at_18%_18%,rgba(14,116,144,0.28),transparent_48%),radial-gradient(circle_at_84%_76%,rgba(245,158,11,0.14),transparent_52%),#070b14]"
+            : "bg-[radial-gradient(circle_at_15%_15%,rgba(14,116,144,0.12),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(245,158,11,0.10),transparent_45%),#f3f6fa]",
           className,
         )}
       />

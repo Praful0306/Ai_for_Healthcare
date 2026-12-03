@@ -25,7 +25,10 @@ import {
   MotionPage,
   MotionStagger,
   PageHeader,
+  PulseBeacon,
+  SpotlightCard,
   StatusGlyph,
+  TelemetryRing,
 } from "@/components/common";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -69,7 +72,42 @@ export function CitizenHomePage() {
         }
       />
 
-      {patient && <HealthIdCard patient={patient} />}
+      {patient && (
+        <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr] lg:items-stretch">
+          <HealthIdCard patient={patient} />
+          <SpotlightCard
+            surface="glass"
+            className="flex flex-col justify-between rounded-[22px] p-5"
+          >
+            <div className="flex items-center justify-between">
+              <PulseBeacon tone="emerald" label={tc("telemetry.liveRadar")} />
+              <StatusGlyph tone="teal" active />
+            </div>
+            <div className="my-4 flex items-center justify-around gap-4">
+              <TelemetryRing
+                value={upcoming ? 100 : 85}
+                size={92}
+                strokeWidth={8}
+                tone="cyan"
+                label={tc("telemetry.completionRate")}
+              />
+              <TelemetryRing
+                value={96}
+                size={92}
+                strokeWidth={8}
+                tone="amber"
+                label={tc("telemetry.voiceReadiness")}
+              />
+            </div>
+            <Button asChild variant="accent" size="sm" className="w-full">
+              <Link to="/c/assistant">
+                <MessageSquareHeart className="h-4 w-4" />
+                <span>{t("talkAssistant")}</span>
+              </Link>
+            </Button>
+          </SpotlightCard>
+        </div>
+      )}
 
       <MotionStagger className="grid gap-4 md:grid-cols-2">
         <MotionItem>
@@ -170,7 +208,7 @@ export function CitizenHomePage() {
           <MotionItem>
             <Link
               to="/c/appointments/book"
-              className="glass-card glass-interactive flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
+              className="morphism-clay-btn flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
             >
               <span className="flex items-center gap-3">
                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--primary)]/25 bg-[var(--primary)]/12 text-[var(--primary)]">
@@ -184,7 +222,7 @@ export function CitizenHomePage() {
           <MotionItem>
             <Link
               to="/c/check"
-              className="glass-card glass-interactive flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
+              className="morphism-clay-btn flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
             >
               <span className="flex items-center gap-3">
                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#DC2626]/30 bg-[#DC2626]/12 text-[#DC2626] dark:text-[#F87171]">
@@ -198,7 +236,7 @@ export function CitizenHomePage() {
           <MotionItem>
             <Link
               to="/c/share"
-              className="glass-card glass-interactive flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
+              className="morphism-clay-btn flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
             >
               <span className="flex items-center gap-3">
                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#DDB371]/35 bg-[#DDB371]/12 text-[#9C6216] dark:text-[#DDB371]">
@@ -212,7 +250,7 @@ export function CitizenHomePage() {
           <MotionItem>
             <Link
               to="/c/assistant"
-              className="glass-card glass-interactive flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
+              className="morphism-clay-btn flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
             >
               <span className="flex items-center gap-3">
                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#16A34A]/30 bg-[#16A34A]/12 text-[#16A34A] dark:text-[#34D399]">

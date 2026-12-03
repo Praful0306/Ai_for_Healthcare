@@ -20,8 +20,11 @@ import {
   MotionPage,
   MotionStagger,
   PageHeader,
+  PulseBeacon,
+  SpotlightCard,
   StatCard,
   StatusGlyph,
+  TelemetryRing,
 } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,6 +46,9 @@ export function AdminOverviewPage() {
     data.voice_minutes_cap > 0
       ? Math.min(100, Math.round((data.voice_minutes_used / data.voice_minutes_cap) * 100))
       : 0;
+  const doctorTotal = data.approved_doctors + data.pending_doctors;
+  const doctorVerifiedPct =
+    doctorTotal > 0 ? Math.round((data.approved_doctors / doctorTotal) * 100) : 100;
 
   return (
     <MotionPage>
@@ -130,20 +136,46 @@ export function AdminOverviewPage() {
         </dl>
       </MotionStagger>
 
-      <Card className="glass-spotlight">
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="font-display text-lg tracking-wider uppercase text-[var(--sand)]">
-            {t("overview.voiceBudget")}
-          </CardTitle>
-          <StatusGlyph tone={voicePct >= 80 ? "danger" : "teal"} />
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <Progress value={voicePct} />
-          <p className="text-xs font-semibold text-[var(--muted)] tabular-nums">
-            {`${data.voice_minutes_used} / ${data.voice_minutes_cap} (${voicePct}%)`}
-          </p>
-        </CardContent>
-      </Card>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card className="glass-spotlight">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle className="font-display text-lg tracking-wider uppercase text-[var(--sand)]">
+              {t("overview.voiceBudget")}
+            </CardTitle>
+            <StatusGlyph tone={voicePct >= 80 ? "danger" : "teal"} />
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <Progress value={voicePct} />
+            <p className="text-xs font-semibold text-[var(--muted)] tabular-nums">
+              {`${data.voice_minutes_used} / ${data.voice_minutes_cap} (${voicePct}%)`}
+            </p>
+          </CardContent>
+        </Card>
+
+        <SpotlightCard surface="glass" className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] p-5">
+          <div className="space-y-1">
+            <PulseBeacon tone="cyan" label={tc("telemetry.liveRadar")} />
+            <p className="font-display text-base font-bold text-[var(--fg)]">{t("title")}</p>
+            <p className="text-xs text-[var(--muted)]">{t("subtitle")}</p>
+          </div>
+          <div className="flex items-center gap-6">
+            <TelemetryRing
+              value={doctorVerifiedPct}
+              size={88}
+              strokeWidth={8}
+              tone="emerald"
+              label={tc("telemetry.verificationRate")}
+            />
+            <TelemetryRing
+              value={voicePct}
+              size={88}
+              strokeWidth={8}
+              tone={voicePct >= 80 ? "danger" : "amber"}
+              label={tc("telemetry.voiceReadiness")}
+            />
+          </div>
+        </SpotlightCard>
+      </div>
     </MotionPage>
   );
 }

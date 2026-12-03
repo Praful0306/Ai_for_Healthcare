@@ -5,19 +5,19 @@ import { AnimatedNumber, StatusGlyph, type GlyphTone } from "@/components/common
 export type StatTone = "default" | "teal" | "amber" | "danger" | "success";
 
 const TONE_BORDER: Record<StatTone, string> = {
-  default: "border-t-[var(--primary)]",
-  teal: "border-t-[#0D6960] dark:border-t-[#22C3B2]",
-  amber: "border-t-[#D97706] dark:border-t-[#DDB371]",
-  danger: "border-t-[#DC2626] dark:border-t-[#F87171]",
-  success: "border-t-[#16A34A] dark:border-t-[#34D399]",
+  default: "border-t-[#0891B2] dark:border-t-[#22D3EE]",
+  teal: "border-t-[#0D9488] dark:border-t-[#2DD4BF]",
+  amber: "border-t-[#D97706] dark:border-t-[#F59E0B]",
+  danger: "border-t-[#E11D48] dark:border-t-[#F43F5E]",
+  success: "border-t-[#059669] dark:border-t-[#10B981]",
 };
 
 const TONE_AURA: Record<StatTone, string> = {
-  default: "from-[#22C3B2]/10 via-transparent to-transparent",
-  teal: "from-[#22C3B2]/14 via-transparent to-transparent",
-  amber: "from-[#DDB371]/14 via-transparent to-transparent",
-  danger: "from-[#F87171]/16 via-transparent to-transparent",
-  success: "from-[#34D399]/14 via-transparent to-transparent",
+  default: "from-[#22D3EE]/12 via-transparent to-transparent",
+  teal: "from-[#2DD4BF]/14 via-transparent to-transparent",
+  amber: "from-[#F59E0B]/15 via-transparent to-transparent",
+  danger: "from-[#F43F5E]/16 via-transparent to-transparent",
+  success: "from-[#10B981]/14 via-transparent to-transparent",
 };
 
 const TONE_GLYPH: Record<StatTone, GlyphTone> = {
@@ -29,11 +29,11 @@ const TONE_GLYPH: Record<StatTone, GlyphTone> = {
 };
 
 const TONE_ICON_BG: Record<StatTone, string> = {
-  default: "bg-[var(--primary)]/12 text-[var(--primary)] border-[var(--primary)]/25",
-  teal: "bg-[#22C3B2]/12 text-[#0D6960] dark:text-[#22C3B2] border-[#22C3B2]/30",
-  amber: "bg-[#DDB371]/14 text-[#9C6216] dark:text-[#DDB371] border-[#DDB371]/30",
-  danger: "bg-[#DC2626]/14 text-[#DC2626] dark:text-[#F87171] border-[#F87171]/35",
-  success: "bg-[#16A34A]/14 text-[#16A34A] dark:text-[#34D399] border-[#34D399]/30",
+  default: "bg-[#22D3EE]/14 text-[#0891B2] dark:text-[#22D3EE] border-[#22D3EE]/35",
+  teal: "bg-[#2DD4BF]/14 text-[#0D9488] dark:text-[#2DD4BF] border-[#2DD4BF]/35",
+  amber: "bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24] border-[#F59E0B]/35",
+  danger: "bg-[#F43F5E]/15 text-[#E11D48] dark:text-[#FB7185] border-[#F43F5E]/35",
+  success: "bg-[#10B981]/14 text-[#059669] dark:text-[#34D399] border-[#10B981]/35",
 };
 
 export interface StatCardProps {
@@ -51,10 +51,17 @@ export function StatCard({
   tone = "default",
   className,
 }: StatCardProps) {
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
   return (
     <div
+      onPointerMove={handleMove}
       className={cn(
-        "glass-card glass-interactive flex h-full flex-col justify-between overflow-hidden border-t-2 p-4 sm:p-5",
+        "morphism-clay spotlight-surface relative flex h-full flex-col justify-between overflow-hidden border-t-2 p-4 sm:p-5",
         TONE_BORDER[tone],
         className,
       )}

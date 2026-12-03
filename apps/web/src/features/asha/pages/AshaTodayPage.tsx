@@ -23,9 +23,12 @@ import {
   MotionPage,
   MotionStagger,
   PageHeader,
+  PulseBeacon,
   RiskBadge,
+  SpotlightCard,
   StatCard,
   StatusGlyph,
+  TelemetryRing,
 } from "@/components/common";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -56,6 +59,10 @@ export function AshaTodayPage() {
   if (error || !data) return <ErrorState error={error} onRetry={() => void refetch()} />;
 
   const pendingTasks = data.tasks.filter((task) => task.status === "PENDING");
+  const totalTasks = data.tasks.length;
+  const donePct =
+    totalTasks > 0 ? Math.round(((totalTasks - pendingTasks.length) / totalTasks) * 100) : 100;
+  const highRiskLoad = Math.min(100, data.high_risk_patients.length * 22);
 
   return (
     <MotionPage>
@@ -121,6 +128,35 @@ export function AshaTodayPage() {
           </MotionItem>
         </dl>
       </MotionStagger>
+
+      <SpotlightCard surface="glass" className="rounded-[22px] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1">
+            <PulseBeacon
+              tone={data.high_risk_patients.length > 0 ? "amber" : "emerald"}
+              label={tc("telemetry.liveRadar")}
+            />
+            <p className="font-display text-lg font-bold text-[var(--fg)]">{t("today.title")}</p>
+            <p className="text-xs text-[var(--muted)]">{t("today.subtitle")}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-6">
+            <TelemetryRing
+              value={donePct}
+              size={88}
+              strokeWidth={8}
+              tone="teal"
+              label={tc("telemetry.completionRate")}
+            />
+            <TelemetryRing
+              value={highRiskLoad}
+              size={88}
+              strokeWidth={8}
+              tone={highRiskLoad >= 60 ? "danger" : "amber"}
+              label={tc("telemetry.queueLoad")}
+            />
+          </div>
+        </div>
+      </SpotlightCard>
 
       <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr] lg:items-start">
         <div className="space-y-6">
@@ -307,21 +343,21 @@ export function AshaTodayPage() {
             <CardContent className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
               <Link
                 to="/a/patients"
-                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+                className="morphism-clay-btn flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
               >
                 <span>{t("nav.patients")}</span>
                 <ArrowRight className="h-4 w-4 text-[var(--primary)]" />
               </Link>
               <Link
                 to="/a/patients/new"
-                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+                className="morphism-clay-btn flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
               >
                 <span>{t("patients.registerCta")}</span>
                 <UserPlus className="h-4 w-4 text-[var(--primary)]" />
               </Link>
               <Link
                 to="/a/referrals"
-                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+                className="morphism-clay-btn flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
               >
                 <span>{t("nav.referrals")}</span>
                 <Send className="h-4 w-4 text-[var(--primary)]" />

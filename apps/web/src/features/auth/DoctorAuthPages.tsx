@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { BadgeCheck, Clock, ShieldAlert } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Clock, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import type {
   DoctorApplication,
@@ -323,6 +323,12 @@ export function DoctorStatusPage() {
               onClick={() => void logout().then(() => navigate("/login"))}
             >
               {tc("logout")}
+            </Button>
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/">
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>{tc("backToHome")}</span>
+              </Link>
             </Button>
           </div>
         </CardContent>

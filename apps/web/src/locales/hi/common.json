@@ -1,5 +1,6 @@
 {
   "appName": "सहायक AI",
+  "backToHome": "होम पेज पर लौटें",
   "tagline": "बहुभाषी ग्रामीण स्वास्थ्य मंच",
   "loading": "लोड हो रहा है…",
   "retry": "पुनः प्रयास करें",
@@ -55,5 +56,12 @@
     "voice": "वॉइस सेंटर",
     "automation": "ऑटोमेशन",
     "audit": "ऑडिट लॉग"
+  },
+  "telemetry": {
+    "liveRadar": "लाइव टेलीमेट्री",
+    "queueLoad": "प्राथमिकता भार",
+    "completionRate": "कार्य पूर्णता",
+    "verificationRate": "सत्यापित दर",
+    "voiceReadiness": "वॉइस इंजन"
   }
 }
