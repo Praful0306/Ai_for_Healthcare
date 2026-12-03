@@ -61,9 +61,20 @@ class RegisterRequest(BaseModel):
     def resolved_name(self) -> str:
         return (self.full_name or self.name or "User").strip()
 
+
+def _e164(phone: Optional[str]) -> Optional[str]:
+    """Store Indian mobiles as +91 and 10 digits."""
+    if not phone:
+        return None
+    digits = "".join(c for c in phone if c.isdigit())
+    if len(digits) >= 10:
+        return "+91" + digits[-10:]
+    return None
+
 class LoginRequest(BaseModel):
     email:    str
     password: str
+    phone:    Optional[str] = None
 
 class TokenResponse(BaseModel):
     access_token: str
@@ -73,6 +84,7 @@ class TokenResponse(BaseModel):
     full_name:    str
     firebase_uid: Optional[str] = None
     patient_id:   Optional[int] = None
+    phone:        Optional[str] = None
 
 
 # ── Auth dependency — accepts Supabase tokens, Firebase tokens, and legacy JWTs ──
@@ -244,6 +256,7 @@ async def register(req: RegisterRequest, db: Session = Depends(get_db)):
         registration_num=req.registration_num,
         hospital=req.hospital,
         district=req.district,
+        phone=_e164(req.phone),
     )
     db.add(user)
     db.flush()
@@ -274,7 +287,7 @@ async def register(req: RegisterRequest, db: Session = Depends(get_db)):
     token = create_access_token({"sub": user.id, "role": user.role})
     return TokenResponse(
         access_token=token, role=user.role, user_id=user.id,
-        full_name=user.full_name, patient_id=patient_id,
+        full_name=user.full_name, patient_id=patient_id, phone=user.phone,
     )
 
 
@@ -286,6 +299,11 @@ async def login(req: LoginRequest, db: Session = Depends(get_db)):
     if not user.is_active:
         raise HTTPException(status_code=403, detail="Account is inactive")
 
+    saved_phone = _e164(req.phone)
+    if saved_phone and user.role == "asha":
+        user.phone = saved_phone
+        db.commit()
+
     patient_id = None
     if user.role == "patient":
         p = db.query(Patient).filter(Patient.user_id == user.id).first()
@@ -296,7 +314,7 @@ async def login(req: LoginRequest, db: Session = Depends(get_db)):
     return TokenResponse(
         access_token=token, role=user.role, user_id=user.id,
         full_name=user.full_name, firebase_uid=user.firebase_uid,
-        patient_id=patient_id,
+        patient_id=patient_id, phone=user.phone,
     )
 
 

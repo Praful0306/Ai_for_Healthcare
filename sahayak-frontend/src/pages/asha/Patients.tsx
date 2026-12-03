@@ -139,6 +139,7 @@ export default function AshaPatients() {
             patient_name:  patient.name,
             patient_phone: toPhone,
             asha_name:     ashaName,
+            asha_phone:    user?.phone ? (user.phone.startsWith("+") ? user.phone : `+91${user.phone.replace(/\D/g, "").slice(-10)}`) : "",
             call_type:     callType,
             lang:          "en",
           },
@@ -192,6 +193,8 @@ export default function AshaPatients() {
         const result = await triggerAshaCall(
           patient.id, callType, ashaName, "en",
           callMessage.trim() || undefined,
+          user?.phone || undefined,
+          toPhone,
         )
         if (result.success) {
           toast.success(

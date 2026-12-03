@@ -12,6 +12,7 @@ interface User {
   name: string
   email?: string
   role: "patient" | "doctor" | "asha"
+  phone?: string | null
   firebase_uid?: string
   isDemo?: boolean          // true when using demo mode (no backend)
 }

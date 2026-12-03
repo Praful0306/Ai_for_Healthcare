@@ -68,6 +68,20 @@ def _omnidim_asha_agent() -> str: return os.getenv("OMNIDIM_ASHA_AGENT_ID", "149
 def _omnidim_from_phone() -> str: return os.getenv("OMNIDIM_PHONE_NUMBER",  "+912271263971")
 
 
+def _digits(phone: str) -> str:
+    return "".join(c for c in (phone or "") if c.isdigit())
+
+
+def _tail(phone: str) -> str:
+    digits = _digits(phone)
+    return digits[-10:] if len(digits) >= 10 else digits
+
+
+def _e164(phone: str) -> str:
+    tail = _tail(phone)
+    return f"+91{tail}" if len(tail) == 10 else (phone or "").strip()
+
+
 # ── payload parser (same flexible approach as omnidim_routes.py) ─────────────
 
 _META_KEYS = frozenset({"toolName", "tool_name", "name", "call", "callInfo"})
@@ -102,6 +116,13 @@ def _parse_body(body: dict, tool_override: str = "") -> tuple[str, dict, dict]:
         args = {k: v for k, v in body.items() if k not in _META_KEYS}
 
     call = body.get("call") or body.get("callInfo") or {}
+    context = {}
+    if isinstance(body.get("call_context"), dict):
+        context.update(body["call_context"])
+    if isinstance(call, dict) and isinstance(call.get("call_context"), dict):
+        context.update(call["call_context"])
+    for key, value in context.items():
+        args.setdefault(key, value)
     return name.strip(), args, call
 
 
@@ -109,15 +130,17 @@ def _parse_body(body: dict, tool_override: str = "") -> tuple[str, dict, dict]:
 
 def _get_patient_by_phone(phone: str) -> Optional[dict]:
     """Return patient record + latest vitals by phone number."""
-    phone = "".join(c for c in phone if c.isdigit() or c == "+")
-    if not phone:
+    tail = _tail(phone)
+    if not tail:
         return None
     try:
         with engine.connect() as conn:
             row = conn.execute(
                 text("SELECT id, name, age, gender, medical_history, village, "
-                     "asha_worker_id FROM patients WHERE phone=:p LIMIT 1"),
-                {"p": phone},
+                     "asha_worker_id FROM patients "
+                     "WHERE REPLACE(REPLACE(REPLACE(COALESCE(phone,''),'+',''),' ',''),'-','') "
+                     "LIKE :tail LIMIT 1"),
+                {"tail": f"%{tail}"},
             ).fetchone()
             if not row:
                 return None
@@ -479,58 +502,46 @@ async def _transfer_to_asha(args: dict, call: dict) -> dict:
     """
     phone = (args.get("phone") or args.get("patient_phone") or "").strip()
     p = _get_patient_by_phone(phone) if phone else None
+    asha_name = (args.get("asha_name") or (p or {}).get("asha_name") or "your ASHA worker")
+    asha_phone = _e164(str(args.get("asha_phone") or ""))
 
-    if not p or not p.get("asha_worker_id"):
-        return {
-            "result": (
-                "I'm sorry, I couldn't find your ASHA worker's details right now. "
-                "I have logged your request and your ASHA worker will call you back shortly."
-            )
-        }
+    if not asha_phone and p and p.get("asha_worker_id"):
+        try:
+            with engine.connect() as conn:
+                row = conn.execute(
+                    text("SELECT full_name, phone FROM users WHERE id=:aid"),
+                    {"aid": p["asha_worker_id"]},
+                ).fetchone()
+            if row and row[1]:
+                asha_name = row[0] or asha_name
+                asha_phone = _e164(row[1])
+        except Exception as exc:
+            logger.error("_transfer_to_asha lookup: %s", exc)
 
-    try:
-        with engine.connect() as conn:
-            row = conn.execute(
-                text("SELECT full_name, phone FROM users WHERE id=:aid"),
-                {"aid": p["asha_worker_id"]},
-            ).fetchone()
-
-        if row and row[1]:
-            asha_name  = row[0] or "your ASHA worker"
-            asha_phone = row[1].strip()
-            if not asha_phone.startswith("+"):
-                asha_phone = "+91" + asha_phone.lstrip("0")
-
-            logger.info("transfer_to_asha: patient=%s → ASHA=%s phone=%s", phone, asha_name, asha_phone)
-
-            # Log urgent visit request so ASHA dashboard shows the transfer attempt
+    if asha_phone:
+        logger.info("transfer_to_asha: patient=%s → ASHA=%s phone=%s", phone, asha_name, asha_phone)
+        if p:
             _save_call_log(
                 direction="inbound",
                 patient_id=p["id"],
                 patient_phone=phone,
-                asha_id=p["asha_worker_id"],
+                asha_id=p.get("asha_worker_id"),
                 call_type="transfer_request",
                 health_update="Patient requested live transfer to ASHA worker during call",
                 visit_requested=True,
                 urgency="urgent",
             )
-
-            return {
-                # Spoken text before Omnidim does the SIP transfer
-                "result":          f"Please hold, connecting you to {asha_name} now.",
-                # These top-level fields are read by Omnidim for the actual SIP transfer
-                "transfer_to":     asha_phone,
-                "phone":           asha_phone,
-                "transfer_number": asha_phone,
-            }
-
-    except Exception as exc:
-        logger.error("_transfer_to_asha: %s", exc)
+        return {
+            "result": f"Please hold, connecting you to {asha_name} now. TRANSFER_PHONE: {asha_phone}",
+            "transfer_to": asha_phone,
+            "phone": asha_phone,
+            "transfer_number": asha_phone,
+        }
 
     return {
         "result": (
-            "I'm sorry, I couldn't reach your ASHA worker's line right now. "
-            "I have logged an urgent request — your ASHA worker will call you back very soon."
+            "I'm sorry, I couldn't find your ASHA worker's phone right now. "
+            "I have logged your request and your ASHA worker will call you back shortly."
         )
     }
 
@@ -549,6 +560,10 @@ async def get_transfer_number(request: Request):
     except Exception:
         body = {}
 
+    direct = _e164(str(body.get("asha_phone") or (body.get("call_context") or {}).get("asha_phone") or ""))
+    if direct:
+        return _cors_response({"phone": direct, "name": body.get("asha_name") or "ASHA Worker", "transfer_to": direct})
+
     phone = (body.get("phone") or body.get("patient_phone") or "").strip()
     logger.info("transfer-number called: phone=%s", phone)
 
@@ -561,9 +576,7 @@ async def get_transfer_number(request: Request):
                     {"aid": p["asha_worker_id"]},
                 ).fetchone()
             if row and row[1]:
-                asha_phone = row[1].strip()
-                if not asha_phone.startswith("+"):
-                    asha_phone = "+91" + asha_phone.lstrip("0")
+                asha_phone = _e164(row[1])
                 return _cors_response({
                     "phone":       asha_phone,
                     "name":        row[0] or "ASHA Worker",
@@ -693,9 +706,9 @@ async def asha_trigger_outbound_call(request: Request):
     }
     first_message = custom_msg or FIRST_MSGS.get(call_type, FIRST_MSGS["health_check"])
 
-    # Fetch ASHA phone so agent can transfer if patient requests it
-    asha_phone = ""
-    if asha_id:
+    # The number the ASHA typed at sign-in wins, then the number saved on their account.
+    asha_phone = _e164(str(body.get("asha_phone") or ""))
+    if not asha_phone and asha_id:
         try:
             with engine.connect() as conn:
                 ar = conn.execute(

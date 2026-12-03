@@ -91,6 +91,7 @@ export interface AuthResponse {
   role: string
   name?: string       // not always present
   full_name?: string  // backend uses full_name
+  phone?: string | null
 }
 
 export const supabaseLogin = (access_token: string, role: string) =>
@@ -99,8 +100,8 @@ export const supabaseLogin = (access_token: string, role: string) =>
 export const firebaseLogin = (id_token: string, role: string) =>
   post<AuthResponse>("/auth/firebase-login", { id_token, role })
 
-export const emailLogin = (email: string, password: string) =>
-  post<AuthResponse>("/auth/login", { email, password })
+export const emailLogin = (email: string, password: string, phone?: string) =>
+  post<AuthResponse>("/auth/login", { email, password, phone })
 
 export const registerUser = (data: {
   name: string; email: string; password: string; role: string
@@ -386,11 +387,15 @@ export const triggerAshaCall = (
   ashaName: string,
   lang: "en" | "hi" | "kn",
   message?: string,
+  ashaPhone?: string,
+  patientPhone?: string,
 ) =>
   post<TriggerCallResult>("/asha/call-patient", {
     patient_id: patientId,
     call_type:  callType,
     asha_name:  ashaName,
+    asha_phone: ashaPhone,
+    patient_phone: patientPhone,
     lang,
     message,
   })

@@ -55,6 +55,7 @@ class User(Base):
     # ASHA-specific fields
     district     = Column(String(100), nullable=True)
     village      = Column(String(100), nullable=True)
+    phone        = Column(String(20), nullable=True)
     created_at   = Column(DateTime, default=datetime.utcnow)
 
 

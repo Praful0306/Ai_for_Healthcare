@@ -58,6 +58,7 @@ const loginSchema = z.object({
     "Only @gmail.com emails are allowed"
   ),
   password: z.string().min(6, "Min 6 characters"),
+  phone:    z.string().optional(),
 })
 
 const registerSchema = z.object({
@@ -113,11 +114,16 @@ export default function Auth() {
     setLoading(true)
     try {
       // Try login first
-      const res = await emailLogin(data.email, data.password)
+      if (role === "asha" && (data.phone ?? "").replace(/\D/g, "").length < 10) {
+        toast.error("Enter the ASHA worker's 10-digit mobile number so patients can be connected.")
+        setLoading(false)
+        return
+      }
+      const res = await emailLogin(data.email, data.password, data.phone)
       const displayName = res.full_name ?? res.name ?? data.email.split("@")[0]
       storeSession(res.access_token, res.role, { name: displayName, id: res.user_id })
       setAuth(
-        { id: res.user_id, name: displayName, email: data.email, role: res.role as Role, patient_id: res.patient_id ?? null },
+        { id: res.user_id, name: displayName, email: data.email, role: res.role as Role, patient_id: res.patient_id ?? null, phone: res.phone ?? data.phone },
         res.access_token
       )
       toast.success(`Welcome, ${displayName}!`)
@@ -133,7 +139,7 @@ export default function Auth() {
             role: role,
             specialization: "",
             district: "Unknown",
-            phone: "",
+            phone: data.phone ?? "",
           })
           const displayName = res.full_name ?? res.name ?? data.email.split("@")[0]
           storeSession(res.access_token, res.role, { name: displayName, id: res.user_id })
@@ -401,6 +407,26 @@ export default function Auth() {
                         />
                       </div>
                     )}
+                  </div>
+                )}
+
+                {mode === "login" && role === "asha" && (
+                  <div className="mb-4">
+                    <Label htmlFor="asha-phone" className="text-gray-300 text-sm mb-1.5 block">
+                      ASHA mobile number
+                    </Label>
+                    <div className="flex gap-2">
+                      <span className="flex items-center px-3 bg-white/5 border border-white/15 rounded-lg text-gray-400 text-sm whitespace-nowrap">+91</span>
+                      <Input
+                        id="asha-phone"
+                        type="tel"
+                        placeholder="9876543210"
+                        maxLength={10}
+                        className="bg-white/5 border-white/15 text-white placeholder:text-gray-600 h-11"
+                        {...loginForm.register("phone")}
+                      />
+                    </div>
+                    <p className="text-[11px] text-gray-500 mt-1">Patients who ask to speak to you are connected to this number.</p>
                   </div>
                 )}
 
