@@ -57,9 +57,11 @@ test.describe("Sahayak AI Golden Path & Security Guards", () => {
 
     await page.goto("/admin");
     await expect(page).toHaveURL(/\/c/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
     // Symptom check emergency red flag check
     await page.goto("/c/check");
+    await expect(page).toHaveURL(/\/c\/check/);
     await page.getByRole("button", { name: /Headache|ತಲೆನೋವು/i }).first().click();
     await page.getByRole("button", { name: /Blurred vision|ಮಸುಕಾದ ದೃಷ್ಟಿ/i }).first().click();
     await page.getByRole("button", { name: /Check Risk|ಅಪಾಯ ಪರಿಶೀಲಿಸಿ/i }).click();
@@ -98,5 +100,47 @@ test.describe("Sahayak AI Golden Path & Security Guards", () => {
     await page.locator('form button[type="submit"]').click();
     await expect(page).toHaveURL(/\/d/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+  test("Demo quick-fill buttons log in ASHA & Doctor into dark Solid Glass dashboards with zero console errors", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error" && !msg.text().includes("401 (Unauthorized)")) {
+        errors.push(msg.text());
+      }
+    });
+
+    await page.goto("/login");
+    const hasDark = await page.evaluate(() =>
+      (globalThis as unknown as { document: { documentElement: { classList: { contains: (c: string) => boolean } } } }).document.documentElement.classList.contains("dark"),
+    );
+    expect(hasDark).toBe(true);
+
+    await page.getByRole("button", { name: /Demo credentials/i }).click();
+    await page.getByRole("button", { name: /ASHA \(Sunita\)/i }).click();
+    await page.locator('form button[type="submit"]').click();
+
+    await expect(page).toHaveURL(/\/a/);
+    await expect(page.getByText(/Due Tasks|ಬಾಕಿ ಕಾರ್ಯಗಳು|बकाया कार्य/i).first()).toBeVisible();
+    await expect(page.getByText(/High-Risk Citizens|ಹೆಚ್ಚು ಅಪಾಯದ ನಾಗರಿಕರು|उच्च जोखिम नागरिक/i).first()).toBeVisible();
+
+    await page.getByRole("button", { name: /Sign out|ಲಾಗ್ ಔಟ್|लॉग आउट/i }).click();
+    await expect(page).toHaveURL(/\/login/);
+
+    await page.getByRole("button", { name: /Demo credentials|ಡೆಮೊ|डेमो/i }).click();
+    await page.getByRole("button", { name: /Doctor \(Dr\. Patil\)/i }).click();
+    await page.locator('form button[type="submit"]').click();
+
+    await expect(page).toHaveURL(/\/d/);
+    await expect(
+      page.getByText(/Today's Appointments|ಇಂದಿನ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್|आज की अपॉइंटमेंट/i).first(),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/Open Referrals|ತೆರೆದ ರೆಫರಲ್‌ಗಳು|खुले रेफरल/i).first(),
+    ).toBeVisible();
+    expect(errors).toEqual([]);
   });
 });

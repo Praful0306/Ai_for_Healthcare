@@ -9,17 +9,21 @@ interface ThemeContextValue {
 }
 
 const STORAGE_KEY = "sahayak_theme";
-const ThemeContext = createContext<ThemeContextValue | null>(null);
+const THEME_CTX_KEY = "__SAHAYAK_THEME_CONTEXT__";
+const g = globalThis as Record<string, unknown>;
+const ThemeContext = (g[THEME_CTX_KEY] ??= createContext<ThemeContextValue | null>(
+  null,
+)) as React.Context<ThemeContextValue | null>;
 
 function getInitialTheme(): ThemeMode {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === "dark" || saved === "light") return saved;
   } catch {
     // Ignore storage errors
   }
-  return "light";
+  return "dark";
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

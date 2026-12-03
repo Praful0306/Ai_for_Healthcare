@@ -14,7 +14,7 @@
 }
 
 :root {
-  --bg: #f5f6f8;
+  --bg: #eef2f7;
   --fg: #0f172a;
   --muted: #475569;
   --body: #334155;
@@ -22,18 +22,29 @@
   --primary-fg: #ffffff;
   --accent: #f59e0b;
   --accent-fg: #0f172a;
-  --card: rgba(255, 255, 255, 0.78);
+  --card: rgba(255, 255, 255, 0.72);
   --card-solid: #ffffff;
-  --rail: rgba(255, 255, 255, 0.76);
-  --border: rgba(15, 23, 42, 0.11);
-  --border-strong: rgba(15, 118, 110, 0.35);
-  --glass-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --rail: rgba(255, 255, 255, 0.62);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 118, 110, 0.36);
+  --glass-rim: rgba(255, 255, 255, 0.92);
+  --glass-inner: rgba(255, 255, 255, 0.48);
+  --glass-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 2px 12px var(--glass-inner),
+    0 18px 40px -16px rgba(15, 23, 42, 0.16),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+  --glass-shadow-hover:
+    inset 0 1px 0 var(--glass-rim),
+    0 22px 46px -14px rgba(15, 118, 110, 0.22),
+    0 4px 12px rgba(15, 23, 42, 0.08);
   --sand: #b45309;
   --ring: rgba(15, 118, 110, 0.35);
 }
 
 .dark {
-  --bg: #09090d;
+  color-scheme: dark;
+  --bg: #08090e;
   --fg: #f5f2eb;
   --muted: #a19eb0;
   --body: #dcd8e2;
@@ -41,12 +52,22 @@
   --primary-fg: #042f2e;
   --accent: #f59e0b;
   --accent-fg: #0c0a07;
-  --card: rgba(18, 17, 26, 0.54);
-  --card-solid: #12111a;
-  --rail: rgba(12, 12, 18, 0.68);
-  --border: rgba(245, 242, 235, 0.14);
-  --border-strong: rgba(245, 194, 140, 0.38);
-  --glass-shadow: 0 14px 38px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --card: rgba(22, 23, 33, 0.62);
+  --card-solid: #14151f;
+  --rail: rgba(13, 14, 21, 0.72);
+  --border: rgba(245, 242, 235, 0.13);
+  --border-strong: rgba(45, 212, 191, 0.42);
+  --glass-rim: rgba(255, 255, 255, 0.18);
+  --glass-inner: rgba(255, 255, 255, 0.045);
+  --glass-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 2px 14px var(--glass-inner),
+    0 20px 44px -12px rgba(0, 0, 0, 0.65),
+    0 1px 2px rgba(0, 0, 0, 0.45);
+  --glass-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 24px 52px -12px rgba(0, 0, 0, 0.78),
+    0 0 28px -8px rgba(45, 212, 191, 0.22);
   --sand: #f5c28c;
   --ring: rgba(45, 212, 191, 0.4);
 }
@@ -85,19 +106,63 @@ body {
 
 .glass-panel {
   background: var(--rail);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
   border: 1px solid var(--border);
   box-shadow: var(--glass-shadow);
 }
 
 .glass-card {
+  position: relative;
   background: var(--card);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
   border: 1px solid var(--border);
   box-shadow: var(--glass-shadow);
-  border-radius: 0.75rem;
+  border-radius: 0.9rem;
+}
+
+.glass-interactive {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.glass-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.glass-spotlight {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% -10%, rgba(45, 212, 191, 0.16), transparent 52%),
+    radial-gradient(circle at 92% 110%, rgba(245, 158, 11, 0.12), transparent 52%),
+    var(--card);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glass-shadow);
+  border-radius: 1rem;
+}
+
+@keyframes glassBeacon {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0.15;
+  }
+}
+
+.status-beacon {
+  animation: glassBeacon 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @supports not (backdrop-filter: blur(1px)) {

@@ -20,7 +20,11 @@
     "referralsEmpty": "ಇತ್ತೀಚಿನ ರೆಫರಲ್‌ಗಳಿಲ್ಲ.",
     "startVisit": "ಭೇಟಿ ಪ್ರಾರಂಭಿಸಿ",
     "viewAllPatients": "ಎಲ್ಲಾ ರೋಗಿಗಳು",
-    "dueDate": "ಅಂತಿಮ ದಿನಾಂಕ {{date}}"
+    "dueDate": "ಅಂತಿಮ ದಿನಾಂಕ {{date}}",
+    "kpiTasks": "ಬಾಕಿ ಕಾರ್ಯಗಳು",
+    "kpiHighRisk": "ಹೆಚ್ಚು ಅಪಾಯದ ನಾಗರಿಕರು",
+    "kpiReferrals": "ಸಕ್ರಿಯ ರೆಫರಲ್‌ಗಳು",
+    "kpiAlerts": "ಓದದ ಎಚ್ಚರಿಕೆಗಳು"
   },
   "patients": {
     "title": "ನನ್ನ ರೋಗಿಗಳು",

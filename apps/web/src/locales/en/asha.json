@@ -20,7 +20,11 @@
     "referralsEmpty": "No recent referrals.",
     "startVisit": "Start Visit",
     "viewAllPatients": "All Patients",
-    "dueDate": "Due {{date}}"
+    "dueDate": "Due {{date}}",
+    "kpiTasks": "Due Tasks",
+    "kpiHighRisk": "High-Risk Citizens",
+    "kpiReferrals": "Active Referrals",
+    "kpiAlerts": "Unread Alerts"
   },
   "patients": {
     "title": "My Patients",

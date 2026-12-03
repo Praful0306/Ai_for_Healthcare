@@ -20,7 +20,11 @@
     "referralsEmpty": "कोई हालिया रेफरल नहीं।",
     "startVisit": "विज़िट शुरू करें",
     "viewAllPatients": "सभी मरीज",
-    "dueDate": "अंतिम तिथि {{date}}"
+    "dueDate": "अंतिम तिथि {{date}}",
+    "kpiTasks": "बकाया कार्य",
+    "kpiHighRisk": "उच्च जोखिम नागरिक",
+    "kpiReferrals": "सक्रिय रेफरल",
+    "kpiAlerts": "अपठित अलर्ट"
   },
   "patients": {
     "title": "मेरे मरीज",

@@ -15,7 +15,11 @@ export interface AuthContextValue {
   setSession: (auth: AuthResponse) => void;
 }
 
-const AuthContext = createContext<AuthContextValue | null>(null);
+const AUTH_CTX_KEY = "__SAHAYAK_AUTH_CONTEXT__";
+const g = globalThis as Record<string, unknown>;
+const AuthContext = (g[AUTH_CTX_KEY] ??= createContext<AuthContextValue | null>(
+  null,
+)) as React.Context<AuthContextValue | null>;
 
 export function roleHome(role: Role): string {
   switch (role) {

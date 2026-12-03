@@ -116,7 +116,7 @@ export function AshaPatientsPage() {
       ) : (
         <div className="space-y-3">
           {data.map((patient) => (
-            <Card key={patient.id}>
+            <Card key={patient.id} className="glass-interactive">
               <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">

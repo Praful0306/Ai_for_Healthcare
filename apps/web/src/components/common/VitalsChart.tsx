@@ -11,6 +11,7 @@ import {
 import { OBSERVATION_UNITS, type Observation, type ObservationCode } from "@contracts";
 import { fmtDate } from "@/lib/format";
 import { getAppLanguage } from "@/lib/i18n-core";
+import { useTheme } from "@/app/theme";
 import { cn } from "@/lib/utils";
 
 const NORMAL_BANDS: Partial<Record<ObservationCode, [number, number]>> = {
@@ -38,7 +39,10 @@ export function VitalsChart({
   className,
   height = 220,
 }: VitalsChartProps) {
+  const { theme } = useTheme();
   const lang = getAppLanguage();
+  const strokeColor = theme === "dark" ? "#2DD4BF" : "#0F766E";
+  const axisColor = theme === "dark" ? "#94A3B8" : "#64748B";
   const unit = OBSERVATION_UNITS[code] ?? "";
   const band = NORMAL_BANDS[code];
 
@@ -65,30 +69,31 @@ export function VitalsChart({
   }
 
   return (
-    <div className={cn("glass-card p-4", className)}>
-      <div className="mb-2 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+    <div className={cn("glass-card glass-interactive p-4", className)}>
+      <div className="mb-2 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--sand)]">
         <span>{code.replace(/_/g, " ")}</span>
-        <span>{unit}</span>
+        <span className="font-mono text-[var(--muted)]">{unit}</span>
       </div>
       <div style={{ width: "100%", height }}>
         <ResponsiveContainer>
           <AreaChart data={data} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
             <defs>
               <linearGradient id={`vital-${code}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#0F766E" stopOpacity={0.35} />
-                <stop offset="95%" stopColor="#0F766E" stopOpacity={0.02} />
+                <stop offset="5%" stopColor={strokeColor} stopOpacity={0.38} />
+                <stop offset="95%" stopColor={strokeColor} stopOpacity={0.02} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" />
-            <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke="#64748B" />
-            <YAxis tick={{ fontSize: 11 }} stroke="#64748B" domain={["auto", "auto"]} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.18)" />
+            <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke={axisColor} />
+            <YAxis tick={{ fontSize: 11 }} stroke={axisColor} domain={["auto", "auto"]} />
             <Tooltip
               contentStyle={{
-                borderRadius: 10,
-                border: "1px solid var(--border)",
+                borderRadius: 12,
+                border: "1px solid var(--border-strong)",
                 background: "var(--card-solid)",
                 color: "var(--fg)",
                 fontSize: 12,
+                boxShadow: "var(--glass-shadow)",
               }}
             />
             {band && (
@@ -96,18 +101,18 @@ export function VitalsChart({
                 y1={band[0]}
                 y2={band[1]}
                 fill="#16A34A"
-                fillOpacity={0.08}
+                fillOpacity={0.09}
                 ifOverflow="extendDomain"
               />
             )}
             <Area
               type="monotone"
               dataKey="value"
-              stroke="#0F766E"
+              stroke={strokeColor}
               strokeWidth={2.5}
               fill={`url(#vital-${code})`}
-              dot={{ r: 3.5, fill: "#0F766E" }}
-              activeDot={{ r: 5, fill: "#F59E0B" }}
+              dot={{ r: 3.5, fill: strokeColor }}
+              activeDot={{ r: 5.5, fill: "#F59E0B" }}
             />
           </AreaChart>
         </ResponsiveContainer>

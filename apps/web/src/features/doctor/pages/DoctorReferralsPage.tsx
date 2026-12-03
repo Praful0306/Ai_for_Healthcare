@@ -97,7 +97,7 @@ export function DoctorReferralsPage() {
       ) : (
         <div className="space-y-3">
           {data.map((ref) => (
-            <Card key={ref.id}>
+            <Card key={ref.id} className="glass-interactive">
               <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">

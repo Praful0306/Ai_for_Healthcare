@@ -186,11 +186,12 @@ export function LoginForm({ initialTab = "citizen_doctor", onSuccess }: LoginFor
           {t("login.demoHelper")}
         </button>
         {showDemo && (
-          <div className="mt-2 grid grid-cols-2 gap-2">
+          <div className="mt-2.5 grid grid-cols-2 gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--rail)] p-2.5">
             <Button
               type="button"
               variant="outline"
               size="sm"
+              className="glass-interactive justify-start border-[var(--border)]"
               onClick={() => fillDemo("citizen_doctor", "lakshmi@demo.sahayak", "Citizen@12345")}
             >
               {t("login.demoCitizen")}
@@ -199,7 +200,8 @@ export function LoginForm({ initialTab = "citizen_doctor", onSuccess }: LoginFor
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => fillDemo("asha", "AS-1001-0001", "Asha@12345")}
+              className="glass-interactive justify-start border-[var(--border)]"
+              onClick={() => fillDemo("asha", "sunita.asha", "Asha@12345")}
             >
               {t("login.demoAsha")}
             </Button>
@@ -207,6 +209,7 @@ export function LoginForm({ initialTab = "citizen_doctor", onSuccess }: LoginFor
               type="button"
               variant="outline"
               size="sm"
+              className="glass-interactive justify-start border-[var(--border)]"
               onClick={() => fillDemo("citizen_doctor", "dr.patil@demo.sahayak", "Doctor@12345")}
             >
               {t("login.demoDoctor")}
@@ -215,6 +218,7 @@ export function LoginForm({ initialTab = "citizen_doctor", onSuccess }: LoginFor
               type="button"
               variant="outline"
               size="sm"
+              className="glass-interactive justify-start border-[var(--border)]"
               onClick={() => fillDemo("admin", "admin", "Admin@12345")}
             >
               {t("login.demoAdmin")}
