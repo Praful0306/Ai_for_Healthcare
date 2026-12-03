@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { toast } from "sonner"
-import { Send, Volume2, RotateCcw, UserSearch, Download } from "lucide-react"
+import { Send, Volume2, RotateCcw, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -17,7 +17,7 @@ import { localDiagnose } from "@/lib/localDiagnose"
 import { ollamaDiagnose } from "@/lib/ollamaDiagnose"
 import { useStore } from "@/store/useStore"
 import { useEffect } from "react"
-import { AlertCircle, CheckCircle2, Pill, Clock, Users, FileOutput, Cpu } from "lucide-react"
+import { AlertCircle, CheckCircle2, Pill, Users, FileOutput, Cpu } from "lucide-react"
 import { isDemoMode, demoGet } from "@/lib/demoStore"
 
 const LANG_OPTIONS = [
@@ -109,7 +109,7 @@ export default function AshaDiagnosis() {
           const isOffline = msg.includes("Failed to fetch") || msg.includes("NetworkError") ||
             msg.includes("net::ERR") || msg.includes("timed out") || msg.includes("Backend is starting")
           if (isOffline) {
-            toast.warning("Backend offline — switching to local AI (AMD NPU)", { duration: 4000 })
+            toast.warning("Backend offline — switching to the AI on this device", { duration: 4000 })
             res = await _runLocalAI(symptoms, vitals, lang, setLocalModel)
           } else {
             throw err

@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useCallback } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion } from "framer-motion"
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import {
@@ -8,7 +8,6 @@ import {
   Sparkles, Volume2, RefreshCw, Phone, PhoneCall,
   AlertTriangle, Heart, ClipboardList, Bell,
 } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -24,7 +23,6 @@ import {
   type Patient, type VoiceFormResult, type ExtractionResponse,
 } from "@/lib/api"
 import { useStore } from "@/store/useStore"
-import { useVoice } from "@/hooks/useVoice"
 import { demoGet, demoSet, isDemoMode, demoAddCallWithRecord } from "@/lib/demoStore"
 
 const DEMO_PATIENTS_KEY = "asha_patients"
@@ -43,8 +41,6 @@ const EMPTY_FORM = {
 
 type FormState = typeof EMPTY_FORM
 
-// Fields that can be auto-filled
-type AutoFilledField = keyof Omit<FormState, "is_pregnant" | "blood_group">
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
@@ -100,7 +96,7 @@ export default function AshaPatients() {
   async function handleCallPatient() {
     if (!callModal?.patient) return
     const patient  = callModal.patient
-    const phone    = (patient as any).phone as string | undefined
+    const phone    = patient.phone as string | undefined
     const ashaName = user?.name ?? "ASHA Worker"
 
     // Normalise phone to E.164
@@ -177,7 +173,7 @@ export default function AshaPatients() {
             { duration: 6000 },
           )
         } else {
-          const errMsg = data.error ?? data.message ?? `HTTP ${resp.status}`
+          const errMsg = data.error ?? data.message ?? "the call could not be placed"
           toast.error(`Call failed: ${errMsg}`, { duration: 6000 })
         }
       } else {
@@ -518,8 +514,8 @@ export default function AshaPatients() {
                   </p>
                   <p className="text-xs text-ink-3 mt-0.5">
                     {p.age}y · {p.gender} · {p.village ?? p.district ?? "—"}
-                    {(p as any).phone && (
-                      <span className="ml-1.5 text-ink-3">· {(p as any).phone}</span>
+                    {p.phone && (
+                      <span className="ml-1.5 text-ink-3">· {p.phone}</span>
                     )}
                   </p>
                 </div>
@@ -533,7 +529,7 @@ export default function AshaPatients() {
                 <button
                   onClick={(e) => {
                     e.stopPropagation()
-                    if (!(p as any).phone) {
+                    if (!p.phone) {
                       toast.error(`${p.name} has no phone number on record. Update their profile first.`)
                       return
                     }
@@ -542,7 +538,7 @@ export default function AshaPatients() {
                   }}
                   title={`Call ${p.name}`}
                   className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all active:scale-95 ${
-                    (p as any).phone
+                    p.phone
                       ? "bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600"
                       : "bg-surface-2 text-ink-3 cursor-not-allowed"
                   }`}
@@ -625,7 +621,7 @@ export default function AshaPatients() {
             {callModal?.patient && (p => p ? (
               <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-2/60 border border-line text-xs text-ink-3">
                 <Phone className="w-3 h-3 text-emerald-600 shrink-0" />
-                <span>Calling <strong className="text-ink">{callModal.patient.name}</strong> at <strong className="text-emerald-700">{(callModal.patient as any).phone}</strong></span>
+                <span>Calling <strong className="text-ink">{callModal.patient.name}</strong> at <strong className="text-emerald-700">{callModal.patient.phone}</strong></span>
               </div>
             ) : null)(callModal?.patient)}
 

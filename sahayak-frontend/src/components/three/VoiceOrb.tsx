@@ -186,15 +186,11 @@ function hasWebGL(): boolean {
 
 export default function VoiceOrb({ className, progressRef, voiceRef }: Props) {
   const mountRef = useRef<HTMLDivElement>(null)
-  const [fallback, setFallback] = useState(false)
+  const [fallback] = useState(() => !hasWebGL())
 
   useEffect(() => {
     const mount = mountRef.current
-    if (!mount) return
-    if (!hasWebGL()) {
-      setFallback(true)
-      return
-    }
+    if (!mount || fallback) return
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" })
@@ -332,7 +328,7 @@ export default function VoiceOrb({ className, progressRef, voiceRef }: Props) {
       renderer.dispose()
       renderer.domElement.remove()
     }
-  }, [progressRef, voiceRef])
+  }, [progressRef, voiceRef, fallback])
 
   return (
     <div ref={mountRef} className={className}>

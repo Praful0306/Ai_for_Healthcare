@@ -2,9 +2,7 @@ import type { LucideIcon } from "lucide-react"
 import { useState, useEffect, useCallback, useRef } from "react"
 import { motion } from "framer-motion"
 import {
-  Watch, Bluetooth, BluetoothOff, Heart, Activity, Footprints,
-  BatteryMedium, Thermometer, Brain, Loader2, Wifi, WifiOff,
-  TrendingUp, AlertTriangle, CheckCircle2, Sparkles, RefreshCw,
+  Watch, Bluetooth, BluetoothOff, Heart, Activity, Footprints, BatteryMedium, Thermometer, Brain, Loader2, Wifi, TrendingUp, AlertTriangle, CheckCircle2, Sparkles,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useSmartWatch, type WatchVitals } from "@/hooks/useSmartWatch"
@@ -166,7 +164,7 @@ export default function WatchSync() {
       setAnalyzing(true)
       try {
         const ollamaOk = await isOllamaAvailable()
-        setAiSource(ollamaOk ? "Ollama (AMD NPU)" : GROQ_KEY ? "Groq Cloud AI" : "Rule Engine")
+        setAiSource(ollamaOk ? "Ollama (on this device)" : GROQ_KEY ? "Groq Cloud AI" : "Rule Engine")
         const raw = await analyzeVitals(watch.vitals, watch.history)
         setAiResult(parseAi(raw))
       } catch { /* ignore */ }
@@ -182,7 +180,7 @@ export default function WatchSync() {
     lastAnalysis.current = Date.now()
     try {
       const ollamaOk = await isOllamaAvailable()
-      setAiSource(ollamaOk ? "Ollama (AMD NPU)" : GROQ_KEY ? "Groq Cloud AI" : "Rule Engine")
+      setAiSource(ollamaOk ? "Ollama (on this device)" : GROQ_KEY ? "Groq Cloud AI" : "Rule Engine")
       const raw = await analyzeVitals(watch.vitals, watch.history)
       setAiResult(parseAi(raw))
       toast.success("AI analysis updated")
@@ -366,7 +364,7 @@ export default function WatchSync() {
                 <div>
                   <h3 className="text-sm font-bold text-ink">AI Health Analysis</h3>
                   <p className="text-[10px] text-ink-3">
-                    {aiSource ? `Powered by ${aiSource}` : "Ollama (AMD NPU) → Groq → Rule Engine"}
+                    {aiSource ? `Powered by ${aiSource}` : "Ollama (on this device) → Groq → Rule Engine"}
                   </p>
                 </div>
               </div>

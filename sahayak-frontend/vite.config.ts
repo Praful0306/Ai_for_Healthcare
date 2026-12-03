@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react"
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "")
-  const omnidimApiKey = env.VITE_OMNIDIM_API_KEY ?? ""
+  const omnidimApiKey = env.OMNIDIM_API_KEY || env.VITE_OMNIDIM_API_KEY || ""
 
   return {
     plugins: [react()],
@@ -13,6 +13,9 @@ export default defineConfig(({ mode }) => {
     optimizeDeps: {
       exclude: ["@huggingface/transformers"],
     },
+    // The two chunks over 500 kB (three.js orb, offline Whisper) are lazy-loaded
+    // and only fetched when they are used, so they do not slow the first page.
+    build: { chunkSizeWarningLimit: 560 },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

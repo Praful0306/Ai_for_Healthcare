@@ -53,7 +53,7 @@ const MODEL_PRIORITY = [
 let _cachedModel: string | null = null
 let _ollamaChecked = false
 let _ollamaAvailable = false
-let _failedModels: Set<string> = new Set()   // models that returned OOM
+const _failedModels: Set<string> = new Set()   // models that returned OOM
 
 /** Returns true if Ollama is running on this machine. Result is cached. */
 export async function isOllamaAvailable(): Promise<boolean> {

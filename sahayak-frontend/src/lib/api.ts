@@ -18,7 +18,7 @@ function getToken(): string | null {
       const token = store?.state?.token ?? store?.token
       if (token === "demo_token") return "demo_token"
     }
-  } catch {}
+  } catch { /* malformed store: fall back to the raw token */ }
   return localStorage.getItem("sahayak_token")
 }
 
@@ -64,7 +64,6 @@ async function request<T>(
 
 const get  = <T>(path: string, signal?: AbortSignal) => request<T>("GET",    path, undefined, signal)
 const post = <T>(path: string, body: unknown, signal?: AbortSignal) => request<T>("POST",   path, body, signal)
-const patch = <T>(path: string, body: unknown) => request<T>("PATCH",  path, body)
 
 async function postForm<T>(path: string, formData: FormData): Promise<T> {
   const token = getToken()
@@ -233,6 +232,7 @@ export interface Patient {
   last_report_date?: string  // ISO date of most-recent report
   total_reports?: number     // count of uploaded reports
   health_score?: number
+  weight_kg?: number
   diagnosis?: string         // last diagnosis / current condition
   created_at?: string
 }
@@ -260,6 +260,8 @@ export interface MedicalReport {
   diagnosis?: string
   risk_level?: string
   created_at?: string
+  health_score?: number
+  is_ai_extracted?: boolean
 }
 
 export const getPatientProfile = async (id: number | string) => {

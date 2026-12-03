@@ -67,14 +67,13 @@ const EMPTY_FORM = {
 
 export default function MaternalHealth() {
   const [mothers,   setMothers]   = useState<Mother[]>(() => demoGet<Mother[]>(STORAGE_KEY, INIT_MOTHERS))
-  const [selected,  setSelected]  = useState<Mother | null>(null)
+  const [selected,  setSelected]  = useState<Mother | null>(() => demoGet<Mother[]>(STORAGE_KEY, INIT_MOTHERS)[0] ?? null)
   const [showModal, setShowModal] = useState(false)
   const [form,      setForm]      = useState(EMPTY_FORM)
   const [errors,    setErrors]    = useState<Record<string, string>>({})
 
   // Auto-select first patient & persist to localStorage whenever list changes
   useEffect(() => {
-    if (!selected && mothers.length > 0) setSelected(mothers[0])
     demoSet(STORAGE_KEY, mothers)
   }, [mothers])
 

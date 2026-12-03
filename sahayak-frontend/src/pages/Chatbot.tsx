@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect, useCallback } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Send, Loader2, Volume2, VolumeX, Bot, User as UserIcon, Mic, Cpu } from "lucide-react"
+import { useState, useRef, useEffect } from "react"
+import { motion } from "framer-motion"
+import { Send, Volume2, Bot, User as UserIcon, Cpu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -275,7 +275,7 @@ export default function Chatbot() {
             msg.includes("net::ERR") || msg.includes("timed out") ||
             msg.includes("Backend is starting") || msg.includes("Demo mode")
           if (isOffline) {
-            toast.warning("Backend offline — switching to local AI (AMD NPU)", { duration: 4000 })
+            toast.warning("Backend offline — switching to the AI on this device", { duration: 4000 })
             const localRes = await ollamaChat([...messages, userMsg], role, lang)
             res = { response: localRes.response }
             currentModel = localRes._model
@@ -319,7 +319,7 @@ export default function Chatbot() {
           <p className="text-xs text-ink-3 flex flex-wrap gap-2 items-center">
             {localModel ? (
               <span className="text-role-600 flex items-center gap-1 bg-role-500/10 px-1.5 py-0.5 rounded">
-                <Cpu className="w-3 h-3" /> AMD NPU · {localModel}
+                <Cpu className="w-3 h-3" /> On this device · {localModel}
               </span>
             ) : (
               <span>Clinical API</span>

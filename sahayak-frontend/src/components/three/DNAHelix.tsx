@@ -7,7 +7,7 @@ function Helix() {
   const ref = useRef<THREE.Points>(null!)
   const count = 300
 
-  const [positions, _colors] = useMemo(() => {
+  const [positions] = useMemo(() => {
     const pos = new Float32Array(count * 3)
     const col = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
@@ -73,10 +73,12 @@ function Particles() {
 
   const positions = useMemo(() => {
     const pos = new Float32Array(count * 3)
+    let seed = 1337
+    const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
     for (let i = 0; i < count; i++) {
-      pos[i * 3]     = (Math.random() - 0.5) * 12
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 12
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 12
+      pos[i * 3]     = (rand() - 0.5) * 12
+      pos[i * 3 + 1] = (rand() - 0.5) * 12
+      pos[i * 3 + 2] = (rand() - 0.5) * 12
     }
     return pos
   }, [])

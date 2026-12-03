@@ -12,7 +12,7 @@
  */
 
 import { useState } from "react"
-import { Phone, PhoneOff, Loader2, CheckCircle, X } from "lucide-react"
+import { Phone, Loader2, CheckCircle, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { motion, AnimatePresence } from "framer-motion"
 

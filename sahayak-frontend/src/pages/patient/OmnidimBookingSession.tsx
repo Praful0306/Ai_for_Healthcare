@@ -20,7 +20,7 @@ import { isDemoMode, demoAppointments } from "@/lib/demoStore"
 /* ── Omnidim widget trigger ──────────────────────────────────────────────────── */
 
 function openOmnidimWidget(): boolean {
-  const w = window as any
+  const w = window as unknown as Record<string, { open?: () => void; show?: () => void; toggle?: () => void } | undefined>
   // Try Omnidim window API (various SDK versions)
   for (const api of [w.omnidimChat, w.OmnidimWidget, w.omnidim, w.OmnidimChat]) {
     if (typeof api?.open === "function") { api.open(); return true }
@@ -250,23 +250,17 @@ export default function OmnidimBookingSession({ onClose, reasonLabel }: Props) {
                 style={{ transform: `scale(${scale})`, opacity: 0.1, animationDelay: `${i * 0.25}s` }} />
             ))}
             <div className="w-24 h-24 rounded-full bg-role-500/20 border-2 border-role-400/50 flex items-center justify-center relative z-10"
-              style={{ boxShadow: "0 0 60px rgba(59,130,246,0.3)" }}>
-              {phase === "checking"
-                ? <Loader2 className="w-10 h-10 text-role-600 animate-spin" />
-                : <Mic className="w-10 h-10 text-role-600" />
-              }
+              style={{ boxShadow: "0 0 60px rgb(var(--role-500) / 0.25)" }}>
+              <Mic className="w-10 h-10 text-role-600" />
             </div>
           </div>
 
           <div className="text-center space-y-1.5">
             <p className="text-lg font-bold text-ink">
-              {phase === "checking" ? "Verifying your booking…" : "AI Agent is Active"}
+              AI agent is active
             </p>
             <p className="text-sm text-ink-3">
-              {phase === "checking"
-                ? "Checking the Doctor Dashboard for your appointment…"
-                : "Complete the conversation in the chat window, then tap 'I'm Done' below."
-              }
+              Complete the conversation in the chat window, then tap &lsquo;I&rsquo;m done&rsquo; below.
             </p>
           </div>
         </div>

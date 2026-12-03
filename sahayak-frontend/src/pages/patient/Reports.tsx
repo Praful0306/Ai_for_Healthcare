@@ -1,9 +1,7 @@
 import { useEffect, useState, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
-  FileText, TrendingUp, TrendingDown, Minus, Download,
-  Activity, Droplets, Thermometer, Heart, Wind, Zap,
-  Brain, Calendar, ChevronRight, Stethoscope, FlaskConical
+  FileText, TrendingUp, TrendingDown, Minus, Download, Activity, Droplets, Thermometer, Heart, Wind, Zap, Brain, Calendar, Stethoscope, FlaskConical,
 } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Button } from "@/components/ui/button"
@@ -175,7 +173,7 @@ export default function PatientReports() {
       .finally(() => setLoading(false))
   }, [user])
 
-  useEffect(() => { fetchReports() }, [fetchReports])
+  useEffect(() => { void Promise.resolve().then(fetchReports) }, [fetchReports])
   useEffect(() => {
     const onFocus = () => fetchReports()
     window.addEventListener("focus", onFocus)
@@ -280,7 +278,7 @@ export default function PatientReports() {
                       variant="outline"
                       className="border-line bg-surface-2 hover:bg-surface-3 text-ink-2 hover:text-ink gap-2 rounded-xl h-9 shrink-0"
                       onClick={() => downloadPatientReportPDF(
-                        { id: user?.id as number, name: user?.full_name ?? user?.name ?? "Patient", risk_level: risk },
+                        { id: Number(user?.id ?? 0), name: user?.full_name ?? user?.name ?? "Patient", age: 0, gender: "", risk_level: risk },
                         [selected], 0
                       )}
                     >

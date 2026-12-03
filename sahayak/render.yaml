@@ -1,87 +1,76 @@
+# Render Blueprint for the Sahayak API (FastAPI).
+# Matches the live service https://sahayak-clinic.onrender.com.
+# Every "sync: false" key is a secret: Render asks for its value when the
+# Blueprint is created; it is never stored in git. See DEPLOYMENT.md.
 services:
   - type: web
-    name: sahayak-api
-    env: python
+    name: sahayak-clinic
+    runtime: python
     region: singapore
     plan: free
-    buildCommand: >
-      pip install uv &&
-      uv venv &&
-      uv pip install -r requirements.txt &&
-      uv run python data/ingest_guidelines.py
-    startCommand: uv run uvicorn main:app --host 0.0.0.0 --port $PORT
+    rootDir: sahayak
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
     envVars:
-      - key: FRONTEND_URL
-        value: https://dream-alpha-for-amd.vercel.app
+      # ── Core ────────────────────────────────────────────────────────────────
+      - key: DATABASE_URL            # Neon pooled connection string
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: FRONTEND_URL            # comma-separated list is allowed
+        value: https://sahayak-clinic.vercel.app
+      - key: BACKEND_PUBLIC_URL
+        value: https://sahayak-clinic.onrender.com
+      # ── LLMs / speech ───────────────────────────────────────────────────────
       - key: GROQ_API_KEY_1
         sync: false
       - key: GROQ_API_KEY_2
         sync: false
-      - key: GROQ_DIAGNOSE_KEY_1
-        sync: false
-      - key: GROQ_DIAGNOSE_KEY_2
-        sync: false
-      - key: GEMINI_API_KEY_1
-        sync: false
-      - key: GEMINI_API_KEY_2
-        sync: false
-      - key: GEMINI_API_KEY_3
-        sync: false
-      - key: GEMINI_API_KEY_4
-        sync: false
-      - key: GEMINI_API_KEY_5
-        sync: false
-      - key: LLAMA_AWS_ACCESS_KEY
-        sync: false
-      - key: LLAMA_AWS_SECRET_KEY
-        sync: false
-      - key: MIXTRAL_AWS_ACCESS_KEY
-        sync: false
-      - key: MIXTRAL_AWS_SECRET_KEY
-        sync: false
-      - key: OPENAI_API_KEY
-        sync: false
-      - key: EMBEDDING_MODEL
-        value: all-MiniLM-L6-v2
-      - key: DATABASE_URL
-        value: sqlite:///./patients.db
-      - key: JWT_SECRET_KEY
-        sync: false
-      - key: OMNIDIM_SECRET_KEY
-        sync: false
-      - key: OMNIDIM_API_KEY
-        sync: false
-      - key: OMNIDIM_ASHA_AGENT_ID
-        sync: false
-      - key: OMNIDIM_PHONE_NUMBER
-        sync: false
-      - key: SUPABASE_URL
-        value: https://cyjkgrlfxqsrodqbgcps.supabase.co
-      - key: SUPABASE_KEY
-        sync: false
-      - key: SARVAM_API_KEY
+      - key: GROQ_LLM_MODEL
+        value: openai/gpt-oss-20b
+      - key: OPENAI_API_KEY          # a Groq key, used for Whisper
         sync: false
       - key: OPENAI_BASE_URL
         value: https://api.groq.com/openai/v1
       - key: WHISPER_MODEL
         value: whisper-large-v3
-      - key: GROQ_LLM_MODEL
-        value: openai/gpt-oss-20b
-      - key: LLAMA_MODEL_ID
-        value: us.meta.llama3-1-70b-instruct-v1:0
-      - key: LLAMA_AWS_REGION
-        value: us-east-1
-      - key: MIXTRAL_MODEL_ID
-        value: mistral.mixtral-8x7b-instruct-v0:1
-      - key: MIXTRAL_AWS_REGION
-        value: us-east-1
-      - key: OMNIDIM_APPT_AGENT_ID
-        value: "149053"
+      - key: GEMINI_API_KEY_1
+        sync: false
+      - key: GEMINI_API_KEY_2
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: EMBEDDING_MODEL
+        value: all-MiniLM-L6-v2
+      # ── Report storage (Neon object storage, S3-compatible) ─────────────────
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_ENDPOINT_URL_S3
+        sync: false
+      - key: AWS_REGION
+        sync: false
+      - key: NEON_REPORTS_BUCKET
+        sync: false
+      # ── Omnidim voice agents ────────────────────────────────────────────────
+      - key: OMNIDIM_API_KEY
+        sync: false
+      - key: OMNIDIM_SECRET_KEY
+        sync: false
       - key: OMNIDIM_ASHA_AGENT_ID
         value: "149113"
-      - key: TWILIO_ACCOUNT_SID
+      - key: OMNIDIM_APPT_AGENT_ID
+        value: "149053"
+      - key: OMNIDIM_PHONE_NUMBER
         sync: false
-      - key: TWILIO_AUTH_TOKEN
+      - key: ASHA_FALLBACK_PHONE     # optional: +91XXXXXXXXXX used when no ASHA phone is found
         sync: false
-      - key: TWILIO_PHONE_NUMBER
+      # ── Optional integrations ───────────────────────────────────────────────
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: MAKE_WEBHOOK_URL
         sync: false

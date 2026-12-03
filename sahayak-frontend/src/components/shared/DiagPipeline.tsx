@@ -27,15 +27,14 @@ function stepIndex(step: PipelineStep) {
 
 export function DiagPipeline({ currentStep, className }: DiagPipelineProps) {
   const current = stepIndex(currentStep)
-  const [showSlow, setShowSlow] = useState(false)
+  // Remember which step went slow; the hint only shows while that step is still running.
+  const [slowStep, setSlowStep] = useState<string | null>(null)
+  const showSlow = currentStep === "analyze" && slowStep === currentStep
 
   useEffect(() => {
-    if (currentStep === "analyze") {
-      setShowSlow(false)
-      const t = setTimeout(() => setShowSlow(true), 8_000)
-      return () => clearTimeout(t)
-    }
-    setShowSlow(false)
+    if (currentStep !== "analyze") return
+    const t = setTimeout(() => setSlowStep(currentStep), 8_000)
+    return () => clearTimeout(t)
   }, [currentStep])
 
   return (

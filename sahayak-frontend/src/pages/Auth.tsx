@@ -8,7 +8,6 @@ import { toast } from "sonner"
 import {
   Stethoscope, HeartHandshake, UserRound, ArrowLeft, ArrowRight, Loader2, Eye, EyeOff, Zap, Mail, Check, ShieldCheck, WifiOff, Languages,
 } from "lucide-react"
-import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 import { storeSession } from "@/lib/auth"
 import { emailLogin, registerUser } from "@/lib/api"
@@ -131,6 +130,10 @@ export default function Auth() {
   // ── Email register (simple — any @gmail.com works) ──────────────────────
   async function handleRegister(data: RegisterForm) {
     if (!role) return
+    if (role === "asha" && (data.phone ?? "").replace(/\D/g, "").length < 10) {
+      toast.error("Enter your 10-digit mobile. Patients who ask for you are transferred to it.")
+      return
+    }
     setLoading(true)
     try {
       // Call backend register
@@ -146,7 +149,7 @@ export default function Auth() {
       const displayName = res.full_name ?? res.name ?? data.name
       storeSession(res.access_token, res.role, { name: displayName, id: res.user_id })
       setAuth(
-        { id: res.user_id, name: displayName, email: data.email, role: res.role as Role, patient_id: res.patient_id ?? null },
+        { id: res.user_id, name: displayName, email: data.email, role: res.role as Role, patient_id: res.patient_id ?? null, phone: res.phone ?? (data.phone || null) },
         res.access_token
       )
       toast.success(`Account created! Welcome, ${displayName}!`)
@@ -171,7 +174,9 @@ export default function Auth() {
     localStorage.removeItem("sahayak_role")
     localStorage.removeItem("sahayak_user")
     sessionStorage.removeItem("sahayak_patient_id")
-    setAuth({ id: 999, name: demoNames[role] ?? "Demo User", role, isDemo: true }, "demo_token")
+    const typed = (loginForm.getValues("phone") || regForm.getValues("phone") || "").replace(/\D/g, "")
+    const phone = role === "asha" && typed.length >= 10 ? `+91${typed.slice(-10)}` : null
+    setAuth({ id: 999, name: demoNames[role] ?? "Demo User", role, isDemo: true, phone }, "demo_token")
     navigate("/" + role)
   }
 
@@ -310,7 +315,7 @@ export default function Auth() {
                         {regForm.formState.errors.name && <p className="mt-1.5 text-[12.5px] font-medium text-red-600">{regForm.formState.errors.name.message}</p>}
                       </div>
                       <div>
-                        <label htmlFor="phone" className={label}>Mobile number <span className="font-normal text-ink-4">(optional)</span></label>
+                        <label htmlFor="phone" className={label}>Mobile number {role === "asha" ? <span className="font-normal text-ink-4">(patients are transferred here)</span> : <span className="font-normal text-ink-4">(optional)</span>}</label>
                         <div className="flex gap-2">
                           <span className="flex h-12 items-center rounded-xl border border-line-strong bg-surface-2 px-3 text-[14px] font-medium text-ink-2">+91</span>
                           <input id="phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="9876543210" maxLength={10} className={field} {...regForm.register("phone")} />

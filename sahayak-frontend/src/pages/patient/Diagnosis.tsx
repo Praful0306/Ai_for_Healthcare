@@ -52,7 +52,7 @@ export default function PatientDiagnosis() {
       setLocalModel(null)
 
       if (isDemoMode()) {
-        // Demo mode: Ollama (AMD NPU) → rule-based fallback
+        // Demo mode: Ollama (on this device) → rule-based fallback
         res = await _runLocalAI(symptoms, "", lang, setLocalModel)
       } else {
         try {
@@ -63,7 +63,7 @@ export default function PatientDiagnosis() {
             lang,
           })
         } catch (err) {
-          // Backend offline / Render sleeping → Ollama (AMD NPU) → rule-based
+          // Backend offline / Render sleeping → Ollama (on this device) → rule-based
           const msg = err instanceof Error ? err.message : ""
           const isOffline = msg.includes("Failed to fetch") || msg.includes("NetworkError") ||
             msg.includes("net::ERR") || msg.includes("timed out") ||
@@ -304,7 +304,7 @@ export default function PatientDiagnosis() {
   )
 }
 
-// ── Shared local-AI helper: Ollama (AMD NPU) → rule-based fallback ────────────
+// ── Shared local-AI helper: Ollama (on this device) → rule-based fallback ────────────
 
 async function _runLocalAI(
   symptoms: string,

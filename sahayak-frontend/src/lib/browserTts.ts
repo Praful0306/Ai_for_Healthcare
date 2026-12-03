@@ -109,7 +109,7 @@ export function speakText(
         const store = JSON.parse(raw)
         return (store?.state?.token ?? store?.token) === "demo_token"
       }
-    } catch {}
+    } catch { /* not a demo session */ }
     return false
   })()
 

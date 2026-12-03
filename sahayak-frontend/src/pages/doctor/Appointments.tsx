@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback } from "react"
 import { motion } from "framer-motion"
 import {
-  Calendar, Clock, User, Plus, Loader2, RefreshCw,
-  CheckCircle2, AlertCircle, Shield, X, Save,
+  Calendar, Clock, User, Plus, Loader2, RefreshCw, Shield, X, Save,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -69,7 +68,7 @@ function AddModal({ doctorId, onClose, onSaved }: AddModalProps) {
                 : date === data.tomorrow_date ? data.tomorrow_slots
                 : data.recommended_slots
         setSlots(s)
-        if (s.length && !slot) setSlot(s[0])
+        if (s.length) setSlot(prev => prev || s[0])
       })
       .catch(() => setSlots([]))
       .finally(() => setLoadingSlots(false))
@@ -268,7 +267,7 @@ function ApptRow({ a, i }: { a: AppointmentItem; i: number }) {
 /* ── Main ─────────────────────────────────────────────────────────────────── */
 export default function Appointments() {
   const { user } = useStore()
-  const doctorId = (user as any)?.id as number | undefined
+  const doctorId = user?.id as number | undefined
 
   const [appts,    setAppts]   = useState<AppointmentItem[]>([])
   const [loading,  setLoading] = useState(true)
@@ -303,7 +302,7 @@ export default function Appointments() {
   }, [doctorId])
 
   useEffect(() => {
-    fetchAppts()
+    void Promise.resolve().then(fetchAppts)
     // In demo mode, subscribe to cross-store sync so patient bookings appear instantly
     const unsub = isDemoMode() ? onSync(fetchAppts) : undefined
     return () => unsub?.()

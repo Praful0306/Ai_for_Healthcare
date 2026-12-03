@@ -8,8 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import {
-  AreaChart, Area, BarChart, Bar, RadialBarChart, RadialBar,
-  XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine, Cell, Legend
+  AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine, Cell,
 } from "recharts"
 import { getReports, type MedicalReport } from "@/lib/api"
 import { useStore } from "@/store/useStore"
@@ -77,8 +76,7 @@ export default function Vitals() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (!user?.id) { setReports(MOCK); setLoading(false); return }
-    getReports(user.id)
+    Promise.resolve(user?.id ? getReports(user.id) : [])
       .then((r) => setReports(r.length > 0 ? r : MOCK))
       .catch(() => setReports(MOCK))
       .finally(() => setLoading(false))
@@ -99,13 +97,6 @@ export default function Vitals() {
 
   // Latest values for summary cards
   const latest = reports[0]
-
-  // Gauge data for radial chart
-  const gaugeItems: { name: string; value: number; fill: string; max: number }[] = [
-    { name: "Heart Rate", value: latest?.heart_rate ?? 0,   fill: "#DC2626", max: 160 },
-    { name: "SpO₂",       value: latest?.spo2 ?? 0,         fill: "#16A34A", max: 100 },
-    { name: "Hemoglobin", value: (latest?.hemoglobin ?? 0) * 10, fill: "#F05A26", max: 170 },
-  ]
 
   // Vital summary cards
   const summaryCards = (Object.entries(RANGES) as [VitalKey, typeof RANGES[VitalKey]][]).map(([key, cfg]) => {

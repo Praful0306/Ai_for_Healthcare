@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from "react"
-import { motion, type Variants } from "framer-motion"
+import { motion } from "framer-motion"
+import { rise } from "@/lib/variants"
 import { ArrowUpRight, type LucideIcon } from "lucide-react"
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/motion"
 import { cn } from "@/lib/utils"
@@ -7,12 +8,6 @@ import { cn } from "@/lib/utils"
 /* Shared dashboard building blocks. Colour rule (60/30/10):
    white cards on porcelain, the role colour for the one thing that matters most,
    red/amber only when something is actually at risk. */
-
-export const rise: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const } },
-}
-export const riseGroup: Variants = { hidden: {}, visible: { transition: { staggerChildren: 0.07, delayChildren: 0.04 } } }
 
 /** Counts up once, on mount, with an expo ease. */
 export function CountUp({ to, suffix = "", className }: { to: number; suffix?: string; className?: string }) {

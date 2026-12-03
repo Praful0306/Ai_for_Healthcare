@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import {
@@ -19,7 +19,8 @@ import { formatDate } from "@/lib/utils"
 import { isDemoMode, demoGet, demoCallLogs, onSync } from "@/lib/demoStore"
 import { triggerAlert, sendSMS } from "@/lib/makecom"
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts"
-import { PageHero, StatCard, ActionTile, CountUp, riseGroup, rise } from "@/components/dashboard/kit"
+import { PageHero, StatCard, ActionTile, CountUp } from "@/components/dashboard/kit"
+import { riseGroup, rise } from "@/lib/variants"
 import { CHART_COLORS, CHART_TOOLTIP } from "@/lib/theme"
 
 // ─── Constants ───────────────────────────────────────────────────────────────
@@ -43,7 +44,7 @@ function useOmnidimAshaWidget() {
 }
 
 function openOmnidimWidget() {
-  const w = window as Record<string, unknown>
+  const w = window as unknown as Record<string, unknown>
   for (const key of ["omnidimChat", "OmnidimWidget", "omnidim", "OmnidimChat"]) {
     const api = w[key] as { open?: () => void; show?: () => void } | undefined
     if (typeof api?.open  === "function") { api.open();  return true }
@@ -149,10 +150,14 @@ function ImpactRing({ score, max = 1000 }: { score: number; max?: number }) {
 export default function AshaDashboard() {
   const navigate             = useNavigate()
   const { user }             = useStore()
-  const [patients, setPatients] = useState<Patient[]>([])
-  const [stats,    setStats]    = useState<Record<string, unknown> | null>(null)
-  const [impact,   setImpact]   = useState<{ impact_score: number; badges: string[]; summary: string } | null>(null)
-  const [loading,  setLoading]  = useState(true)
+  const [patients, setPatients] = useState<Patient[]>(() => {
+    if (!isDemoMode()) return []
+    const demo = demoGet<Patient[]>("asha_patients", [])
+    return demo.length > 0 ? demo : MOCK_PATIENTS
+  })
+  const [stats,    setStats]    = useState<Record<string, unknown> | null>(() => (isDemoMode() ? (MOCK_STATS as Record<string, unknown>) : null))
+  const [impact,   setImpact]   = useState<{ impact_score: number; badges: string[]; summary: string } | null>(() => (isDemoMode() ? MOCK_IMPACT : null))
+  const [loading,  setLoading]  = useState(() => !isDemoMode())
   const [callLogs, setCallLogs] = useState<AshaCallLog[]>([])
   const [alerting, setAlerting] = useState<Record<number, boolean>>({})
   const [toast,    setToast]    = useState<string | null>(null)
@@ -162,14 +167,7 @@ export default function AshaDashboard() {
 
   useEffect(() => {
     // ── Demo mode: use registered patients from localStorage ─────────
-    if (isDemoMode()) {
-      const demoPatients = demoGet<Patient[]>("asha_patients", [])
-      setPatients(demoPatients.length > 0 ? demoPatients : MOCK_PATIENTS)
-      setStats(MOCK_STATS as Record<string, unknown>)
-      setImpact(MOCK_IMPACT)
-      setLoading(false)
-      return
-    }
+    if (isDemoMode()) return   // demo data is loaded by the lazy initial state above
 
     // ── Real backend ─────────────────────────────────────────────────
     const uid = user?.id?.toString() ?? ""

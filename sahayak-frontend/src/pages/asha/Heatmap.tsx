@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
-import { Map, TrendingUp, AlertTriangle } from "lucide-react"
+import { Map } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { useStore } from "@/store/useStore"
@@ -76,7 +76,7 @@ const SAMPLE_HEATMAP: HeatmapEntry[] = [
 export default function Heatmap() {
   const { user }  = useStore()
   const [data, setData]       = useState<HeatmapEntry[]>([])
-  const [loading, setLoading] = useState(true)
+  const [, setLoading] = useState(true)
 
   useEffect(() => {
     getAnalyticsStats(user?.id?.toString() ?? "")

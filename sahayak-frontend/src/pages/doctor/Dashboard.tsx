@@ -16,7 +16,8 @@ import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
 } from "recharts"
-import { PageHero, StatCard, Panel, rise, riseGroup } from "@/components/dashboard/kit"
+import { PageHero, StatCard, Panel } from "@/components/dashboard/kit"
+import { rise, riseGroup } from "@/lib/variants"
 import { CHART_TOOLTIP, CHART_AXIS, CHART_GRID, PALETTE } from "@/lib/theme"
 
 /* Risk uses the same four colours everywhere in the app (traffic-light order). */
@@ -152,7 +153,7 @@ export default function DoctorDashboard() {
   }, [doctorId])
 
   useEffect(() => {
-    fetchData()
+    void Promise.resolve().then(fetchData)
     const onFocus = () => fetchData()
     window.addEventListener("focus", onFocus)
     const interval = setInterval(fetchData, 30_000)

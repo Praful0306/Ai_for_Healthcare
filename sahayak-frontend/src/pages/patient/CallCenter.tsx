@@ -252,8 +252,8 @@ function DoctorCard({ onStartSession }: DoctorCardProps) {
 /* ── Main page ────────────────────────────────────────────────────────────── */
 export default function CallCenter() {
   const { user } = useStore()
-  const patientName  = (user as any)?.full_name || (user as any)?.name  || ""
-  const patientPhone = (user as any)?.phone || ""
+  const patientName  = user?.full_name || user?.name  || ""
+  const patientPhone = user?.phone || ""
 
   const [session, setSession] = useState<{ reason: string; reasonLabel: string } | null>(null)
 

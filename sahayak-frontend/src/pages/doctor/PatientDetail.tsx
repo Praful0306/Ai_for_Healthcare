@@ -2,8 +2,7 @@ import { useEffect, useState, useCallback } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import {
-  ArrowLeft, User, Activity, FileText, Download, Eye, Bell, Send,
-  X, CheckCircle, AlertTriangle, Phone,
+  ArrowLeft, Activity, FileText, Download, Eye, Bell, Send, X, CheckCircle, AlertTriangle,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -367,7 +366,7 @@ export default function PatientDetail() {
                     <Radar dataKey="value" stroke="#4166E3" fill="#4166E3" fillOpacity={0.2} strokeWidth={2} dot={{ fill: "#4166E3", r: 3 }} />
                     <Tooltip
                       contentStyle={{ background: "#FFFFFF", border: "1px solid #E1E7E5", borderRadius: 8, fontSize: 12 }}
-                      formatter={(v: number) => [`${v}`, "Score"]}
+                      formatter={(v) => [`${v}`, "Score"]}
                     />
                   </RadarChart>
                 </ResponsiveContainer>

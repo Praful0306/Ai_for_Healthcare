@@ -12,14 +12,11 @@ export function Hero({ onDemo }: { onDemo: () => void }) {
   const navigate = useNavigate()
   const root = useRef<HTMLElement>(null)
   const progressRef = useRef(0)
-  const [typed, setTyped] = useState("")
+  const [typed, setTyped] = useState(() => (prefersReducedMotion() ? TRANSCRIPT : ""))
 
   // transcript chip types itself, then loops
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      setTyped(TRANSCRIPT)
-      return
-    }
+    if (prefersReducedMotion()) return
     let i = 0
     let timer: ReturnType<typeof setTimeout>
     const step = () => {

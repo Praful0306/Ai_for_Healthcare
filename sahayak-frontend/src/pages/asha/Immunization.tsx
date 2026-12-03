@@ -5,13 +5,11 @@ import {
   Plus, X, User, Calendar, MapPin, RefreshCw,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Progress } from "@/components/ui/progress"
 import { toast } from "sonner"
-import { formatDate } from "@/lib/utils"
 import { demoGet, demoSet, syncVaxToReminders, onSync } from "@/lib/demoStore"
 
 const STORAGE_KEY = "immunization_children"

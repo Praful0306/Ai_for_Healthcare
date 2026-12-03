@@ -10,8 +10,7 @@
 import { useState, useEffect, useRef, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
-  Mic, MicOff, X, CheckCircle2, Download, Loader2,
-  ArrowLeft, PhoneCall, Calendar, Clock, User, Shield,
+  Mic, MicOff, CheckCircle2, Download, Loader2, ArrowLeft, PhoneCall, Calendar, Clock, User, Shield,
 } from "lucide-react"
 import { useStore } from "@/store/useStore"
 import { getMe, getLinkedDoctor, getNextSlots } from "@/lib/api"
@@ -353,7 +352,8 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
 
   /* ── Start voice recognition — uses langRef so language is always current ── */
   const startRec = useCallback(() => {
-    const SR = (window as any).SpeechRecognition ?? (window as any).webkitSpeechRecognition
+    const w = window as unknown as { SpeechRecognition?: new () => SpeechRecognition; webkitSpeechRecognition?: new () => SpeechRecognition }
+    const SR = w.SpeechRecognition ?? w.webkitSpeechRecognition
     if (!SR) return  // silently fall back to text input
 
     // Stop any ongoing speech/audio FIRST — prevents echo
@@ -384,7 +384,7 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
       })
     }
     rec.onerror = (e) => {
-      const err = (e as any).error
+      const err: string = (e as SpeechRecognitionErrorEvent).error
       setListening(false)
       setInterim("")
       if (err === "not-allowed" || err === "permission-denied") {
@@ -416,18 +416,18 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
     if (isDemoMode()) {
       const tok = makeToken()
       demoAppointments.add({
-        patient_name:   ans.name  || (user as any)?.full_name || "Patient",
+        patient_name:   ans.name  || user?.full_name || "Patient",
         reason:         reasonLabel,
         preferred_time: `${curDate} ${slot}`,
-        phone:          ans.phone || (user as any)?.phone || "",
+        phone:          ans.phone || user?.phone || "",
         status:         "pending",
         booked_by:      "patient",
       })
       const r: BookingResult = {
         token:      tok,
-        name:       ans.name  || (user as any)?.full_name || "Patient",
+        name:       ans.name  || user?.full_name || "Patient",
         age:        ans.age,
-        phone:      ans.phone || (user as any)?.phone || "",
+        phone:      ans.phone || user?.phone || "",
         date:       curDate,
         slot,
         reason:     reasonLabel,
@@ -454,8 +454,8 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
         body: JSON.stringify({
           doctor_id:     curDocId,
           patient_id:    curPid,
-          patient_name:  ans.name || (user as any)?.full_name || "Patient",
-          patient_phone: ans.phone || (user as any)?.phone || "",
+          patient_name:  ans.name || user?.full_name || "Patient",
+          patient_phone: ans.phone || user?.phone || "",
           date:          curDate,
           time_slot:     slot,
           reason,
@@ -477,9 +477,9 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
       const tok = makeToken()
       const r: BookingResult = {
         token:      tok,
-        name:       ans.name  || (user as any)?.full_name || "Patient",
+        name:       ans.name  || user?.full_name || "Patient",
         age:        ans.age,
-        phone:      ans.phone || (user as any)?.phone || "",
+        phone:      ans.phone || user?.phone || "",
         date:       curDate,
         slot,
         reason:     reasonLabel,
@@ -501,19 +501,19 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
         // Fallback: save to local store (demoAppointments)
         const tok = makeToken()
         demoAppointments.add({
-          patient_name:   ans.name  || (user as any)?.full_name || "Patient",
+          patient_name:   ans.name  || user?.full_name || "Patient",
           reason:         reasonLabel,
           preferred_time: `${curDate} ${slot}`,
-          phone:          ans.phone || (user as any)?.phone || "",
+          phone:          ans.phone || user?.phone || "",
           status:         "pending",
           booked_by:      "patient",
-          doctor_id:      curDocId,
+          doctor_id:      curDocId ?? undefined,
         })
         const r: BookingResult = {
           token:      tok,
-          name:       ans.name  || (user as any)?.full_name || "Patient",
+          name:       ans.name  || user?.full_name || "Patient",
           age:        ans.age,
-          phone:      ans.phone || (user as any)?.phone || "",
+          phone:      ans.phone || user?.phone || "",
           date:       curDate,
           slot,
           reason:     reasonLabel,
@@ -533,7 +533,6 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
       lastSpokenRef.current = ""   // reset guard so time question re-asks
       setStep("time")
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reason, reasonLabel, user, addMsg])  // all booking values come from refs — no stale closures
 
   /* ── Process user's answer ── */
@@ -618,7 +617,7 @@ export default function VoiceBookingSession({ onClose, reason, reasonLabel }: Pr
       }
 
       try {
-        let pid: number | null = (user as any)?.patient_id ?? null
+        let pid: number | null = user?.patient_id ?? null
 
         if (!pid) {
           const me = await getMe()

@@ -2,9 +2,7 @@ import type { LucideIcon } from "lucide-react"
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import {
-  User, Phone, MapPin, Droplets, Weight, Heart,
-  Calendar, Edit3, Save, X, CheckCircle2, Loader2,
-  Baby, FileText, Shield, Camera, ChevronRight,
+  User, MapPin, Heart, Edit3, Save, X, Loader2, Baby, Shield,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"

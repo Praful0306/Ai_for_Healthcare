@@ -18,7 +18,8 @@ import {
 } from "@/lib/api"
 import { isDemoMode, demoGet, demoAppointments, demoHealthRecords, onSync, type DemoHealthRecord } from "@/lib/demoStore"
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts"
-import { PageHero, ActionTile, Panel, CountUp, rise, riseGroup } from "@/components/dashboard/kit"
+import { PageHero, ActionTile, Panel, CountUp } from "@/components/dashboard/kit"
+import { rise, riseGroup } from "@/lib/variants"
 import { CHART_COLORS, CHART_TOOLTIP, CHART_AXIS, CHART_GRID, PALETTE } from "@/lib/theme"
 import { formatDate } from "@/lib/utils"
 import VoiceBookingSession from "./VoiceBookingSession"
@@ -184,7 +185,7 @@ export default function PatientDashboard() {
       setAppts(demoAppts)
 
       // Load seeded demo reports so vitals / charts / health score render
-      const demoReports: MedicalReport[] = demoGet<any[]>("patient_reports", []).map((r: any) => ({
+      const demoReports: MedicalReport[] = demoGet<MedicalReport[]>("patient_reports", []).map((r) => ({
         id: r.id,
         created_at:   r.created_at,
         risk_level:   r.risk_level,
@@ -197,7 +198,7 @@ export default function PatientDashboard() {
         health_score: r.health_score,
       } as MedicalReport))
       setReports(demoReports)
-      setProfile({ health_score: demoReports[0]?.health_score ?? 72, risk_level: demoReports[0]?.risk_level ?? "MEDIUM" } as any)
+      setProfile({ health_score: demoReports[0]?.health_score ?? 72, risk_level: demoReports[0]?.risk_level ?? "MEDIUM" } as Patient)
       setAshaContact(null)
       setLoading(false)
       return
@@ -219,7 +220,7 @@ export default function PatientDashboard() {
     }).finally(() => setLoading(false))
   }, [user])
 
-  useEffect(() => { fetchAll() }, [fetchAll])
+  useEffect(() => { void Promise.resolve().then(fetchAll) }, [fetchAll])
 
   // Demo mode: load health records and subscribe to live updates
   useEffect(() => {
