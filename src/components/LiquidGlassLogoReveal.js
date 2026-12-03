@@ -401,9 +401,9 @@ export async function mountLiquidGlassLogoReveal(container) {
     for (const [k, v] of Object.entries(vals)) {
       if (k !== "uCenter" && U[k]) gl.uniform1f(U[k], v);
     }
-    gl.uniform3f(U.uBg, 0.035, 0.035, 0.051);        // #09090d
-    gl.uniform3f(U.uPlateCol, 0.055, 0.055, 0.078);  // #0e0e14
-    gl.uniform3f(U.uLogoCol, 0.176, 0.831, 0.749);   // #2dd4bf Sage-Teal
+    gl.uniform3f(U.uBg, 0.961, 0.965, 0.973);        // #f5f6f8 Light Porcelain
+    gl.uniform3f(U.uPlateCol, 1.0, 1.0, 1.0);        // #ffffff White Plate
+    gl.uniform3f(U.uLogoCol, 0.059, 0.463, 0.431);   // #0f766e Clinical Teal
 
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (T < 3.4) raf = requestAnimationFrame(frame);

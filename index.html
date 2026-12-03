@@ -19,11 +19,11 @@
     }
 
     :root {
-      --bg: #09090d;
-      --head: #060609;
-      --text: #f5f2eb;
-      --muted: #a19eb0;
-      --body: #dcd8e2;
+      --bg: #f5f6f8;
+      --head: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --body: #334155;
     }
 
     * {
@@ -35,7 +35,7 @@
 
     html {
       scrollbar-width: thin;
-      scrollbar-color: #22d3ee #060b14;
+      scrollbar-color: #0f766e #f5f6f8;
     }
 
     ::-webkit-scrollbar {
@@ -44,16 +44,16 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: #04080f;
+      background: #e2e8f0;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #22d3ee, #10b981, #f59e0b, #fb7185);
+      background: linear-gradient(180deg, #0f766e, #4338ca, #be123c);
       border-radius: 999px;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: #eef6ff;
+      background: #0f172a;
     }
 
     ul {
@@ -99,11 +99,11 @@
 
     .text-outline {
       color: transparent;
-      -webkit-text-stroke: 1px #f5f2eb;
+      -webkit-text-stroke: 1px #0f172a;
     }
     @media (min-width: 1024px) {
       .text-outline {
-        -webkit-text-stroke: 2px #f5f2eb;
+        -webkit-text-stroke: 2px #0f172a;
       }
     }
 
@@ -111,7 +111,7 @@
       font-family: "Oswald Variable", sans-serif;
       font-weight: 600;
       line-height: 1em;
-      color: #f5f2eb;
+      color: #0f172a;
       margin-bottom: 1rem;
       font-size: 50px;
     }
@@ -128,7 +128,7 @@
     @media (min-width: 1024px) { .subtitle { font-size: 1.12rem; } }
     .subtitle strong {
       font-weight: 600;
-      color: #f5f2eb;
+      color: #0f172a;
     }
 
     /* Fixed Header */
@@ -138,10 +138,10 @@
       left: 0;
       width: 100%;
       z-index: 40;
-      background: rgba(9, 9, 13, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(245, 242, 235, 0.1);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
       padding: 0.7rem 0;
       opacity: 0;
       transform: translateY(0);
@@ -186,14 +186,14 @@
       border-radius: 999px;
       overflow: hidden;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(245, 242, 235, 0.14) 0%, rgba(18, 17, 26, 0.65) 60%, rgba(245, 242, 235, 0.1) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.72) 60%, rgba(255, 255, 255, 0.82) 100%);
       backdrop-filter: blur(24px) saturate(1.8);
       -webkit-backdrop-filter: blur(24px) saturate(1.8);
       box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.45),
-        inset 0 1px 1px rgba(255, 255, 255, 0.38),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.15),
-        0 0 0 1px rgba(245, 242, 235, 0.14);
+        0 10px 28px rgba(15, 23, 42, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.65),
+        0 0 0 1px rgba(15, 23, 42, 0.08);
     }
 
     .lg-tab-spec {
@@ -231,7 +231,7 @@
       justify-content: center;
       gap: 5px;
       height: 100%;
-      color: #a19eb0;
+      color: #334155;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.03em;
@@ -239,7 +239,7 @@
     }
 
     .lg-tab-item-active {
-      color: #2dd4bf;
+      color: #0f766e;
     }
 
     .lg-tab-lens {
@@ -345,8 +345,8 @@
       width: 0.45em;
       height: 0.45em;
       border-radius: 50%;
-      background: #22d3ee;
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
+      background: #0f766e;
+      box-shadow: 0 0 10px rgba(15, 118, 110, 0.35);
       flex: none;
       margin: 0 0.15em;
     }
@@ -439,12 +439,12 @@
       gap: 0.75rem;
       align-items: center;
       justify-content: center;
-      font-family: "Montserrat Variable", sans-serif;
-      font-weight: 200;
+      font-family: "Plus Jakarta Sans Variable", sans-serif;
+      font-weight: 300;
       font-size: 20px;
       letter-spacing: 4px;
-      color: #f5f2eb;
-      background: #09090d;
+      color: #0f172a;
+      background: #f5f6f8;
     }
 
     #loader-glass-logo {
@@ -469,9 +469,9 @@
       width: 28px;
       aspect-ratio: 1;
       border-radius: 50%;
-      border: 1.5px solid rgba(45, 212, 191, 0.88);
-      background: rgba(45, 212, 191, 0.08);
-      box-shadow: 0 0 16px rgba(45, 212, 191, 0.32), inset 0 0 8px rgba(245, 194, 140, 0.16);
+      border: 1.5px solid rgba(15, 118, 110, 0.85);
+      background: rgba(15, 118, 110, 0.08);
+      box-shadow: 0 0 14px rgba(15, 118, 110, 0.22);
       z-index: 100;
       pointer-events: none;
       transform: translate(-50%, -50%);
@@ -488,14 +488,13 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: #f5c28c;
+      background: #be123c;
       transform: translate(-50%, -50%);
-      box-shadow: 0 0 8px rgba(245, 194, 140, 0.9);
     }
     #cursor.is-hover {
-      border-color: rgba(245, 194, 140, 0.95);
-      background: rgba(245, 194, 140, 0.1);
-      box-shadow: 0 0 22px rgba(245, 194, 140, 0.35);
+      border-color: rgba(190, 18, 60, 0.9);
+      background: rgba(190, 18, 60, 0.08);
+      box-shadow: 0 0 18px rgba(190, 18, 60, 0.24);
     }
     @media (min-width: 1024px) {
       #cursor {
@@ -561,7 +560,7 @@
       gap: 1rem 2rem;
       margin-top: 1.75rem;
       padding-top: 1.25rem;
-      border-top: 1px solid rgba(56, 189, 248, 0.25);
+      border-top: 1px solid rgba(15, 23, 42, 0.14);
       max-width: 920px;
       opacity: 0;
     }
@@ -576,12 +575,12 @@
       font-size: 0.95rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #67e8f9;
+      color: #0f766e;
       margin-bottom: 0.25rem;
     }
-    .hero-detail-item:nth-child(1) h4 { color: #22d3ee; }
-    .hero-detail-item:nth-child(2) h4 { color: #f59e0b; }
-    .hero-detail-item:nth-child(3) h4 { color: #34d399; }
+    .hero-detail-item:nth-child(1) h4 { color: #0f766e; }
+    .hero-detail-item:nth-child(2) h4 { color: #b45309; }
+    .hero-detail-item:nth-child(3) h4 { color: #4338ca; }
     .hero-detail-item p {
       font-size: 0.84rem;
       line-height: 1.4;
@@ -662,10 +661,10 @@
       padding-bottom: 0.9rem;
       margin-bottom: 1rem;
     }
-    .cols > div:nth-child(1) h3 { color: #22d3ee; border-bottom-color: #22d3ee; }
-    .cols > div:nth-child(2) h3 { color: #f59e0b; border-bottom-color: #f59e0b; }
-    .cols > div:nth-child(3) h3 { color: #34d399; border-bottom-color: #34d399; }
-    .cols > div:nth-child(4) h3 { color: #a78bfa; border-bottom-color: #a78bfa; }
+    .cols > div:nth-child(1) h3 { color: #0f766e; border-bottom-color: #0f766e; }
+    .cols > div:nth-child(2) h3 { color: #b45309; border-bottom-color: #b45309; }
+    .cols > div:nth-child(3) h3 { color: #047857; border-bottom-color: #047857; }
+    .cols > div:nth-child(4) h3 { color: #4338ca; border-bottom-color: #4338ca; }
 
     .cols li {
       position: relative;
@@ -683,7 +682,7 @@
       right: -0.5rem;
       bottom: 0.3rem;
       top: 100%;
-      background: #ffffff;
+      background: #0f172a;
       transition: all 0.7s cubic-bezier(0, 0, 0.2, 1);
       z-index: 0;
     }
@@ -695,7 +694,11 @@
     .cols li > div {
       position: relative;
       z-index: 1;
-      mix-blend-mode: difference;
+      transition: color 0.35s ease;
+    }
+
+    .cols li:hover > div {
+      color: #f5f6f8;
     }
 
     /* Section 3: Team */
@@ -759,7 +762,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22d3ee;
+      background: #0f766e;
       margin: 0.5em 0 0 2rem;
       flex: none;
     }
@@ -773,7 +776,7 @@
     }
 
     .role {
-      font-family: "Montserrat Variable", sans-serif;
+      font-family: "Plus Jakarta Sans Variable", sans-serif;
       font-weight: 400;
       font-size: 0.95rem;
       margin-top: 0.6rem;
@@ -782,10 +785,10 @@
     @media (min-width: 1024px) { .role { font-size: 1rem; } }
 
     a.in {
-      font-family: "Montserrat Variable", sans-serif;
+      font-family: "Plus Jakarta Sans Variable", sans-serif;
       font-weight: 700;
       font-size: 0.95rem;
-      color: #67e8f9;
+      color: #0f766e;
       padding: 0.25rem 0.4rem;
       min-height: 24px;
       display: inline-flex;
@@ -806,7 +809,7 @@
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(6, 6, 10, 0.78);
+      background: rgba(15, 23, 42, 0.35);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       display: none;
@@ -829,31 +832,31 @@
       overflow: hidden;
       width: 100%;
       max-width: 440px;
-      background: rgba(14, 13, 20, 0.78);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(26px) saturate(160%);
       -webkit-backdrop-filter: blur(26px) saturate(160%);
-      border: 1px solid rgba(245, 242, 235, 0.16);
+      border: 1px solid rgba(15, 23, 42, 0.12);
       border-radius: 16px;
       padding: 1.85rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      --role-a: #f59e0b;
-      --role-b: #fb923c;
-      --role-glow: rgba(245, 158, 11, 0.22);
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --role-a: #d97706;
+      --role-b: #ea580c;
+      --role-glow: rgba(217, 119, 6, 0.16);
     }
 
     .auth-card[data-auth-role="patient"] {
-      --role-a: #10b981;
-      --role-b: #2dd4bf;
-      --role-glow: rgba(45, 212, 191, 0.22);
+      --role-a: #059669;
+      --role-b: #0f766e;
+      --role-glow: rgba(15, 118, 110, 0.16);
     }
 
     .auth-card[data-auth-role="doctor"] {
-      --role-a: #2dd4bf;
-      --role-b: #a78bfa;
-      --role-glow: rgba(167, 139, 250, 0.22);
+      --role-a: #0f766e;
+      --role-b: #4338ca;
+      --role-glow: rgba(67, 56, 202, 0.16);
     }
 
     .auth-card::before {
@@ -892,7 +895,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
       padding-bottom: 0.85rem;
     }
 
@@ -903,13 +906,13 @@
       line-height: 1.05;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #f5f2eb;
+      color: #0f172a;
     }
 
     .auth-close-btn {
-      background: rgba(245, 242, 235, 0.06);
-      color: #a19eb0;
-      border: 1px solid rgba(245, 242, 235, 0.16);
+      background: rgba(15, 23, 42, 0.05);
+      color: #475569;
+      border: 1px solid rgba(15, 23, 42, 0.14);
       border-radius: 999px;
       padding: 0.3rem 0.75rem;
       font-size: 0.78rem;
@@ -918,17 +921,17 @@
     }
 
     .auth-close-btn:hover {
-      color: #f5f2eb;
+      color: #0f172a;
       border-color: var(--role-a);
     }
 
     .auth-tabs {
       display: flex;
       gap: 0.45rem;
-      background: rgba(9, 9, 13, 0.6);
+      background: #f1f5f9;
       padding: 0.25rem;
       border-radius: 8px;
-      border: 1px solid rgba(245, 242, 235, 0.1);
+      border: 1px solid rgba(15, 23, 42, 0.08);
     }
 
     .auth-tab {
@@ -937,7 +940,7 @@
       border-radius: 6px;
       background: transparent;
       border: 1px solid transparent;
-      color: #a19eb0;
+      color: #475569;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer !important;
@@ -946,7 +949,7 @@
 
     .auth-tab.active {
       background: linear-gradient(90deg, var(--role-a), var(--role-b));
-      color: #09090d;
+      color: #ffffff;
     }
 
     .auth-field {
@@ -960,18 +963,18 @@
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: #a19eb0;
+      color: #475569;
       font-weight: 600;
     }
 
     .auth-field input {
       width: 100%;
-      background: rgba(9, 9, 13, 0.65);
-      border: 1px solid rgba(245, 242, 235, 0.15);
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.15);
       border-radius: 8px;
       padding: 0.65rem 0.85rem;
-      color: #f5f2eb;
-      font-family: "Montserrat Variable", sans-serif;
+      color: #0f172a;
+      font-family: "Plus Jakarta Sans Variable", sans-serif;
       font-size: 0.9rem;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -985,10 +988,10 @@
     .auth-submit {
       width: 100%;
       background: linear-gradient(90deg, var(--role-a), var(--role-b));
-      color: #09090d;
+      color: #ffffff;
       border-radius: 8px;
       padding: 0.75rem 1rem;
-      font-family: "Montserrat Variable", sans-serif;
+      font-family: "Plus Jakarta Sans Variable", sans-serif;
       font-size: 0.9rem;
       font-weight: 700;
       letter-spacing: 0.03em;
@@ -1002,9 +1005,9 @@
     }
 
     .auth-secondary {
-      background: rgba(245, 242, 235, 0.04);
-      color: #f5f2eb;
-      border: 1px dashed rgba(245, 242, 235, 0.25);
+      background: rgba(15, 23, 42, 0.03);
+      color: #0f172a;
+      border: 1px dashed rgba(15, 23, 42, 0.24);
       border-radius: 8px;
       padding: 0.6rem 0.9rem;
       font-size: 0.84rem;
@@ -1015,7 +1018,7 @@
 
     .auth-secondary:hover {
       border-color: var(--role-a);
-      background: rgba(245, 242, 235, 0.08);
+      background: rgba(15, 23, 42, 0.06);
     }
 
     .auth-msg {
@@ -1224,7 +1227,8 @@
 
     // Three.js Setup
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const renderer = new THREE.WebGLRenderer({ antialias: (window.devicePixelRatio || 1) < 2 });
+    const renderer = new THREE.WebGLRenderer({ antialias: (window.devicePixelRatio || 1) < 2, alpha: true });
+    renderer.setClearColor(0xf5f6f8, 0);
     renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.domElement.className = "webgl-bg";
@@ -1280,8 +1284,8 @@
       uIntro: { value: reducedMotion ? 1.0 : 0.0 },
       uTime: { value: 0 },
       uCursor: { value: new THREE.Vector2(0, 0) },
-      uColorA: { value: new THREE.Color("#f5c28c") }, // Warm Champagne
-      uColorD: { value: new THREE.Color("#f43f5e") }  // Velvet Rose-Coral
+      uColorA: { value: new THREE.Color("#0f766e") }, // Deep Clinical Teal
+      uColorD: { value: new THREE.Color("#be123c") }  // Rich Rose-Crimson
     };
 
     const vertexShader = /* glsl */ `
@@ -1379,18 +1383,17 @@
       void main() {
         float strength = smoothstep(0.7, 0.8, 1.0 - 2.0 * distance(gl_PointCoord, vec2(0.5)));
         float pct = clamp(noise3D((vPos + uTime * 0.35) * 0.35) * 1.8 - 0.35, 0.0, 1.0);
-        vec3 midCol = vec3(0.769, 0.710, 0.992); // Soft Lavender (#c4b5fd)
+        vec3 midCol = vec3(0.263, 0.220, 0.792); // Deep Indigo (#4338ca)
         vec3 grad = pct < 0.5
           ? mix(uColorD, midCol, pct * 2.0)
           : mix(midCol, uColorA, (pct - 0.5) * 2.0);
-        vec3 color = mix(grad, vColor, 0.12);
-        vec3 rgb = strength * color;
+        vec3 color = mix(grad, vColor, 0.15);
 
         float a = vScale * vOpacity * uIntro;
-        a *= (1.0 - smoothstep(1.0, -3.0, vPos.z) * 0.8) * (1.0 - vVawe * 0.3);
-        a *= uOpacity;
+        a *= (1.0 - smoothstep(1.0, -3.0, vPos.z) * 0.75) * (1.0 - vVawe * 0.3);
+        a *= uOpacity * strength;
 
-        gl_FragColor = vec4(rgb, a);
+        gl_FragColor = vec4(color, a);
       }
     `;
 
@@ -1403,12 +1406,12 @@
     const dustScale = new Float32Array(dustCount);
     const dustColor = new Float32Array(dustCount * 3);
     const palette = [
-      new THREE.Color("#fb7185"), // Velvet Rose
-      new THREE.Color("#f5c28c"), // Warm Champagne
-      new THREE.Color("#c4b5fd"), // Soft Lavender
-      new THREE.Color("#5eead4"), // Mist Teal
-      new THREE.Color("#fda4af"), // Blush Coral
-      new THREE.Color("#f5f2eb")  // Warm Pearl
+      new THREE.Color("#0f766e"), // Clinical Teal
+      new THREE.Color("#be123c"), // Rose Crimson
+      new THREE.Color("#4338ca"), // Deep Indigo
+      new THREE.Color("#b45309"), // Warm Amber
+      new THREE.Color("#047857"), // Emerald
+      new THREE.Color("#1e293b")  // Slate Ink
     ];
 
     for (let i = 0; i < dustCount; i++) {
@@ -1448,7 +1451,7 @@
       vertexShader,
       fragmentShader,
       vertexColors: true,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
       depthWrite: false,
       depthTest: true,
       transparent: true
@@ -1475,7 +1478,7 @@
         uDpr: { value: dpr },
         uIntro: sharedUniforms.uIntro,
         uTime: sharedUniforms.uTime,
-        uBg: { value: new THREE.Color("#09090d") }
+        uBg: { value: new THREE.Color("#f5f6f8") }
       },
       vertexShader: /* glsl */ `
         varying vec2 vUv;
@@ -1512,8 +1515,8 @@
           float tcp = max(tex.r, tex.g);
 
           vec2 center = vec2(0.5, 0.5 * aspect) * uDpr;
-          vec3 grainBg = uBg + dotVal * 0.15 * (dpr2 - length(center - st)) * uIntro;
-          vec3 outCol = mix(uBg + tex.rgb, grainBg, 1.0 - smoothstep(0.0, 0.2, tcp));
+          vec3 grainBg = uBg - dotVal * 0.055 * (dpr2 - length(center - st)) * uIntro;
+          vec3 outCol = mix(grainBg, tex.rgb, clamp(tex.a, 0.0, 1.0));
 
           gl_FragColor = vec4(outCol, 1.0);
         }
@@ -1779,7 +1782,7 @@
       });
 
       if (isMobile() || window.innerWidth < 1024) {
-        menuTl.to(dropdown, { backgroundColor: "rgba(4, 8, 15, 0.92)", duration: 0.3 }, 0);
+        menuTl.to(dropdown, { backgroundColor: "rgba(245, 246, 248, 0.94)", duration: 0.3 }, 0);
       }
 
       menuTl.from(items, {
@@ -2472,7 +2475,7 @@
         vertexShader,
         fragmentShader,
         vertexColors: true,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         depthWrite: false,
         depthTest: true,
         transparent: true
