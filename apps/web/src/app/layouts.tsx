@@ -77,14 +77,14 @@ function MobileBottomLayout({
   };
 
   return (
-    <div className={cn("relative min-h-screen pb-24", baseFontClass)}>
+    <div className={cn("relative min-h-screen overflow-x-clip pb-24", baseFontClass)}>
       <div className="fixed inset-0 -z-10">
         <ShaderBackground tone={theme} />
       </div>
 
       <header className="glass-panel sticky top-0 z-30 border-x-0 border-t-0">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5">
+          <div className="flex min-w-0 items-center gap-2">
             <BrandMark />
             {me && (
               <span className="hidden rounded-full border border-[var(--border)] px-2.5 py-0.5 text-xs font-semibold text-[var(--muted)] sm:inline-flex">
@@ -160,7 +160,7 @@ function MobileBottomLayout({
                   end={item.to === "/c" || item.to === "/a"}
                   className={({ isActive }) =>
                     cn(
-                      "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 text-[11px] font-semibold transition-colors",
+                      "flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-[10px] px-1 text-[11px] font-semibold transition-colors",
                       isActive
                         ? "bg-[var(--primary)]/15 text-[var(--primary)]"
                         : "text-[var(--muted)]",

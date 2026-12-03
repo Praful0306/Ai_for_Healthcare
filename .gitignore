@@ -16,12 +16,15 @@ apps/web/.vite/
 playwright-report/
 test-results/
 
-# Env & local secrets
+# Env & local secrets & local storage
 .env
 .env.local
 .env.production
 *.pem
 *.key
+.local_storage/
+apps/.local_storage/
+apps/api/.local_storage/
 
 # IDE & OS
 .DS_Store

@@ -302,19 +302,24 @@ export function ShaderBackground({ className, tone = "light" }: ShaderBackground
     gl.uniform4f(uni.cursor, 0, 2.0, 0.65, 0.46);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timeScale = reducedMotion ? 0 : -0.727;
+    const debugExt = gl.getExtension("WEBGL_debug_renderer_info");
+    const rendererStr = debugExt ? String(gl.getParameter(debugExt.UNMASKED_RENDERER_WEBGL) ?? "") : "";
+    const isSoftwareGpu = /swiftshader|llvmpipe|software/i.test(rendererStr);
+    const animateFrames = !reducedMotion && !isSoftwareGpu;
+    const timeScale = animateFrames ? -0.727 : 0;
     let raf = 0;
     let visible = document.visibilityState === "visible";
     let inView = true;
     let disposed = false;
+    let lastFrameAt = 0;
     const start = performance.now();
 
     const resizeCanvas = () => {
       const bounds = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const rawWidth = Math.max(1, Math.round(bounds.width * dpr));
       const rawHeight = Math.max(1, Math.round(bounds.height * dpr));
-      const pixelScale = Math.min(1, Math.sqrt(2_000_000 / Math.max(1, rawWidth * rawHeight)));
+      const pixelScale = Math.min(1, Math.sqrt(360_000 / Math.max(1, rawWidth * rawHeight)));
       const width = Math.max(1, Math.round(rawWidth * pixelScale));
       const height = Math.max(1, Math.round(rawHeight * pixelScale));
       if (canvas.width !== width || canvas.height !== height) {
@@ -327,11 +332,14 @@ export function ShaderBackground({ className, tone = "light" }: ShaderBackground
     const render = (now: number) => {
       raf = 0;
       if (disposed || !visible || !inView) return;
-      resizeCanvas();
-      gl.uniform4f(uni.scene, canvas.width, canvas.height, ((now - start) / 1000) * timeScale, 4);
-      gl.uniform4f(uni.space, 0.11, -0.19, 0, 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (!reducedMotion) {
+      if (!animateFrames || now - lastFrameAt >= 32) {
+        lastFrameAt = now;
+        resizeCanvas();
+        gl.uniform4f(uni.scene, canvas.width, canvas.height, ((now - start) / 1000) * timeScale, 4);
+        gl.uniform4f(uni.space, 0.11, -0.19, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      if (animateFrames) {
         raf = requestAnimationFrame(render);
       }
     };

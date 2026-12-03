@@ -23,7 +23,7 @@ from app.core.errors import AuthError, Conflict, NotFound, ValidationErr
 from app.core.ids import generate_public_code
 from app.core.security import hash_password, hash_token, verify_password
 from app.core.time import utcnow
-from app.db.session import system_session
+from app.db.session import set_rls_vars, system_session
 from app.modules.audit import service as audit_service
 from app.modules.auth.helpers import (
     build_me,
@@ -80,6 +80,7 @@ def register_user(
     token, expires_in, raw_rt, rt_ttl, _ = create_session_and_tokens(
         db, user, ip=ip, user_agent=user_agent
     )
+    set_rls_vars(db, user_id=user.id, role=user.role)
     me = build_me(db, user)
     return AuthResponse(access_token=token, expires_in=expires_in, me=me), raw_rt, rt_ttl
 
@@ -148,6 +149,7 @@ def login_user(
         db, user, ip=ip, user_agent=user_agent
     )
     actor = Actor(user_id=user.id, role=user.role)  # type: ignore[arg-type]
+    set_rls_vars(db, user_id=user.id, role=user.role)
     audit_service.log(db, actor, "AUTH_LOGIN", "user", str(user.id))
     me = build_me(db, user)
     return AuthResponse(access_token=token, expires_in=expires_in, me=me), raw_rt, rt_ttl
@@ -202,6 +204,7 @@ def refresh_session(
     session.replaced_by_session_id = new_session.id
     db.flush()
 
+    set_rls_vars(db, user_id=user.id, role=user.role)
     me = build_me(db, user)
     return AuthResponse(access_token=token, expires_in=expires_in, me=me), raw_rt, rt_ttl
 

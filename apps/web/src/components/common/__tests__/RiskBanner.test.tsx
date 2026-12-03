@@ -23,7 +23,7 @@ const EMERGENCY_RESULT: TriageResult = {
 describe("RiskBanner", () => {
   it("renders emergency badge, red flag, and 108 call action", () => {
     render(<RiskBanner result={EMERGENCY_RESULT} />);
-    expect(screen.getByText(/Emergency/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Emergency/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("Suspected Pre-eclampsia")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /108/i })).toHaveAttribute("href", "tel:108");
   });

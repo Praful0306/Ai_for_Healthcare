@@ -52,7 +52,7 @@ from app.db.b_models import (
 from app.db.b_models import (
     VoiceCall as VoiceCallModel,
 )
-from app.db.session import system_session, voice_session
+from app.db.session import set_rls_vars, system_session, voice_session
 from app.intelligence.adapters import omnidim as omnidim_adapter
 from app.intelligence.voice import budget as voice_budget
 from app.modules.appointments import service as appointments_service
@@ -302,6 +302,8 @@ def dispatch_voice_call(
             metadata=metadata,
             scenario=scenario,
         )
+        set_rls_vars(db, role="system")
+        db.expire_all()
         refreshed = db.get(VoiceCallModel, call_id)
         return to_voice_call_dto(refreshed or call)
 

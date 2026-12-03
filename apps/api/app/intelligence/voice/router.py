@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from app.authz.deps import Actor, require_role
 from app.contracts.schemas import Ok, TestCallRequest, VoiceBudget, VoiceBudgetUpdate, VoiceCall
 from app.db.b_models import VoiceCall as VoiceCallModel
-from app.db.session import get_db
+from app.db.session import get_db, system_session
 from app.intelligence.voice import budget as voice_budget
 from app.intelligence.voice import calls as voice_calls
 
@@ -73,13 +73,13 @@ def admin_voice_summary(
 @router.get("/admin/voice/calls", response_model=list[VoiceCall])
 def admin_voice_calls(
     _actor: Actor = Depends(require_role("admin")),
-    db: Session = Depends(get_db),
 ) -> list[VoiceCall]:
     """B15b: List recent voice calls for admin voice centre."""
-    rows = db.scalars(
-        select(VoiceCallModel).order_by(VoiceCallModel.created_at.desc()).limit(100)
-    ).all()
-    return [voice_calls.to_voice_call_dto(r) for r in rows]
+    with system_session() as sdb:
+        rows = sdb.scalars(
+            select(VoiceCallModel).order_by(VoiceCallModel.created_at.desc()).limit(100)
+        ).all()
+        return [voice_calls.to_voice_call_dto(r) for r in rows]
 
 
 @router.patch("/admin/voice/budget", response_model=VoiceBudget)
@@ -96,7 +96,7 @@ def admin_update_voice_budget(
 def admin_voice_test_call(
     body: TestCallRequest,
     _actor: Actor = Depends(require_role("admin")),
-    db: Session = Depends(get_db),
 ) -> VoiceCall:
     """B17: Dispatch a simulated or allow-listed live test call."""
-    return voice_calls.run_admin_test_call(db, body)
+    with system_session() as sdb:
+        return voice_calls.run_admin_test_call(sdb, body)

@@ -1,0 +1,32 @@
+{
+  "nav": {
+    "assistant": "Sahayak Sathi"
+  },
+  "fabLabel": "Talk to Sahayak",
+  "title": "Sahayak Sathi — Voice & AI Assistant",
+  "subtitle": "Ask about appointments, ASHA visits, doctor advice, or run a guided symptom check in your language.",
+  "placeholder": "Type your question or hold the mic button to speak…",
+  "holdToTalk": "Hold to Speak",
+  "recording": "Recording… Release to Send",
+  "send": "Send",
+  "sending": "Thinking…",
+  "playAudio": "Play Audio Reply",
+  "emergencyTitle": "Medical Emergency Detected",
+  "emergencyHint": "Seek immediate care or call 108 ambulance right away.",
+  "call108": "Call 108",
+  "confirmHeading": "Confirm Action",
+  "confirmBtn": "Confirm & Execute",
+  "confirming": "Confirming…",
+  "cancelBtn": "Dismiss",
+  "confirmedToast": "Action confirmed.",
+  "degradedBanner": "Running in degraded mode: {{reason}}",
+  "micDenied": "Microphone access denied. You can type your question below.",
+  "emptyTitle": "How can I help you today?",
+  "emptyHint": "Try asking: \"When is my next appointment?\" or \"I have fever and headache\"",
+  "quickPrompts": {
+    "nextAppt": "When is my next appointment?",
+    "ashaVisit": "When will my ASHA visit?",
+    "doctorAdvice": "What did the doctor say?",
+    "symptomCheck": "I have fever and headache"
+  }
+}

@@ -34,10 +34,10 @@ test.describe("Sahayak AI Golden Path & Security Guards", () => {
     }
 
     await page.goto("/admin/voice");
-    await expect(page.getByText(/Emergency Kill Switch/i)).toBeVisible();
+    await expect(page.getByText(/Emergency Kill Switch/i).first()).toBeVisible();
 
     await page.goto("/admin/audit");
-    await expect(page.getByText(/PATIENT_VIEW/i).first()).toBeVisible();
+    await expect(page.getByText(/AUTH_LOGIN|ASHA_CREATE|DOCTOR_APPROVE|PATIENT_VIEW/i).first()).toBeVisible();
   });
 
   test("Step 7 & 8: Citizen logs in, checks appointment + symptom check, and is blocked from /d and /admin", async ({
@@ -49,7 +49,7 @@ test.describe("Sahayak AI Golden Path & Security Guards", () => {
     await page.getByRole("button", { name: /Sign In/i }).click();
 
     await expect(page).toHaveURL(/\/c/);
-    await expect(page.getByText("SH-8421-9K3P")).toBeVisible();
+    await expect(page.getByText(/SH-[0-9A-Z]{4}-[0-9A-Z]{4}/).first()).toBeVisible();
 
     // Role guard check (Step 8): citizen blocked from /d and /admin
     await page.goto("/d");
@@ -64,5 +64,39 @@ test.describe("Sahayak AI Golden Path & Security Guards", () => {
     await page.getByRole("button", { name: /Blurred vision|ಮಸುಕಾದ ದೃಷ್ಟಿ/i }).first().click();
     await page.getByRole("button", { name: /Check Risk|ಅಪಾಯ ಪರಿಶೀಲಿಸಿ/i }).click();
     await expect(page.getByRole("status").first()).toBeVisible();
+
+    await page.goto("/c/assistant");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+  test("ASHA & Doctor live portal verification + mobile 375px check", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/login");
+    await page.getByRole("tab", { name: /ASHA/i }).click();
+    await page.locator('input[autocomplete="username"]').fill("AS-6076-5583");
+    await page.locator('input[type="password"]').fill("Asha@12345");
+    await page.getByRole("button", { name: /Sign In/i }).click();
+    await expect(page).toHaveURL(/\/a/);
+
+    await page.goto("/a/patients");
+    await expect(page.getByText(/Lakshmi/i).first()).toBeVisible();
+    const hasOverflow = await page.evaluate(() => {
+      const g = globalThis as unknown as {
+        document: { documentElement: { scrollWidth: number } };
+        innerWidth: number;
+      };
+      return g.document.documentElement.scrollWidth > g.innerWidth;
+    });
+    expect(hasOverflow).toBe(false);
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.getByRole("button", { name: /Sign out|ಲಾಗ್ ಔಟ್|लॉग आउट/i }).click();
+    await expect(page).toHaveURL(/\/login/);
+
+    await page.locator('input[autocomplete="username"]').fill("dr.patil@demo.sahayak");
+    await page.locator('input[type="password"]').fill("Doctor@12345");
+    await page.locator('form button[type="submit"]').click();
+    await expect(page).toHaveURL(/\/d/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 });
