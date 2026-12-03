@@ -192,6 +192,7 @@ class AshaCallLog(Base):
     patient_id    = Column(Integer, ForeignKey("patients.id"), nullable=True, index=True)
     patient_phone = Column(String(20), nullable=True)
     asha_id       = Column(Integer, ForeignKey("users.id"), nullable=True, index=True)
+    asha_phone    = Column(String(20), nullable=True)
     omnidim_call_id = Column(String(128), nullable=True)
     health_update = Column(Text, nullable=True)           # what patient reported
     symptoms      = Column(Text, nullable=True)
@@ -242,6 +243,7 @@ def run_migrations():
         ("users",    "district",                "TEXT"),
         ("users",    "village",                 "TEXT"),
         ("users",    "phone",                   "TEXT"),        # ASHA / doctor phone for outbound calls
+        ("asha_call_logs", "asha_phone",          "TEXT"),
         # asha_call_logs — created in init_db via Base.metadata if model added
         # doctor_patient_access table — ensure columns exist
         ("doctor_patient_access", "is_active",  "INTEGER DEFAULT 1"),

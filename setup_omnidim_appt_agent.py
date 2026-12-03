@@ -7,7 +7,7 @@ import os
 
 API_KEY  = os.getenv("OMNIDIM_API_KEY", "")
 AGENT_ID = 149053
-BASE_URL = "https://dreamalpha-for-amd.onrender.com"
+BASE_URL = os.getenv("PUBLIC_API_URL", "https://sahayak-clinic.onrender.com")
 WEBHOOK  = f"{BASE_URL}/omnidim/tool-call"
 
 c = Client(API_KEY)
