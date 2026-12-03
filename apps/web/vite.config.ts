@@ -76,6 +76,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
+      allowedHosts: true,
       fs: {
         allow: ["../.."],
       },

@@ -85,9 +85,9 @@ const LIGHT: Settings = {
   sheen: 1,
   lightTurn: 0.9,
   hold: 0.8,
-  background: "#f5f6f8",
+  background: "#f2f5f7",
   plateColor: "#ffffff",
-  logoColor: "#0f766e",
+  logoColor: "#0d6960",
 };
 
 const LOOKS: Record<Look, Settings> = {
@@ -112,9 +112,9 @@ const LOOKS: Record<Look, Settings> = {
     tilt: 0,
     cornerWidth: 1.2,
     cornerFocus: 0.4,
-    background: "#09090d",
-    plateColor: "#05070b",
-    logoColor: "#2dd4bf",
+    background: "#070a0e",
+    plateColor: "#0b1116",
+    logoColor: "#22c3b2",
   },
 };
 

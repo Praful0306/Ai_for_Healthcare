@@ -246,56 +246,89 @@ export function AshaTodayPage() {
           </section>
         </div>
 
-        <section aria-labelledby="referrals-heading" className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h2
-              id="referrals-heading"
-              className="flex items-center gap-2 font-display text-lg font-bold tracking-wider uppercase text-[var(--sand)]"
-            >
-              <Send className="h-5 w-5 text-[var(--primary)]" />
-              <span>{t("today.referralsHeading")}</span>
-            </h2>
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/a/referrals">
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
+        <div className="space-y-6">
+          <section aria-labelledby="referrals-heading" className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2
+                id="referrals-heading"
+                className="flex items-center gap-2 font-display text-lg font-bold tracking-wider uppercase text-[var(--sand)]"
+              >
+                <Send className="h-5 w-5 text-[var(--primary)]" />
+                <span>{t("today.referralsHeading")}</span>
+              </h2>
+              <Button asChild variant="ghost" size="sm">
+                <Link to="/a/referrals">
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
 
-          {data.recent_referrals.length === 0 ? (
-            <EmptyState title={t("today.referralsEmpty")} />
-          ) : (
-            <MotionStagger className="space-y-3">
-              {data.recent_referrals.map((ref) => (
-                <MotionItem key={ref.id}>
-                  <Card className="glass-interactive">
-                    <CardContent className="space-y-2.5 p-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-base font-bold text-[var(--fg)]">
-                          {ref.patient_name} → {ref.to_facility_name}
-                        </p>
-                        <Badge variant={ref.urgency === "EMERGENCY" ? "destructive" : "warning"}>
-                          {t(`wizard.urgencies.${ref.urgency}`)}
-                        </Badge>
-                      </div>
-                      <p className="text-sm text-[var(--muted)]">{ref.reason_text}</p>
-                      <div className="flex items-center justify-between pt-1">
-                        <Badge variant="outline">{t(`referrals.statuses.${ref.status}`)}</Badge>
-                        <Link
-                          to={`/a/patients/${ref.patient_id}`}
-                          className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[var(--primary)] hover:underline"
-                        >
-                          <span>{t("patients.openHub")}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </MotionItem>
-              ))}
-            </MotionStagger>
-          )}
-        </section>
+            {data.recent_referrals.length === 0 ? (
+              <EmptyState title={t("today.referralsEmpty")} />
+            ) : (
+              <MotionStagger className="space-y-3">
+                {data.recent_referrals.map((ref) => (
+                  <MotionItem key={ref.id}>
+                    <Card className="glass-interactive">
+                      <CardContent className="space-y-2.5 p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="text-base font-bold text-[var(--fg)]">
+                            {ref.patient_name} → {ref.to_facility_name}
+                          </p>
+                          <Badge variant={ref.urgency === "EMERGENCY" ? "destructive" : "warning"}>
+                            {t(`wizard.urgencies.${ref.urgency}`)}
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-[var(--muted)]">{ref.reason_text}</p>
+                        <div className="flex items-center justify-between pt-1">
+                          <Badge variant="outline">{t(`referrals.statuses.${ref.status}`)}</Badge>
+                          <Link
+                            to={`/a/patients/${ref.patient_id}`}
+                            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[var(--primary)] hover:underline"
+                          >
+                            <span>{t("patients.openHub")}</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </MotionItem>
+                ))}
+              </MotionStagger>
+            )}
+          </section>
+
+          <Card className="glass-spotlight">
+            <CardHeader className="pb-2">
+              <CardTitle className="font-display text-lg tracking-wider uppercase text-[var(--sand)]">
+                {t("today.viewAllPatients")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+              <Link
+                to="/a/patients"
+                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+              >
+                <span>{t("nav.patients")}</span>
+                <ArrowRight className="h-4 w-4 text-[var(--primary)]" />
+              </Link>
+              <Link
+                to="/a/patients/new"
+                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+              >
+                <span>{t("patients.registerCta")}</span>
+                <UserPlus className="h-4 w-4 text-[var(--primary)]" />
+              </Link>
+              <Link
+                to="/a/referrals"
+                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+              >
+                <span>{t("nav.referrals")}</span>
+                <Send className="h-4 w-4 text-[var(--primary)]" />
+              </Link>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </MotionPage>
   );

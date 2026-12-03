@@ -98,7 +98,7 @@ const FRAGMENT_SHADER = `
   void main() {
     float strength = smoothstep(0.7, 0.8, 1.0 - 2.0 * distance(gl_PointCoord, vec2(0.5)));
     float pct = clamp(noise3D((vPos + uTime * 0.35) * 0.35) * 1.8 - 0.35, 0.0, 1.0);
-    vec3 midCol = vec3(0.263, 0.220, 0.792);
+    vec3 midCol = vec3(0.055, 0.569, 0.522);
     vec3 grad = pct < 0.5
       ? mix(uColorD, midCol, pct * 2.0)
       : mix(midCol, uColorA, (pct - 0.5) * 2.0);
@@ -267,8 +267,8 @@ export function ParticleSceneCanvas({ ready, tone = "light" }: ParticleSceneCanv
       uIntro: { value: reducedMotion ? 1.0 : 0.0 },
       uTime: { value: 0 },
       uCursor: { value: new THREE.Vector2(0, 0) },
-      uColorA: { value: new THREE.Color(tone === "dark" ? "#2dd4bf" : "#0f766e") },
-      uColorD: { value: new THREE.Color("#be123c") },
+      uColorA: { value: new THREE.Color(tone === "dark" ? "#22c3b2" : "#0d6960") },
+      uColorD: { value: new THREE.Color("#d4a359") },
     };
 
     const count = isMobile ? 16000 : 38000;
@@ -282,10 +282,10 @@ export function ParticleSceneCanvas({ ready, tone = "light" }: ParticleSceneCanv
     const scales = new Float32Array(count);
     const colors = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color("#0f766e"),
-      new THREE.Color("#be123c"),
-      new THREE.Color("#4338ca"),
-      new THREE.Color("#b45309"),
+      new THREE.Color("#0d6960"),
+      new THREE.Color("#22c3b2"),
+      new THREE.Color("#d4a359"),
+      new THREE.Color("#94a3b8"),
       new THREE.Color("#047857"),
     ];
 

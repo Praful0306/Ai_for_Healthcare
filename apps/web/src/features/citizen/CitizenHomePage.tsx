@@ -170,49 +170,57 @@ export function CitizenHomePage() {
           <MotionItem>
             <Link
               to="/c/appointments/book"
-              className="glass-card glass-interactive flex min-h-18 items-center justify-between gap-3 p-4"
+              className="glass-card glass-interactive flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
             >
               <span className="flex items-center gap-3">
-                <CalendarPlus className="h-5 w-5 shrink-0 text-[var(--primary)]" />
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--primary)]/25 bg-[var(--primary)]/12 text-[var(--primary)]">
+                  <CalendarPlus className="h-4 w-4" />
+                </span>
                 <span className="font-semibold text-[var(--fg)]">{t("bookDoctor")}</span>
               </span>
-              <ArrowRight className="h-4 w-4 text-[var(--muted)]" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
             </Link>
           </MotionItem>
           <MotionItem>
             <Link
               to="/c/check"
-              className="glass-card glass-interactive flex min-h-18 items-center justify-between gap-3 p-4"
+              className="glass-card glass-interactive flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
             >
               <span className="flex items-center gap-3">
-                <HeartPulse className="h-5 w-5 shrink-0 text-[#DC2626] dark:text-[#FB7185]" />
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#DC2626]/30 bg-[#DC2626]/12 text-[#DC2626] dark:text-[#F87171]">
+                  <HeartPulse className="h-4 w-4" />
+                </span>
                 <span className="font-semibold text-[var(--fg)]">{t("symptomCheck")}</span>
               </span>
-              <ArrowRight className="h-4 w-4 text-[var(--muted)]" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
             </Link>
           </MotionItem>
           <MotionItem>
             <Link
               to="/c/share"
-              className="glass-card glass-interactive flex min-h-18 items-center justify-between gap-3 p-4"
+              className="glass-card glass-interactive flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
             >
               <span className="flex items-center gap-3">
-                <Share2 className="h-5 w-5 shrink-0 text-[#F59E0B]" />
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#DDB371]/35 bg-[#DDB371]/12 text-[#9C6216] dark:text-[#DDB371]">
+                  <Share2 className="h-4 w-4" />
+                </span>
                 <span className="font-semibold text-[var(--fg)]">{t("shareCode")}</span>
               </span>
-              <ArrowRight className="h-4 w-4 text-[var(--muted)]" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
             </Link>
           </MotionItem>
           <MotionItem>
             <Link
               to="/c/assistant"
-              className="glass-card glass-interactive flex min-h-18 items-center justify-between gap-3 p-4"
+              className="glass-card glass-interactive flex h-full min-h-[4.5rem] items-center justify-between gap-3 p-4"
             >
               <span className="flex items-center gap-3">
-                <MessageSquareHeart className="h-5 w-5 shrink-0 text-[#818CF8]" />
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#16A34A]/30 bg-[#16A34A]/12 text-[#16A34A] dark:text-[#34D399]">
+                  <MessageSquareHeart className="h-4 w-4" />
+                </span>
                 <span className="font-semibold text-[var(--fg)]">{t("talkAssistant")}</span>
               </span>
-              <ArrowRight className="h-4 w-4 text-[var(--muted)]" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
             </Link>
           </MotionItem>
         </MotionStagger>

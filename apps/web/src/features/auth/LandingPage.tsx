@@ -158,24 +158,24 @@ export function LandingPage() {
             </div>
 
             <div className="grid gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-3">
-              <div className="glass-card p-4">
-                <h2 className="font-display text-sm font-bold tracking-wider uppercase text-[#0F766E] dark:text-[#2DD4BF]">
+              <div className="glass-card glass-interactive p-5">
+                <h2 className="font-display text-sm font-bold tracking-wider uppercase text-[#0D6960] dark:text-[#22C3B2]">
                   {t("hero.pillar1Title")}
                 </h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
                   {t("hero.pillar1Desc")}
                 </p>
               </div>
-              <div className="glass-card p-4">
-                <h2 className="font-display text-sm font-bold tracking-wider uppercase text-[#B45309] dark:text-[#F59E0B]">
+              <div className="glass-card glass-interactive p-5">
+                <h2 className="font-display text-sm font-bold tracking-wider uppercase text-[#9C6216] dark:text-[#DDB371]">
                   {t("hero.pillar2Title")}
                 </h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
                   {t("hero.pillar2Desc")}
                 </p>
               </div>
-              <div className="glass-card p-4">
-                <h2 className="font-display text-sm font-bold tracking-wider uppercase text-[#4338CA] dark:text-[#A5B4FC]">
+              <div className="glass-card glass-interactive p-5">
+                <h2 className="font-display text-sm font-bold tracking-wider uppercase text-[#15803D] dark:text-[#34D399]">
                   {t("hero.pillar3Title")}
                 </h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">

@@ -14,62 +14,62 @@
 }
 
 :root {
-  --bg: #eef2f7;
-  --fg: #0f172a;
-  --muted: #475569;
-  --body: #334155;
-  --primary: #0f766e;
+  --bg: #f2f5f7;
+  --fg: #0c141c;
+  --muted: #526071;
+  --body: #293745;
+  --primary: #0d6960;
   --primary-fg: #ffffff;
-  --accent: #f59e0b;
-  --accent-fg: #0f172a;
-  --card: rgba(255, 255, 255, 0.72);
+  --accent: #b45309;
+  --accent-fg: #ffffff;
+  --card: rgba(255, 255, 255, 0.84);
   --card-solid: #ffffff;
-  --rail: rgba(255, 255, 255, 0.62);
-  --border: rgba(15, 23, 42, 0.12);
-  --border-strong: rgba(15, 118, 110, 0.36);
-  --glass-rim: rgba(255, 255, 255, 0.92);
-  --glass-inner: rgba(255, 255, 255, 0.48);
+  --rail: rgba(255, 255, 255, 0.8);
+  --border: rgba(12, 20, 28, 0.1);
+  --border-strong: rgba(13, 105, 96, 0.34);
+  --glass-rim: rgba(255, 255, 255, 0.94);
+  --glass-inner: rgba(255, 255, 255, 0.55);
   --glass-shadow:
     inset 0 1px 0 var(--glass-rim),
-    inset 0 2px 12px var(--glass-inner),
-    0 18px 40px -16px rgba(15, 23, 42, 0.16),
-    0 2px 6px rgba(15, 23, 42, 0.06);
+    inset 0 2px 10px var(--glass-inner),
+    0 14px 34px -14px rgba(12, 20, 28, 0.14),
+    0 2px 6px rgba(12, 20, 28, 0.05);
   --glass-shadow-hover:
     inset 0 1px 0 var(--glass-rim),
-    0 22px 46px -14px rgba(15, 118, 110, 0.22),
-    0 4px 12px rgba(15, 23, 42, 0.08);
-  --sand: #b45309;
-  --ring: rgba(15, 118, 110, 0.35);
+    0 20px 42px -14px rgba(13, 105, 96, 0.2),
+    0 4px 12px rgba(12, 20, 28, 0.07);
+  --sand: #9c6216;
+  --ring: rgba(13, 105, 96, 0.35);
 }
 
 .dark {
   color-scheme: dark;
-  --bg: #08090e;
-  --fg: #f5f2eb;
-  --muted: #a19eb0;
-  --body: #dcd8e2;
-  --primary: #2dd4bf;
-  --primary-fg: #042f2e;
-  --accent: #f59e0b;
-  --accent-fg: #0c0a07;
-  --card: rgba(22, 23, 33, 0.62);
-  --card-solid: #14151f;
-  --rail: rgba(13, 14, 21, 0.72);
-  --border: rgba(245, 242, 235, 0.13);
-  --border-strong: rgba(45, 212, 191, 0.42);
-  --glass-rim: rgba(255, 255, 255, 0.18);
-  --glass-inner: rgba(255, 255, 255, 0.045);
+  --bg: #070a0e;
+  --fg: #f3f5f7;
+  --muted: #94a3b4;
+  --body: #cfd8e3;
+  --primary: #22c3b2;
+  --primary-fg: #032220;
+  --accent: #ddb371;
+  --accent-fg: #0b0e12;
+  --card: rgba(16, 22, 28, 0.78);
+  --card-solid: #11171e;
+  --rail: rgba(11, 15, 20, 0.88);
+  --border: rgba(226, 232, 240, 0.11);
+  --border-strong: rgba(34, 195, 178, 0.38);
+  --glass-rim: rgba(255, 255, 255, 0.14);
+  --glass-inner: rgba(255, 255, 255, 0.035);
   --glass-shadow:
     inset 0 1px 0 var(--glass-rim),
-    inset 0 2px 14px var(--glass-inner),
-    0 20px 44px -12px rgba(0, 0, 0, 0.65),
+    inset 0 2px 12px var(--glass-inner),
+    0 18px 40px -12px rgba(0, 0, 0, 0.68),
     0 1px 2px rgba(0, 0, 0, 0.45);
   --glass-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 24px 52px -12px rgba(0, 0, 0, 0.78),
-    0 0 28px -8px rgba(45, 212, 191, 0.22);
-  --sand: #f5c28c;
-  --ring: rgba(45, 212, 191, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 22px 48px -12px rgba(0, 0, 0, 0.8),
+    0 0 24px -8px rgba(34, 195, 178, 0.18);
+  --sand: #ddb371;
+  --ring: rgba(34, 195, 178, 0.38);
 }
 
 html {
@@ -140,11 +140,11 @@ body {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% -10%, rgba(45, 212, 191, 0.16), transparent 52%),
-    radial-gradient(circle at 92% 110%, rgba(245, 158, 11, 0.12), transparent 52%),
+    radial-gradient(circle at 12% -10%, rgba(34, 195, 178, 0.11), transparent 54%),
+    radial-gradient(circle at 92% 110%, rgba(221, 179, 113, 0.07), transparent 54%),
     var(--card);
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
   border: 1px solid var(--border-strong);
   box-shadow: var(--glass-shadow);
   border-radius: 1rem;
@@ -191,7 +191,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #0f766e, #4338ca, #be123c);
+  background: linear-gradient(180deg, #0d6960, #22c3b2);
   border-radius: 999px;
 }
 

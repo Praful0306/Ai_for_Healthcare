@@ -53,6 +53,7 @@ def register(
     auth_resp, rt, ttl = service.register_user(
         db, body, ip=ip, user_agent=request.headers.get("User-Agent")
     )
+    db.commit()
     _set_refresh_cookie(response, rt, ttl)
     return auth_resp
 
@@ -70,6 +71,7 @@ def login(
     auth_resp, rt, ttl = service.login_user(
         db, body, ip=ip, user_agent=request.headers.get("User-Agent")
     )
+    db.commit()
     _set_refresh_cookie(response, rt, ttl)
     return auth_resp
 
@@ -85,6 +87,7 @@ def refresh(
     auth_resp, rt, ttl = service.refresh_session(
         db, request.cookies.get(_COOKIE_NAME), ip=ip, user_agent=request.headers.get("User-Agent")
     )
+    db.commit()
     _set_refresh_cookie(response, rt, ttl)
     return auth_resp
 
@@ -98,6 +101,7 @@ def logout(
 ) -> Ok:
     """Revoke refresh session and clear cookie."""
     service.logout_session(db, actor, request.cookies.get(_COOKIE_NAME))
+    db.commit()
     response.delete_cookie(key=_COOKIE_NAME, path=_COOKIE_PATH)
     return Ok()
 
@@ -115,6 +119,7 @@ def change_password(
     auth_resp, rt, ttl = service.change_password(
         db, actor, body, ip=ip, user_agent=request.headers.get("User-Agent")
     )
+    db.commit()
     _set_refresh_cookie(response, rt, ttl)
     return auth_resp
 

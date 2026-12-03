@@ -181,42 +181,82 @@ export function DoctorDashboardPage() {
           </Card>
         </div>
 
-        <Card className="glass-spotlight">
-          <CardHeader className="flex flex-row items-center justify-between border-b border-[var(--border)]">
-            <CardTitle className="flex items-center gap-2 font-display text-lg tracking-wider uppercase text-[var(--sand)]">
-              <ShieldCheck className="h-5 w-5 text-[var(--primary)]" />
-              <span>{t("dashboard.grantsHeading")}</span>
-            </CardTitle>
-            <StatusGlyph tone="success" active={data.active_grants.length > 0} />
-          </CardHeader>
-          <CardContent className="space-y-3 pt-4">
-            {data.active_grants.length === 0 ? (
-              <EmptyState title={t("dashboard.grantsEmpty")} />
-            ) : (
-              <div className="space-y-3">
-                {data.active_grants.map((grant) => (
-                  <div
-                    key={grant.id}
-                    className="glass-card glass-interactive flex flex-wrap items-center justify-between gap-3 p-3.5"
-                  >
-                    <div className="space-y-1.5">
-                      <p className="font-bold text-[var(--fg)]">
-                        {grant.patient_name ?? grant.patient_id}
-                      </p>
-                      <GrantCountdown expiresAt={grant.expires_at} />
+        <div className="space-y-6">
+          <Card className="glass-spotlight">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-[var(--border)]">
+              <CardTitle className="flex items-center gap-2 font-display text-lg tracking-wider uppercase text-[var(--sand)]">
+                <ShieldCheck className="h-5 w-5 text-[var(--primary)]" />
+                <span>{t("dashboard.grantsHeading")}</span>
+              </CardTitle>
+              <StatusGlyph tone="success" active={data.active_grants.length > 0} />
+            </CardHeader>
+            <CardContent className="space-y-3 pt-4">
+              {data.active_grants.length === 0 ? (
+                <EmptyState title={t("dashboard.grantsEmpty")} />
+              ) : (
+                <div className="space-y-3">
+                  {data.active_grants.map((grant) => (
+                    <div
+                      key={grant.id}
+                      className="glass-card glass-interactive flex flex-wrap items-center justify-between gap-3 p-3.5"
+                    >
+                      <div className="space-y-1.5">
+                        <p className="font-bold text-[var(--fg)]">
+                          {grant.patient_name ?? grant.patient_id}
+                        </p>
+                        <GrantCountdown expiresAt={grant.expires_at} />
+                      </div>
+                      <Button asChild size="sm" variant="outline">
+                        <Link to={`/d/patients/${grant.patient_id}`}>
+                          <span>{t("dashboard.openPatient")}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </Button>
                     </div>
-                    <Button asChild size="sm" variant="outline">
-                      <Link to={`/d/patients/${grant.patient_id}`}>
-                        <span>{t("dashboard.openPatient")}</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="border-b border-[var(--border)] pb-3">
+              <CardTitle className="font-display text-lg tracking-wider uppercase text-[var(--sand)]">
+                {t("nav.dashboard")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-2.5 pt-4">
+              <Link
+                to="/d/access"
+                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+              >
+                <span>{t("nav.access")}</span>
+                <KeyRound className="h-4 w-4 text-[var(--primary)]" />
+              </Link>
+              <Link
+                to="/d/review"
+                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+              >
+                <span>{t("nav.review")}</span>
+                <ClipboardCheck className="h-4 w-4 text-[var(--primary)]" />
+              </Link>
+              <Link
+                to="/d/availability"
+                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+              >
+                <span>{t("nav.availability")}</span>
+                <Calendar className="h-4 w-4 text-[var(--primary)]" />
+              </Link>
+              <Link
+                to="/d/ashas"
+                className="glass-card glass-interactive flex items-center justify-between gap-2 p-3.5 text-sm font-semibold text-[var(--fg)]"
+              >
+                <span>{t("nav.ashas")}</span>
+                <ArrowRight className="h-4 w-4 text-[var(--primary)]" />
+              </Link>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </MotionPage>
   );

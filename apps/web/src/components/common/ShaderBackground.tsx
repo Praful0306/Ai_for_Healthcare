@@ -203,25 +203,25 @@ void main() {
 }`;
 
 const DARK_COLORS: [number, number, number][] = [
-  [0.0117647, 0.1098039, 0.1490196],
-  [0.1058824, 0.4235294, 0.6588235],
-  [0.3529412, 0.8235294, 0.9568627],
-  [0.9176471, 0.9764706, 1],
-  [0.9176471, 0.9764706, 1],
-  [0.9176471, 0.9764706, 1],
-  [0.9176471, 0.9764706, 1],
-  [0.9176471, 0.9764706, 1],
+  [0.024, 0.035, 0.047],
+  [0.043, 0.075, 0.086],
+  [0.055, 0.141, 0.145],
+  [0.075, 0.106, 0.125],
+  [0.086, 0.094, 0.082],
+  [0.047, 0.071, 0.082],
+  [0.027, 0.039, 0.051],
+  [0.027, 0.039, 0.051],
 ];
 
 const LIGHT_COLORS: [number, number, number][] = [
-  [0.835, 0.953, 0.941],
-  [0.91, 0.969, 0.965],
-  [0.988, 0.957, 0.89],
-  [0.961, 0.965, 0.973],
-  [0.961, 0.965, 0.973],
-  [0.961, 0.965, 0.973],
-  [0.961, 0.965, 0.973],
-  [0.961, 0.965, 0.973],
+  [0.886, 0.933, 0.929],
+  [0.925, 0.953, 0.953],
+  [0.957, 0.941, 0.91],
+  [0.949, 0.961, 0.969],
+  [0.949, 0.961, 0.969],
+  [0.949, 0.961, 0.969],
+  [0.949, 0.961, 0.969],
+  [0.949, 0.961, 0.969],
 ];
 
 const pendingContextReleases = new WeakMap<HTMLCanvasElement, number>();
@@ -335,7 +335,7 @@ export function ShaderBackground({ className, tone = "light" }: ShaderBackground
       if (!animateFrames || now - lastFrameAt >= 32) {
         lastFrameAt = now;
         resizeCanvas();
-        gl.uniform4f(uni.scene, canvas.width, canvas.height, ((now - start) / 1000) * timeScale, 4);
+        gl.uniform4f(uni.scene, canvas.width, canvas.height, ((now - start) / 1000) * timeScale, 5);
         gl.uniform4f(uni.space, 0.11, -0.19, 0, 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
@@ -401,8 +401,8 @@ export function ShaderBackground({ className, tone = "light" }: ShaderBackground
         className={cn(
           "pointer-events-none",
           tone === "dark"
-            ? "bg-[radial-gradient(circle_at_20%_20%,rgba(45,212,191,0.18),transparent_45%),radial-gradient(circle_at_80%_80%,rgba(56,189,248,0.14),transparent_50%),#09090d]"
-            : "bg-[radial-gradient(circle_at_15%_15%,rgba(15,118,110,0.1),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(245,158,11,0.09),transparent_45%),#f5f6f8]",
+            ? "bg-[radial-gradient(circle_at_18%_18%,rgba(34,195,178,0.14),transparent_48%),radial-gradient(circle_at_82%_78%,rgba(221,179,113,0.08),transparent_52%),#070a0e]"
+            : "bg-[radial-gradient(circle_at_15%_15%,rgba(13,105,96,0.09),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(156,98,22,0.07),transparent_45%),#f2f5f7]",
           className,
         )}
       />

@@ -128,9 +128,9 @@ export function AnimatedNumber({ value }: { value: number | string }) {
 export type GlyphTone = "teal" | "amber" | "danger" | "success";
 
 const GLYPH_COLOR: Record<GlyphTone, string> = {
-  teal: "bg-[#0F766E] dark:bg-[#2DD4BF]",
-  amber: "bg-[#D97706] dark:bg-[#F59E0B]",
-  danger: "bg-[#DC2626] dark:bg-[#FB7185]",
+  teal: "bg-[#0D6960] dark:bg-[#22C3B2]",
+  amber: "bg-[#B45309] dark:bg-[#DDB371]",
+  danger: "bg-[#DC2626] dark:bg-[#F87171]",
   success: "bg-[#16A34A] dark:bg-[#34D399]",
 };
 
