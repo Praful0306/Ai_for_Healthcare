@@ -1,9 +1,0 @@
-ICMR Guideline: Hypertension
-Disease: Systemic Arterial Hypertension
-Key Symptoms: Often asymptomatic; occipital headache (especially morning), dizziness, blurred vision, tinnitus, nosebleeds, palpitations, chest heaviness.
-Red Flag / Warning Signs: BP >= 180/120 mmHg (hypertensive crisis), severe chest pain, sudden weakness/numbness of face or limb, slurred speech, acute breathlessness, visual loss.
-Screening & Diagnostics: Two separate resting BP readings >= 140/90 mmHg, urine protein dipstick, blood glucose and creatinine.
-Recommended Management: Salt restriction (< 5g/day), DASH diet, regular physical activity, stress reduction, antihypertensive adherence (Amlodipine/Telmisartan per physician).
-Hospital Referral Criteria: BP >= 180/120 mmHg, neurological deficit, chest pain, or pregnancy with BP >= 140/90 mmHg (pre-eclampsia).
-Follow-up: Reassess BP in 7 days.
-

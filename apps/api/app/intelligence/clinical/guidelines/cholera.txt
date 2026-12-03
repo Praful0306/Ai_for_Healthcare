@@ -1,9 +1,0 @@
-ICMR Guideline: Cholera
-Disease: Acute Watery Diarrhea / Cholera
-Key Symptoms: Sudden onset profuse painless watery diarrhea ("rice-water stools"), effortless vomiting, rapid severe dehydration, intense thirst, muscle cramps.
-Red Flag / Warning Signs: Lethargy or unconsciousness, sunken eyes, very poor skin turgor (skin pinch goes back very slowly > 2s), absent tears, inability to drink, no urine output for > 6 hours, weak/absent radial pulse.
-Screening & Diagnostics: Clinical diagnosis in outbreak setting, stool hanging-drop/culture or cholera RDT.
-Recommended Management: Immediate aggressive Oral Rehydration Solution (ORS), Zinc supplementation (for children), Doxycycline/Azithromycin as per outbreak protocol, safe chlorinated water and sanitation.
-Hospital Referral Criteria: Any sign of severe dehydration, shock, or persistent vomiting preventing oral rehydration (needs immediate IV Ringer's Lactate).
-Follow-up: Reassess within 1 day (24 hours) and notify district IDSP surveillance immediately.
-

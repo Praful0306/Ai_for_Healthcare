@@ -1,9 +1,0 @@
-ICMR Guideline: Malaria
-Disease: Malaria (Plasmodium vivax / Plasmodium falciparum)
-Key Symptoms: High fever with chills and rigors, intermittent fever spikes, sweating, headache, body aches, nausea, vomiting, splenomegaly, pallor.
-Red Flag / Warning Signs: Altered sensorium, seizures, severe anemia (Hb < 5 g/dL), jaundice, dark urine (hemoglobinuria), respiratory distress, persistent vomiting, inability to drink.
-Screening & Diagnostics: Rapid Diagnostic Test (RDT) for Pf/Pv antigen, peripheral blood smear (thick and thin film).
-Recommended Management: Artemisinin-based Combination Therapy (ACT) for P. falciparum; Chloroquine + 14-day Primaquine (after G6PD check) for P. vivax. Antipyretics (Paracetamol) and oral hydration.
-Hospital Referral Criteria: Any sign of severe/cerebral malaria, pregnancy with fever and positive RDT, or persistent vomiting.
-Follow-up: Reassess in 2 days (48 hours) for fever clearance and adherence.
-

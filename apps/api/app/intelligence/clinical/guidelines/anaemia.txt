@@ -1,9 +1,0 @@
-ICMR Guideline: Anaemia
-Disease: Iron Deficiency / Nutritional Anaemia
-Key Symptoms: Generalized weakness, easy fatigability, pallor of conjunctiva/palms/nail beds, dizziness, shortness of breath on exertion, palpitations, pica, spoon-shaped nails.
-Red Flag / Warning Signs: Hemoglobin < 7 g/dL (severe anaemia), resting breathlessness, pedal edema, chest pain, syncope, pregnancy with Hb < 7 g/dL.
-Screening & Diagnostics: Hemoglobin estimation (digital hemoglobinometer / CBC), peripheral smear.
-Recommended Management: Iron and Folic Acid (IFA) supplementation (Anaemia Mukt Bharat protocol), deworming with Albendazole 400 mg, iron-rich diet (green leafy vegetables, jaggery, pulses, vitamin C).
-Hospital Referral Criteria: Severe anaemia (Hb < 7 g/dL), heart failure signs, or pregnant woman in 3rd trimester with moderate-to-severe anaemia for IV iron/transfusion.
-Follow-up: Reassess in 14 days for IFA tolerance and Hb recheck at 4 weeks.
-

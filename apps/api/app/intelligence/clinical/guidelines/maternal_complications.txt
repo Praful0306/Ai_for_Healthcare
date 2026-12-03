@@ -1,9 +1,0 @@
-ICMR Guideline: Maternal Complications
-Disease: High-Risk Pregnancy / Obstetric Emergency (Pre-eclampsia, PPH, Gestational Anaemia)
-Key Symptoms: Pregnancy with severe headache, blurred vision, epigastric pain, sudden facial/hand swelling, vaginal bleeding, decreased fetal movements, high fever, leaking per vaginum.
-Red Flag / Warning Signs: BP >= 140/90 mmHg in pregnancy, convulsions (eclampsia), vaginal bleeding at any trimester, severe abdominal pain, fever > 38C, absent fetal movement, Hb < 7 g/dL.
-Screening & Diagnostics: BP measurement, urine albumin dipstick, Hemoglobin check, fetal heart rate assessment.
-Recommended Management: Immediate stabilization, left lateral position for transport, Magnesium Sulfate (per medical officer protocol for eclampsia), urgent ambulance (108/102) referral to FRU/CHC.
-Hospital Referral Criteria: ANY maternal danger sign requires IMMEDIATE hospital referral.
-Follow-up: Reassess within 1 day (24 hours) post-referral or ANC visit.
-

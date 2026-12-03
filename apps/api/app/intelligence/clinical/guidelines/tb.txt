@@ -1,9 +1,0 @@
-ICMR Guideline: Tuberculosis (TB)
-Disease: Pulmonary / Extrapulmonary Tuberculosis
-Key Symptoms: Persistent cough for >= 2 weeks, evening rise in temperature, night sweats, unexplained weight loss, loss of appetite, hemoptysis (coughing up blood), chest pain, enlarged lymph nodes.
-Red Flag / Warning Signs: Massive hemoptysis, severe breathlessness, chest pain, extreme cachexia, altered mental status (TB meningitis), spinal pain/weakness.
-Screening & Diagnostics: Sputum AFB microscopy (2 samples: spot and early morning), CBNAAT / TrueNat molecular test, Chest X-ray.
-Recommended Management: Refer to nearest DOTS / NTEP center for standardized 6-month anti-tubercular therapy (2HRZE + 4HRE). Nutritional support and household contact screening.
-Hospital Referral Criteria: Hemoptysis, respiratory distress, suspected MDR-TB, or extrapulmonary complications.
-Follow-up: Reassess in 7 days for sputum test results and DOTS initiation.
-

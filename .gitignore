@@ -1,33 +1,63 @@
-# Python
+# ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
-.venv/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
+*.pyo
+*.pyd
+.Python
 *.egg-info/
 dist/
 build/
+.venv/
+venv/
+env/
 
-# Node / Web
-node_modules/
-apps/web/dist/
-apps/web/.vite/
-playwright-report/
-test-results/
-
-# Env & local secrets & local storage
+# ── Secrets & credentials ────────────────────────────────────────────────────
+*.env
 .env
 .env.local
-.env.production
-*.pem
-*.key
-.local_storage/
-apps/.local_storage/
-apps/api/.local_storage/
+.env.*.local
+firebase-service-account.json
+service-account*.json
+*credentials*.json
+*secret*.json
 
-# IDE & OS
+# ── Database (local data — set up fresh on server) ───────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+backend_restart.log
+
+# ── Node / Frontend ──────────────────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+
+# ── Test & temp files ────────────────────────────────────────────────────────
+test_*.py
+test_*.txt
+test_*.pdf
+*.tmp
+pack_*.py
+check_*.py
+fix_*.py
+
+# ── Uploads (user data) ──────────────────────────────────────────────────────
+sahayak/uploads/
+sahayak/static/uploads/
+
+# ── Archives — never publish the project zip ────────────────────────────────
+*.zip
+
+# ── OS ───────────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# ── IDE ──────────────────────────────────────────────────────────────────────
 .vscode/
 .idea/
+*.swp
+.neon

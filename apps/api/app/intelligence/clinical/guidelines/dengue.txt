@@ -1,9 +1,0 @@
-ICMR Guideline: Dengue
-Disease: Dengue Fever / Dengue Hemorrhagic Fever
-Key Symptoms: Sudden high-grade fever, severe retro-orbital pain (pain behind eyes), intense headache, myalgia, arthralgia (breakbone fever), maculopapular rash, nausea, petechiae.
-Red Flag / Warning Signs: Severe abdominal pain, persistent vomiting, mucosal bleeding (gums, nose), lethargy or restlessness, rapid drop in platelet count, rising hematocrit, cold clammy extremities, hypotension.
-Screening & Diagnostics: NS1 antigen test (days 1-5), IgM MAC-ELISA (after day 5), Complete Blood Count (platelet count and hematocrit).
-Recommended Management: Strict oral hydration (ORS, fluids), Paracetamol for fever. Strictly AVOID NSAIDs (ibuprofen, diclofenac, aspirin) due to bleeding risk.
-Hospital Referral Criteria: Any warning sign, platelet count < 50,000/mm3, bleeding manifestations, or signs of plasma leakage/shock.
-Follow-up: Daily platelet and clinical reassessment for 2 days until afebrile for 48 hours.
-
