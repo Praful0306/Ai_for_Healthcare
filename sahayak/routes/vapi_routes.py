@@ -537,7 +537,7 @@ async def doctor_vapi_context(doctor_id: int):
                      "(SELECT risk_level FROM medical_reports WHERE patient_id=p.id "
                      " ORDER BY created_at DESC LIMIT 1) "
                      "FROM doctor_patient_access dpa JOIN patients p ON p.id=dpa.patient_id "
-                     "WHERE dpa.doctor_id=:did AND dpa.is_active=1"),
+                     "WHERE dpa.doctor_id=:did AND dpa.is_active=TRUE"),
                 {"did": doctor_id}
             ).fetchall()
             high = [r for r in patients if r[3] in ("HIGH","EMERGENCY")]

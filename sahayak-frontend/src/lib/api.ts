@@ -7,6 +7,9 @@
 // Use VITE_API_URL if set (e.g. production), else proxy via /api (Vite dev proxy strips prefix)
 const BASE = (import.meta.env.VITE_API_URL as string) || "/api"
 
+/** Full URL for a backend path (for links the browser opens directly, e.g. PDFs). */
+export const apiUrl = (path: string) => `${BASE}${path}`
+
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 function getToken(): string | null {
@@ -18,7 +21,7 @@ function getToken(): string | null {
       const token = store?.state?.token ?? store?.token
       if (token === "demo_token") return "demo_token"
     }
-  } catch {}
+  } catch { /* bad JSON in storage: fall back below */ }
   return localStorage.getItem("sahayak_token")
 }
 
@@ -64,7 +67,7 @@ async function request<T>(
 
 const get  = <T>(path: string, signal?: AbortSignal) => request<T>("GET",    path, undefined, signal)
 const post = <T>(path: string, body: unknown, signal?: AbortSignal) => request<T>("POST",   path, body, signal)
-const patch = <T>(path: string, body: unknown) => request<T>("PATCH",  path, body)
+export const patch = <T>(path: string, body: unknown) => request<T>("PATCH",  path, body)
 
 async function postForm<T>(path: string, formData: FormData): Promise<T> {
   const token = getToken()

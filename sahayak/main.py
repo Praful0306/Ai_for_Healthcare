@@ -434,7 +434,7 @@ async def update_profile(payload: dict, request: Request):
         if not fuid:
             from services.auth_service import decode_token
             pl = decode_token(token)
-            if pl: uid_int = pl.get("sub")
+            if pl: uid_int = int(pl["sub"]) if str(pl.get("sub", "")).isdigit() else None
 
         from db.database import SessionLocal, User
         db = SessionLocal()
@@ -877,7 +877,7 @@ async def vapi_doctor_data(doctor_id: int):
                      "    WHERE mr.patient_id=p.id ORDER BY mr.created_at DESC LIMIT 1) as last_risk "
                      "FROM doctor_patient_access dpa "
                      "JOIN patients p ON p.id = dpa.patient_id "
-                     "WHERE dpa.doctor_id = :did AND dpa.is_active = 1 "
+                     "WHERE dpa.doctor_id = :did AND dpa.is_active = TRUE "
                      "ORDER BY p.name"), {"did": doctor_id}
             ).fetchall()
 

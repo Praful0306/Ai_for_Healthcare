@@ -65,7 +65,7 @@ class Patient(Base):
     user_id         = Column(Integer, ForeignKey("users.id"), nullable=True, index=True)
     name            = Column(String(100), nullable=False)
     age             = Column(Integer, nullable=False)
-    gender          = Column(String(10), nullable=False)
+    gender          = Column(String(20), nullable=False)
     phone           = Column(String(20), nullable=True)
     email           = Column(String(100), nullable=True)
     village         = Column(String(100), nullable=True)
@@ -244,18 +244,39 @@ def run_migrations():
         ("users",    "village",                 "TEXT"),
         ("users",    "phone",                   "TEXT"),        # ASHA / doctor phone for outbound calls
         ("asha_call_logs", "asha_phone",          "TEXT"),
+        ("appointments", "is_manual",            "INTEGER DEFAULT 0"),
         # asha_call_logs — created in init_db via Base.metadata if model added
         # doctor_patient_access table — ensure columns exist
         ("doctor_patient_access", "is_active",  "INTEGER DEFAULT 1"),
         ("doctor_patient_access", "granted_at", "DATETIME"),
     ]
-    with engine.begin() as conn:
-        for table, column, col_type in migrations:
-            try:
-                conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {col_type}"))
+    is_pg = engine.dialect.name == "postgresql"
+    for table, column, col_type in migrations:
+        if is_pg:
+            # Postgres has no DATETIME type, and a failed ALTER aborts the whole
+            # transaction, so use IF NOT EXISTS and one transaction per column.
+            col_type = col_type.replace("DATETIME", "TIMESTAMP")
+            sql = f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {col_type}"
+        else:
+            sql = f"ALTER TABLE {table} ADD COLUMN {column} {col_type}"
+        try:
+            with engine.begin() as conn:
+                conn.execute(text(sql))
+            if not is_pg:
                 _log.info("Migration: added %s.%s (%s)", table, column, col_type)
-            except Exception:
-                pass  # column already exists — expected
+        except Exception as exc:
+            if is_pg:
+                _log.warning("Migration skipped for %s.%s: %s", table, column, exc)
+            # SQLite: the column already exists — expected
+
+    if is_pg:
+        # Widen columns that older Postgres databases created too narrow.
+        for table, column, new_type in [("patients", "gender", "VARCHAR(20)")]:
+            try:
+                with engine.begin() as conn:
+                    conn.execute(text(f"ALTER TABLE {table} ALTER COLUMN {column} TYPE {new_type}"))
+            except Exception as exc:
+                _log.warning("Could not widen %s.%s: %s", table, column, exc)
 
 
 def init_db():

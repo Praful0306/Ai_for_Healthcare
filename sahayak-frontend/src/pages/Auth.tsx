@@ -53,19 +53,13 @@ const ROLES = [
 ]
 
 const loginSchema = z.object({
-  email:    z.string().email("Invalid email").refine(
-    (e) => e.trim().toLowerCase().endsWith("@gmail.com"),
-    "Only @gmail.com emails are allowed"
-  ),
+  email:    z.string().trim().email("Enter a valid email address"),
   password: z.string().min(6, "Min 6 characters"),
   phone:    z.string().optional(),
 })
 
 const registerSchema = z.object({
-  email:    z.string().email("Invalid email").refine(
-    (e) => e.trim().toLowerCase().endsWith("@gmail.com"),
-    "Only @gmail.com emails are allowed"
-  ),
+  email:    z.string().trim().email("Enter a valid email address"),
   password: z.string().min(6, "Min 6 characters"),
   name:         z.string().min(2, "Min 2 characters"),
   phone:        z.string().optional(),
@@ -108,7 +102,7 @@ export default function Auth() {
     setMode("login")
   }
 
-  // ── Email login (simple — any @gmail.com works) ─────────────────────────
+  // ── Email login (any email; first sign-in creates the account) ───────────
   async function handleLogin(data: LoginForm) {
     if (!role) return
     setLoading(true)
@@ -150,7 +144,10 @@ export default function Auth() {
           toast.success(`Account created automatically! Welcome, ${displayName}!`)
           navigate(ROLE_ROUTES[res.role as Role], { replace: true })
         } catch (regErr) {
-          toast.error(regErr instanceof Error ? regErr.message : "Auto-registration failed")
+          const m = regErr instanceof Error ? regErr.message : ""
+          toast.error(m.includes("already registered")
+            ? "Wrong password for this email. Try again."
+            : (m || "Could not sign in"))
         }
       } else {
         toast.error(err instanceof Error ? err.message : "Login failed")
@@ -160,9 +157,13 @@ export default function Auth() {
     }
   }
 
-  // ── Email register (simple — any @gmail.com works) ──────────────────────
+  // ── Email register (any email) ───────────────────────────────────────────
   async function handleRegister(data: RegisterForm) {
     if (!role) return
+    if (role === "asha" && (data.phone ?? "").replace(/\D/g, "").length < 10) {
+      toast.error("Enter your 10-digit mobile number so patients can be connected to you.")
+      return
+    }
     setLoading(true)
     try {
       // Call backend register
@@ -340,10 +341,10 @@ export default function Auth() {
                   {mode === "login" ? "Sign in to your account" : "Get started in minutes"}
                 </p>
 
-                {/* Gmail notice */}
+                {/* Sign-in notice */}
                 <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-500/10 border border-blue-500/20 mb-6">
                   <Mail className="w-4 h-4 text-blue-400 shrink-0" />
-                  <p className="text-xs text-blue-300">Use any <span className="font-semibold">@gmail.com</span> email to sign in instantly</p>
+                  <p className="text-xs text-blue-300">Sign in with <span className="font-semibold">your own email</span>. New here? Your account is created on first sign-in.</p>
                 </div>
 
                 {/* Register extra fields */}
@@ -367,7 +368,7 @@ export default function Auth() {
                     <div>
                       <Label htmlFor="phone" className="text-gray-300 text-sm mb-1.5 block">
                         Mobile Number
-                        <span className="text-gray-600 font-normal ml-1.5">(optional)</span>
+                        <span className="text-gray-600 font-normal ml-1.5">{role === "asha" ? "(required)" : "(optional)"}</span>
                       </Label>
                       <div className="flex gap-2">
                         <span className="flex items-center px-3 bg-white/5 border border-white/15 rounded-lg text-gray-400 text-sm whitespace-nowrap">🇮🇳 +91</span>
@@ -435,7 +436,7 @@ export default function Auth() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="you@gmail.com"
+                    placeholder="you@example.com"
                     className="bg-white/5 border-white/15 text-white placeholder:text-gray-600 h-11"
                     {...(mode === "login" ? loginForm.register("email") : regForm.register("email"))}
                   />

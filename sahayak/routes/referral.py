@@ -28,15 +28,20 @@ async def create_referral(request: ReferralRequest, db: Session = Depends(get_db
             patient_name=p_name,
             patient_age=p_age,
             patient_gender=p_gender,
-            diagnosis=request.diagnosis,
-            recommendations=request.recommendations,
-            referring_doctor=request.referring_doctor,
-            referred_to=request.referred_to,
-            notes=request.notes,
+            diagnosis=request.diagnosis or "Not specified",
+            recommendations=request.recommendations or (
+                f"Urgency: {request.urgency}. " if request.urgency else ""
+            ) + "Please evaluate and treat as per ICMR guidelines.",
+            referring_doctor=request.referring_doctor or "ASHA Worker",
+            referred_to=request.referred_to or "District Hospital",
+            notes=request.notes or "",
         )
+        filename = os.path.basename(filepath)
         return ReferralResponse(
             message="Referral letter generated successfully",
             file_path=filepath,
+            referral_id=os.path.splitext(filename)[0],
+            pdf_url=f"/referral/download/{filename}",
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"PDF generation failed: {str(e)}")
@@ -45,7 +50,7 @@ async def create_referral(request: ReferralRequest, db: Session = Depends(get_db
 @router.get("/download/{filename}")
 async def download_referral(filename: str):
     """Download a previously generated referral PDF."""
-    filepath = os.path.join("static", "referrals", filename)
+    filepath = os.path.join("static", "referrals", os.path.basename(filename))
     if not os.path.exists(filepath):
         raise HTTPException(status_code=404, detail="Referral PDF not found")
     return FileResponse(filepath, media_type="application/pdf", filename=filename)

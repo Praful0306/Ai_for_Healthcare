@@ -558,7 +558,8 @@ async def book_appointment(req: BookAppointmentRequest, request: Request):
                 text("INSERT INTO appointments "
                      "(doctor_id, patient_id, patient_name, patient_phone, appt_date, "
                      "time_slot, reason, status, firebase_uid, created_at) "
-                     "VALUES (:did, :pid, :pn, :pp, :d, :t, :r, 'confirmed', :fuid, :now)"),
+                     "VALUES (:did, :pid, :pn, :pp, :d, :t, :r, 'confirmed', :fuid, :now) "
+                     "RETURNING id"),
                 {
                     "did":  req.doctor_id,
                     "pid":  req.patient_id,
@@ -571,7 +572,7 @@ async def book_appointment(req: BookAppointmentRequest, request: Request):
                     "now":  datetime.utcnow().isoformat(),
                 }
             )
-            appt_id = result.lastrowid
+            appt_id = result.scalar()
 
         logger.info("Appointment booked: doctor=%d date=%s time=%s", req.doctor_id, req.date, req.time_slot)
         return {
@@ -705,17 +706,13 @@ async def add_manual_appointment(req: ManualAppointmentRequest):
             if existing:
                 return {"success": False, "error": f"Slot {req.time_slot} on {req.date} is already booked"}
 
-            # Ensure is_manual column exists (safe no-op if already present)
-            try:
-                conn.execute(text("ALTER TABLE appointments ADD COLUMN is_manual INTEGER DEFAULT 0"))
-            except Exception:
-                pass  # column already exists
-
+            # is_manual is added at startup by db.database.run_migrations()
             result = conn.execute(
                 text("INSERT INTO appointments "
                      "(doctor_id, patient_id, patient_name, patient_phone, appt_date, "
                      "time_slot, reason, status, is_manual, created_at) "
-                     "VALUES (:did, :pid, :pn, :pp, :d, :t, :r, 'confirmed', 1, :now)"),
+                     "VALUES (:did, :pid, :pn, :pp, :d, :t, :r, 'confirmed', 1, :now) "
+                     "RETURNING id"),
                 {
                     "did": req.doctor_id,
                     "pid": req.patient_id,
@@ -727,10 +724,11 @@ async def add_manual_appointment(req: ManualAppointmentRequest):
                     "now": datetime.utcnow().isoformat(),
                 },
             )
+            new_appt_id = result.scalar()
         logger.info("Manual appt added: doctor=%d %s %s", req.doctor_id, req.date, req.time_slot)
         return {
             "success":  True,
-            "appt_id":  result.lastrowid,
+            "appt_id":  new_appt_id,
             "date":     req.date,
             "time":     req.time_slot,
             "message":  f"Priority appointment added for {req.date} at {req.time_slot}",
@@ -876,11 +874,12 @@ async def voice_register_patient(req: VoiceRegisterRequest):
                 text(
                     "INSERT INTO patients "
                     "(name, phone, age, gender, share_code, share_code_active, created_at) "
-                    "VALUES (:n, :p, :a, 'Not specified', :sc, 1, :now)"
+                    "VALUES (:n, :p, :a, 'Not specified', :sc, TRUE, :now) "
+                    "RETURNING id"
                 ),
                 {"n": name, "p": phone, "a": age, "sc": share, "now": datetime.utcnow().isoformat()},
             )
-            pid = result.lastrowid
+            pid = result.scalar()
 
         logger.info("Voice-registered patient id=%d name=%s", pid, name)
         return {

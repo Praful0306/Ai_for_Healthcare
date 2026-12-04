@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { toast } from "sonner"
-import { Send, Volume2, RotateCcw, UserSearch, Download } from "lucide-react"
+import { Send, Volume2, RotateCcw, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -11,13 +11,13 @@ import { Separator } from "@/components/ui/separator"
 import { RiskBadge } from "@/components/shared/RiskBadge"
 import { DiagPipeline, type PipelineStep } from "@/components/shared/DiagPipeline"
 import { VoiceButton } from "@/components/shared/VoiceButton"
-import { diagnose, getMyPatients, generateReferral, saveReport, type Patient, type DiagnosisResult } from "@/lib/api"
+import { apiUrl, diagnose, getMyPatients, generateReferral, saveReport, type Patient, type DiagnosisResult } from "@/lib/api"
 import { speakText, stopSpeaking } from "@/lib/browserTts"
 import { localDiagnose } from "@/lib/localDiagnose"
 import { ollamaDiagnose } from "@/lib/ollamaDiagnose"
 import { useStore } from "@/store/useStore"
 import { useEffect } from "react"
-import { AlertCircle, CheckCircle2, Pill, Clock, Users, FileOutput, Cpu } from "lucide-react"
+import { AlertCircle, CheckCircle2, Pill, Users, FileOutput, Cpu } from "lucide-react"
 import { isDemoMode, demoGet } from "@/lib/demoStore"
 
 const LANG_OPTIONS = [
@@ -91,30 +91,25 @@ export default function AshaDiagnosis() {
       let res: DiagnosisResult
       setLocalModel(null)
 
-      if (isDemoMode()) {
-        // Demo mode: Ollama (local NPU) → rule-based fallback
+      // Cloud AI first (demo logins too, without a patient id so no real record is touched);
+      // if it can't be reached, local AI (Ollama) → offline rule engine.
+      const demo = isDemoMode()
+      try {
+        res = await diagnose({
+          symptoms,
+          patient_id: !demo && patientId ? parseInt(patientId) : undefined,
+          patient_name: selectedPatient?.name ?? user?.name,
+          vitals: vitals || undefined,
+          lang,
+        })
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : ""
+        const isOffline = msg.includes("Failed to fetch") || msg.includes("NetworkError") ||
+          msg.includes("net::ERR") || msg.includes("timed out") || msg.includes("Backend is starting") ||
+          msg.includes("Rate limit")
+        if (!isOffline && !demo) throw err
+        toast.warning("Cloud AI unreachable — using local AI", { duration: 4000 })
         res = await _runLocalAI(symptoms, vitals, lang, setLocalModel)
-      } else {
-        try {
-          res = await diagnose({
-            symptoms,
-            patient_id: patientId ? parseInt(patientId) : undefined,
-            patient_name: selectedPatient?.name ?? user?.name,
-            vitals: vitals || undefined,
-            lang,
-          })
-        } catch (err) {
-          // Backend offline / Render sleeping → Ollama → rule-based
-          const msg = err instanceof Error ? err.message : ""
-          const isOffline = msg.includes("Failed to fetch") || msg.includes("NetworkError") ||
-            msg.includes("net::ERR") || msg.includes("timed out") || msg.includes("Backend is starting")
-          if (isOffline) {
-            toast.warning("Backend offline — switching to local AI (AMD NPU)", { duration: 4000 })
-            res = await _runLocalAI(symptoms, vitals, lang, setLocalModel)
-          } else {
-            throw err
-          }
-        }
       }
 
       setStep("clinical"); await new Promise(r => setTimeout(r, 200))
@@ -146,7 +141,8 @@ export default function AshaDiagnosis() {
         urgency:    result.risk_level,
         notes:      result.clinical_summary ?? "",
       })
-      toast.success(`Referral generated! ID: ${ref.referral_id}`)
+      toast.success(`Referral letter ready (${ref.referral_id})`)
+      if (ref.pdf_url) window.open(apiUrl(ref.pdf_url), "_blank", "noopener")
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Referral failed")
     } finally {
@@ -410,7 +406,8 @@ async function _runLocalAI(
     const res   = await ollamaDiagnose(symptoms, vitals, lang)
     const model = (res as { _model?: string })._model ?? null
     setModel(model)
-    const { _model: _m, ...clean } = res as typeof res & { _model?: string }
+    const clean = { ...(res as typeof res & { _model?: string }) }
+    delete clean._model
     return clean
   } catch {
     // Ollama unavailable / timeout → rule-based engine always works

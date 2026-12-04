@@ -51,30 +51,24 @@ export default function PatientDiagnosis() {
       let res: DiagnosisResult
       setLocalModel(null)
 
-      if (isDemoMode()) {
-        // Demo mode: Ollama (AMD NPU) → rule-based fallback
+      // Cloud AI first (demo logins too, without a patient id); if it can't be reached,
+      // local AI (Ollama) → offline rule engine.
+      const demo = isDemoMode()
+      try {
+        res = await diagnose({
+          symptoms,
+          patient_id: demo ? undefined : (user?.patient_id ?? undefined),
+          patient_name: user?.name,
+          lang,
+        })
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : ""
+        const isOffline = msg.includes("Failed to fetch") || msg.includes("NetworkError") ||
+          msg.includes("net::ERR") || msg.includes("timed out") ||
+          msg.includes("Backend is starting") || msg.includes("Rate limit")
+        if (!isOffline && !demo) throw err
+        toast.warning("Cloud AI unreachable — using local AI", { duration: 4000 })
         res = await _runLocalAI(symptoms, "", lang, setLocalModel)
-      } else {
-        try {
-          res = await diagnose({
-            symptoms,
-            patient_id: user?.id,
-            patient_name: user?.name,
-            lang,
-          })
-        } catch (err) {
-          // Backend offline / Render sleeping → Ollama (AMD NPU) → rule-based
-          const msg = err instanceof Error ? err.message : ""
-          const isOffline = msg.includes("Failed to fetch") || msg.includes("NetworkError") ||
-            msg.includes("net::ERR") || msg.includes("timed out") ||
-            msg.includes("Backend is starting") || msg.includes("Demo mode")
-          if (isOffline) {
-            toast.warning("Backend offline — switching to local AI (AMD NPU)", { duration: 4000 })
-            res = await _runLocalAI(symptoms, "", lang, setLocalModel)
-          } else {
-            throw err
-          }
-        }
       }
 
       setStep("clinical"); await new Promise((r) => setTimeout(r, 200))
@@ -316,7 +310,8 @@ async function _runLocalAI(
     const res   = await ollamaDiagnose(symptoms, vitals, lang)
     const model = (res as { _model?: string })._model ?? null
     setModel(model)
-    const { _model: _m, ...clean } = res as typeof res & { _model?: string }
+    const clean = { ...(res as typeof res & { _model?: string }) }
+    delete clean._model
     return clean
   } catch {
     // Ollama unavailable / timeout → rule-based engine always works offline

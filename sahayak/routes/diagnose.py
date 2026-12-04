@@ -257,7 +257,7 @@ async def diagnose(request: Request, payload: DiagnoseRequest, db: Session = Dep
                 auth_hdr = request.headers.get("Authorization", "")
                 if auth_hdr.startswith("Bearer "):
                     pl = decode_token(auth_hdr[7:])
-                    if pl: uid_int = pl.get("sub")
+                    if pl: uid_int = int(pl["sub"]) if str(pl.get("sub", "")).isdigit() else None
             except Exception:
                 pass
 
