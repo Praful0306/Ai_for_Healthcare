@@ -246,7 +246,20 @@ export default function Auth() {
       </div>
 
       {/* ── Right panel ─────────────────────────────────────────────────────── */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 min-h-screen lg:min-h-0">
+      <div className="relative flex-1 flex flex-col items-center justify-center px-6 py-12 min-h-screen lg:min-h-0">
+        {/* Back to the main website */}
+        <button
+          type="button"
+          onClick={() => navigate("/")}
+          aria-label="Back to website"
+          className="absolute top-5 right-5 z-10 flex items-center gap-1.5 h-9 px-3.5 rounded-full text-sm font-medium
+                     text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10
+                     transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to website</span>
+        </button>
+
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <button onClick={() => navigate("/")} className="flex items-center gap-2 mb-8 lg:hidden">
