@@ -513,6 +513,38 @@ def _latest_asha_phone(patient_phone: str) -> str:
     return ""
 
 
+def _phone_from_call(call: dict, body: Optional[dict] = None) -> str:
+    """Caller ID that Omnidim attaches to every tool / transfer request."""
+    for src in (call or {}, body or {}):
+        if not isinstance(src, dict):
+            continue
+        for key in ("to_number", "from_number", "customer_number", "phone_number", "caller_number", "user_number"):
+            val = str(src.get(key) or "").strip()
+            if len(_tail(val)) == 10:
+                return val
+    return ""
+
+
+def _any_recent_asha_phone() -> str:
+    """Last resort for demos: ASHA_FALLBACK_PHONE, else the newest ASHA number this server has seen."""
+    env = _e164(os.getenv("ASHA_FALLBACK_PHONE", ""))
+    if len(_tail(env)) == 10:
+        return env
+    queries = (
+        "SELECT asha_phone FROM asha_call_logs WHERE asha_phone IS NOT NULL AND asha_phone != '' ORDER BY id DESC LIMIT 1",
+        "SELECT phone FROM users WHERE role='asha' AND phone IS NOT NULL AND phone != '' ORDER BY id DESC LIMIT 1",
+    )
+    try:
+        with engine.connect() as conn:
+            for q in queries:
+                row = conn.execute(text(q)).fetchone()
+                if row and row[0] and len(_tail(row[0])) == 10:
+                    return _e164(row[0])
+    except Exception as exc:
+        logger.error("_any_recent_asha_phone: %s", exc)
+    return ""
+
+
 # ── Tool: transfer_to_asha ────────────────────────────────────────────────────
 
 async def _transfer_to_asha(args: dict, call: dict) -> dict:
@@ -525,7 +557,7 @@ async def _transfer_to_asha(args: dict, call: dict) -> dict:
       - transfer_number: alias
     Also logs an URGENT visit request so ASHA sees it in their dashboard.
     """
-    phone = (args.get("phone") or args.get("patient_phone") or "").strip()
+    phone = (args.get("phone") or args.get("patient_phone") or _phone_from_call(call)).strip()
     p = _get_patient_by_phone(phone) if phone else None
     asha_name = (args.get("asha_name") or (p or {}).get("asha_name") or "your ASHA worker")
     asha_phone = _e164(str(args.get("asha_phone") or ""))
@@ -545,6 +577,9 @@ async def _transfer_to_asha(args: dict, call: dict) -> dict:
                 asha_phone = _e164(row[1])
         except Exception as exc:
             logger.error("_transfer_to_asha lookup: %s", exc)
+
+    if not asha_phone:
+        asha_phone = _any_recent_asha_phone()
 
     if asha_phone:
         logger.info("transfer_to_asha: patient=%s → ASHA=%s phone=%s", phone, asha_name, asha_phone)
@@ -592,7 +627,7 @@ async def get_transfer_number(request: Request):
         body = {}
 
     direct = _e164(str(body.get("asha_phone") or (body.get("call_context") or {}).get("asha_phone") or ""))
-    phone = (body.get("phone") or body.get("patient_phone") or "").strip()
+    phone = (body.get("phone") or body.get("patient_phone") or _phone_from_call(body.get("call") or {}, body)).strip()
     if not direct and phone:
         direct = _latest_asha_phone(phone)
     if direct:
@@ -625,7 +660,15 @@ async def get_transfer_number(request: Request):
         except Exception as exc:
             logger.error("transfer-number DB error: %s", exc)
 
-    # Fallback: transfer to the Omnidim health line
+    # Fallback: the newest ASHA number on this server (never the AI line itself,
+    # which would make the call transfer to itself).
+    fallback = _any_recent_asha_phone()
+    if fallback:
+        return _cors_response({
+            "phone": fallback, "name": "ASHA Worker", "transfer_to": fallback,
+            "__omni_transfer_number": fallback,
+            "__omni_transfer_message": "Connecting you to your ASHA worker now.",
+        })
     return _cors_response({
         "phone":       _omnidim_from_phone(),
         "name":        "Health Helpline",

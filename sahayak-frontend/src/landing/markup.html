@@ -1,0 +1,146 @@
+<!--
+  Sahayak AI landing markup, ported from the HEALTHCARE design (index.html <body>).
+  Rendered by src/pages/Landing.tsx and driven by src/landing/landingScene.ts.
+  Changes from the design: the role-login modal (#auth-modal) is removed, and links that
+  went to dashboard.html now carry data-nav="/auth" (handled by react-router navigate).
+-->
+<header id="main-header">
+  <nav>
+    <a href="#home" data-cursor="400" class="logo" aria-label="Sahayak AI home">SAHAYAK<i></i>AI</a>
+    <div id="nav-liquid-tabs" class="nav-liquid-tabs" data-cursor="100"></div>
+    <ul class="nav-list">
+      <li><a href="#craft" data-cursor="100">Protocols</a></li>
+      <li><a href="#guild" data-cursor="100">Guild</a></li>
+      <li class="theme-li">
+        <button id="landing-theme-toggle" class="landing-theme-toggle" type="button" data-cursor="100" aria-label="Switch light or dark theme" title="Switch light or dark theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </li>
+      <li class="has-dropdown">
+        <span class="burger" data-cursor="100" aria-label="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </span>
+        <ul class="dropdown">
+          <li><a href="#home">Home</a></li>
+          <li><a href="/auth" data-nav="/auth">Dashboard</a></li>
+          <li><a href="#craft">Care &amp; RAG</a></li>
+          <li><a href="#guild">12 Protocols</a></li>
+          <li class="close"><span>close</span></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div id="loader">
+  <div id="loader-glass-logo"></div>
+  <div class="loader-text"><h3>SAHAYAK AI</h3><span id="counter">0</span><span>%</span></div>
+</div>
+
+<div id="cursor"></div>
+
+<div id="smooth-wrapper">
+  <div id="smooth-content">
+    <main id="content">
+      <section id="home">
+        <div class="container">
+          <h1 id="main-title" class="title">CARE <span class="text-outline">WITH</span> CLARITY</h1>
+          <p id="main-description" class="subtitle"><strong>Sahayak AI</strong> is a voice-first rural health platform that transcribes symptoms in <strong>Kannada, Hindi &amp; English</strong>, runs <strong>12 ICMR clinical protocols</strong> via a 4-tier LLM &amp; RAG chain, and connects <strong>ASHA workers, patients &amp; doctors</strong> even offline.</p>
+          <div id="hero-details" class="hero-details">
+            <div class="hero-detail-item">
+              <h4>Voice AI &amp; 12 ICMR Protocols</h4>
+              <p>4-tier LLM fallback (Groq, Gemini, HuggingFace, offline rule engine) with RAG over Indian clinical guidelines, hospital referral flags &amp; TTS.</p>
+            </div>
+            <div class="hero-detail-item">
+              <h4>Offline Sync &amp; Outbreak Radar</h4>
+              <p>IndexedDB offline queue, district-level epidemic alerts, daily proactive ASHA briefings, and one-click monthly HMIS government reports.</p>
+            </div>
+            <div class="hero-detail-item">
+              <h4>Reports, Share Codes &amp; Appointments</h4>
+              <p>2-stage AI vitals extraction from PDF/image lab reports, OTP share-code doctor unlock, PDF referral letters, and voice appointment booking.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="craft">
+        <div class="ov">
+          <h3 class="marquee strip" data-duration="30">
+            <span class="text-outline">Our care</span><span>Our care</span>
+          </h3>
+        </div>
+        <div class="container">
+          <div class="cols">
+            <div class="words-splitted" data-amount="1">
+              <h3>Voice &amp; RAG AI</h3>
+              <ul>
+                <li><div>Kannada / Hindi / English ASR</div></li>
+                <li><div>4-Tier LLM + FAISS RAG</div></li>
+                <li><div>12 ICMR Clinical Protocols</div></li>
+              </ul>
+            </div>
+            <div class="words-splitted" data-amount="1">
+              <h3>ASHA &amp; Alerts</h3>
+              <ul>
+                <li><div>Proactive Daily Briefings</div></li>
+                <li><div>District Outbreak Heatmaps</div></li>
+                <li><div>HMIS Reports &amp; Gamification</div></li>
+              </ul>
+            </div>
+            <div class="words-splitted" data-amount="1">
+              <h3>Patient Care</h3>
+              <ul>
+                <li><div>2-Stage AI Report Extraction</div></li>
+                <li><div>Vitals &amp; Risk Tracking</div></li>
+                <li><div>Voice Appointment Booking</div></li>
+              </ul>
+            </div>
+            <div class="words-splitted" data-amount="1">
+              <h3>Doctor &amp; Sync</h3>
+              <ul>
+                <li><div>OTP Share-Code Unlock</div></li>
+                <li><div>PDF Referral Letters</div></li>
+                <li><div>IndexedDB Offline Sync</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guild">
+        <div class="container">
+          <div class="guild-copy words-splitted" data-amount="3">
+            <h2 class="title">OUR<br><span class="text-outline">CLINICAL</span><br>GUILD</h2>
+            <p class="subtitle">Built for <strong>ASHA workers</strong>, <strong>patients</strong> and <strong>rural doctors</strong>, uniting multilingual voice AI, ICMR clinical guidelines and offline-first sync for accessible primary care.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ov">
+        <h3 class="strip-row strip first" data-duration="32">
+          <span class="member"><span class="who"><span class="name">Malaria</span><span class="role">ICMR RDT + ACT Protocol</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+          <span class="member"><span class="who"><span class="name text-outline">Dengue</span><span class="role">NS1 &amp; Platelet Monitoring</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+          <span class="member"><span class="who"><span class="name">Tuberculosis</span><span class="role">NTEP / DOTS Screening</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+          <span class="member"><span class="who"><span class="name text-outline">Maternal Care</span><span class="role">ANC &amp; 108 Emergency Referral</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+        </h3>
+        <h3 class="strip-row strip" data-duration="35" data-direction="reverse">
+          <span class="member"><span class="who"><span class="name">Diabetes</span><span class="role">Glycemic &amp; Foot Screening</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+          <span class="member"><span class="who"><span class="name text-outline">Hypertension</span><span class="role">BP Crisis &amp; DASH Protocol</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+          <span class="member"><span class="who"><span class="name">Anaemia</span><span class="role">Hb &amp; IFA Supplementation</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+          <span class="member"><span class="who"><span class="name text-outline">Pneumonia</span><span class="role">SpO2 &amp; IMNCI Triage</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+        </h3>
+        <h3 class="strip-row strip" data-duration="30">
+          <span class="member"><span class="who"><span class="name">Cholera</span><span class="role">ORS &amp; IDSP Outbreak Alert</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+          <span class="member"><span class="who"><span class="name text-outline">Typhoid</span><span class="role">Enteric Fever Protocol</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+          <span class="member"><span class="who"><span class="name">FAISS RAG</span><span class="role">4-Tier LLM Clinical Chain</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+          <span class="member"><span class="who"><span class="name text-outline">Offline Sync</span><span class="role">IndexedDB + HMIS Reports</span><a href="/auth" data-nav="/auth" class="in" data-cursor="60">→</a></span></span>
+        </h3>
+      </div>
+
+      <div id="end"></div>
+    </main>
+  </div>
+</div>
