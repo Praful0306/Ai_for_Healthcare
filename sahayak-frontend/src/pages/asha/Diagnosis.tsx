@@ -156,7 +156,7 @@ export default function AshaDiagnosis() {
     let saved = false
     if (patientId) {
       try {
-        await saveReport({
+        const saveRes = await saveReport({
           patient_id: parseInt(patientId),
           symptoms,
           notes: vitals || undefined,
@@ -168,6 +168,7 @@ export default function AshaDiagnosis() {
           is_ai_extracted: 1,
         })
         saved = true
+        if (saveRes.queued) toast.info("Offline: report saved on this device. It will upload to the cloud when you are back online.")
       } catch (err) {
         toast.warning(err instanceof Error ? `Database save failed: ${err.message}` : "Database save failed")
       }
