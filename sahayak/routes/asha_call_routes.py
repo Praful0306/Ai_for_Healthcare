@@ -113,7 +113,9 @@ def _parse_body(body: dict, tool_override: str = "") -> tuple[str, dict, dict]:
         args = args_wrapped if isinstance(args_wrapped, dict) else {}
     else:
         # Flat body (Omnidim direct integration) — strip meta fields
-        args = {k: v for k, v in body.items() if k not in _META_KEYS}
+        # With ?tool= in the URL, "name" is the caller's name, not the tool name.
+        skip = _META_KEYS - {"name"} if tool_override else _META_KEYS
+        args = {k: v for k, v in body.items() if k not in skip}
 
     call = body.get("call") or body.get("callInfo") or {}
     context = {}
@@ -208,18 +210,19 @@ def _save_call_log(
                     "INSERT INTO asha_call_logs "
                     "(direction, call_type, patient_id, patient_phone, asha_id, asha_phone, "
                     " omnidim_call_id, health_update, symptoms, visit_requested, urgency, created_at) "
-                    "VALUES (:dir, :ct, :pid, :pp, :aid, :ap, :oid, :hu, :sy, :vr, :urg, :now)"
+                    "VALUES (:dir, :ct, :pid, :pp, :aid, :ap, :oid, :hu, :sy, :vr, :urg, :now) "
+                    "RETURNING id"
                 ),
                 {
                     "dir": direction, "ct": call_type, "pid": patient_id,
                     "pp": patient_phone, "aid": asha_id, "ap": asha_phone or None,
                     "oid": omnidim_call_id,
                     "hu": health_update, "sy": symptoms,
-                    "vr": 1 if visit_requested else 0, "urg": urgency,
+                    "vr": bool(visit_requested), "urg": urgency,
                     "now": dt.utcnow().isoformat(),
                 },
             )
-            return result.lastrowid or 0
+            return result.scalar() or 0
     except Exception as exc:
         logger.error("_save_call_log: %s", exc)
         return 0
@@ -525,6 +528,26 @@ def _phone_from_call(call: dict, body: Optional[dict] = None) -> str:
     return ""
 
 
+def _ctx_asha_phone(*srcs) -> str:
+    """ASHA number sent in call_context / custom variables when the call was dispatched."""
+    for src in srcs:
+        if not isinstance(src, dict):
+            continue
+        for holder in (src, src.get("call_context"), src.get("custom_variables"), src.get("context")):
+            if isinstance(holder, dict):
+                val = _e164(str(holder.get("asha_phone") or ""))
+                if len(_tail(val)) == 10:
+                    return val
+    return ""
+
+
+def _not_patient(asha_phone: str, patient_phone: str) -> str:
+    """Drop a 'transfer' number that is really the patient's own number."""
+    if asha_phone and patient_phone and _tail(asha_phone) == _tail(patient_phone):
+        return ""
+    return asha_phone
+
+
 def _any_recent_asha_phone() -> str:
     """Last resort for demos: ASHA_FALLBACK_PHONE, else the newest ASHA number this server has seen."""
     env = _e164(os.getenv("ASHA_FALLBACK_PHONE", ""))
@@ -560,10 +583,12 @@ async def _transfer_to_asha(args: dict, call: dict) -> dict:
     phone = (args.get("phone") or args.get("patient_phone") or _phone_from_call(call)).strip()
     p = _get_patient_by_phone(phone) if phone else None
     asha_name = (args.get("asha_name") or (p or {}).get("asha_name") or "your ASHA worker")
-    asha_phone = _e164(str(args.get("asha_phone") or ""))
+    asha_phone = _not_patient(_e164(str(args.get("asha_phone") or "")), phone)
+    if not asha_phone:
+        asha_phone = _not_patient(_ctx_asha_phone(call, args), phone)
 
     if not asha_phone and phone:
-        asha_phone = _latest_asha_phone(phone)
+        asha_phone = _not_patient(_latest_asha_phone(phone), phone)
 
     if not asha_phone and p and p.get("asha_worker_id"):
         try:
@@ -578,8 +603,9 @@ async def _transfer_to_asha(args: dict, call: dict) -> dict:
         except Exception as exc:
             logger.error("_transfer_to_asha lookup: %s", exc)
 
+    asha_phone = _not_patient(asha_phone, phone)
     if not asha_phone:
-        asha_phone = _any_recent_asha_phone()
+        asha_phone = _not_patient(_any_recent_asha_phone(), phone)
 
     if asha_phone:
         logger.info("transfer_to_asha: patient=%s → ASHA=%s phone=%s", phone, asha_name, asha_phone)
@@ -626,10 +652,11 @@ async def get_transfer_number(request: Request):
     except Exception:
         body = {}
 
-    direct = _e164(str(body.get("asha_phone") or (body.get("call_context") or {}).get("asha_phone") or ""))
     phone = (body.get("phone") or body.get("patient_phone") or _phone_from_call(body.get("call") or {}, body)).strip()
+    direct = _not_patient(_e164(str(body.get("asha_phone") or "")), phone) or \
+        _not_patient(_ctx_asha_phone(body, body.get("call") or {}), phone)
     if not direct and phone:
-        direct = _latest_asha_phone(phone)
+        direct = _not_patient(_latest_asha_phone(phone), phone)
     if direct:
         return _cors_response({
             "phone": direct,
@@ -648,7 +675,7 @@ async def get_transfer_number(request: Request):
                     text("SELECT full_name, phone FROM users WHERE id=:aid"),
                     {"aid": p["asha_worker_id"]},
                 ).fetchone()
-            if row and row[1]:
+            if row and row[1] and _not_patient(_e164(row[1]), phone):
                 asha_phone = _e164(row[1])
                 return _cors_response({
                     "phone":       asha_phone,
@@ -662,7 +689,7 @@ async def get_transfer_number(request: Request):
 
     # Fallback: the newest ASHA number on this server (never the AI line itself,
     # which would make the call transfer to itself).
-    fallback = _any_recent_asha_phone()
+    fallback = _not_patient(_any_recent_asha_phone(), phone)
     if fallback:
         return _cors_response({
             "phone": fallback, "name": "ASHA Worker", "transfer_to": fallback,
@@ -753,6 +780,50 @@ async def asha_trigger_outbound_call(request: Request):
         if not patient_phone.startswith("+"):
             patient_phone = "+91" + patient_phone.lstrip("0")
 
+    # Who is calling: the signed-in ASHA (from the token) first, then the
+    # patient's assigned ASHA. Without this the voice agent had no number to
+    # transfer to and guessed one (it dialled the patient back).
+    token_uid = None
+    auth_hdr = request.headers.get("Authorization", "")
+    if auth_hdr.startswith("Bearer "):
+        try:
+            from services.auth_service import decode_token
+            pl = decode_token(auth_hdr[7:]) or {}
+            if str(pl.get("sub", "")).isdigit() and pl.get("role") in (None, "asha"):
+                token_uid = int(pl["sub"])
+        except Exception:
+            pass
+    if not asha_id and patient_id and str(patient_id).isdigit():
+        try:
+            with engine.connect() as conn:
+                pr = conn.execute(
+                    text("SELECT asha_worker_id FROM patients WHERE id=:pid"),
+                    {"pid": int(patient_id)},
+                ).fetchone()
+            if pr and pr[0]:
+                asha_id = pr[0]
+        except Exception:
+            pass
+    if token_uid:
+        asha_id = token_uid
+
+    # The number the ASHA typed at sign-in wins, then the number saved on their account.
+    asha_phone = _e164(str(body.get("asha_phone") or ""))
+    if asha_phone == _e164(patient_phone):
+        asha_phone = ""          # never transfer the patient to themselves
+    if not asha_phone and asha_id:
+        try:
+            with engine.connect() as conn:
+                ar = conn.execute(
+                    text("SELECT phone FROM users WHERE id=:aid"), {"aid": asha_id}
+                ).fetchone()
+            if ar and ar[0]:
+                asha_phone = ar[0].strip()
+                if not asha_phone.startswith("+"):
+                    asha_phone = "+91" + asha_phone.lstrip("0")
+        except Exception:
+            pass
+
     agent_id = _omnidim_asha_agent() or body.get("agent_id", "")
     if not agent_id:
         # Demo mode — log the call intent without actually dialling
@@ -763,6 +834,7 @@ async def asha_trigger_outbound_call(request: Request):
             asha_id=asha_id,
             call_type=call_type,
             health_update=custom_msg or f"ASHA {asha_name} initiated {call_type} call",
+            asha_phone=asha_phone,
         )
         logger.info(
             "ASHA outbound DEMO: patient=%s phone=%s type=%s",
@@ -788,21 +860,6 @@ async def asha_trigger_outbound_call(request: Request):
         "reminder":     f"Hello {patient_name}! {asha_name} wanted to remind you about your upcoming health check-up. Will you be attending?",
     }
     first_message = custom_msg or FIRST_MSGS.get(call_type, FIRST_MSGS["health_check"])
-
-    # The number the ASHA typed at sign-in wins, then the number saved on their account.
-    asha_phone = _e164(str(body.get("asha_phone") or ""))
-    if not asha_phone and asha_id:
-        try:
-            with engine.connect() as conn:
-                ar = conn.execute(
-                    text("SELECT phone FROM users WHERE id=:aid"), {"aid": asha_id}
-                ).fetchone()
-            if ar and ar[0]:
-                asha_phone = ar[0].strip()
-                if not asha_phone.startswith("+"):
-                    asha_phone = "+91" + asha_phone.lstrip("0")
-        except Exception:
-            pass
 
     # Call Omnidim outbound API
     # Endpoint: POST https://backend.omnidim.io/api/v1/calls/dispatch

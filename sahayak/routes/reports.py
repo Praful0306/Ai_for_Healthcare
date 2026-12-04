@@ -8,6 +8,7 @@ v3.1 additions:
 from typing import List, Optional
 import os
 import logging
+from datetime import datetime
 
 from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Request
 from sqlalchemy.orm import Session
@@ -246,14 +247,15 @@ async def save_full_report(
                          symptoms, medical_history, diagnosis,
                          medications, notes, risk_level, is_ai_extracted,
                          report_title, report_type,
-                         firebase_uid, asha_worker_id)
+                         firebase_uid, asha_worker_id, created_at)
                     VALUES
                         (:patient_id, :bp, :hr, :temp, :spo2, :weight_kg,
                          :sugar_fasting, :sugar_post, :hemoglobin, :creatinine, :cholesterol,
                          :symptoms, :medical_history, :diagnosis,
                          :medications, :notes, :risk_level, :is_ai_extracted,
                          :report_title, :report_type,
-                         :firebase_uid, :asha_worker_id)
+                         :firebase_uid, :asha_worker_id, :created_at)
+                    RETURNING id
                 """),
                 {
                     "patient_id":      payload.patient_id if payload.patient_id and payload.patient_id > 0 else None,
@@ -278,9 +280,10 @@ async def save_full_report(
                     "report_type":     payload.report_type or "general",
                     "firebase_uid":    payload.firebase_uid or "",
                     "asha_worker_id":  payload.asha_worker_id,
+                    "created_at":      datetime.utcnow(),
                 },
             )
-            new_id = result.lastrowid
+            new_id = result.scalar()
 
         logger.info("Report saved to DB: id=%s patient_id=%s type=%s",
                     new_id, payload.patient_id, payload.report_type or "general")

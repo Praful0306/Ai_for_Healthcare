@@ -57,13 +57,13 @@ async def access_patient(
             conn.execute(
                 text(
                     "INSERT INTO doctor_patient_access (doctor_id, patient_id, is_active, granted_at) "
-                    "VALUES (:did, :pid, 1, CURRENT_TIMESTAMP)"
+                    "VALUES (:did, :pid, TRUE, CURRENT_TIMESTAMP)"
                 ),
                 {"did": doctor.id, "pid": patient.id},
             )
         else:
             conn.execute(
-                text("UPDATE doctor_patient_access SET is_active=1 WHERE id=:id"),
+                text("UPDATE doctor_patient_access SET is_active=TRUE WHERE id=:id"),
                 {"id": existing[0]},
             )
 
@@ -86,12 +86,13 @@ async def get_my_patients(
         rows = db.execute(
             text(
                 "SELECT patient_id FROM doctor_patient_access "
-                "WHERE doctor_id = :did AND (is_active IS NULL OR is_active != 0)"
+                "WHERE doctor_id = :did AND (is_active IS NULL OR is_active = TRUE)"
             ),
             {"did": doctor.id},
         ).fetchall()
     except Exception as exc:
         _log.error("get_my_patients query failed: %s", exc)
+        db.rollback()
         # Fallback: return all access records for this doctor ignoring is_active
         try:
             rows = db.execute(

@@ -320,19 +320,40 @@ async def generate_diagnosis(
         llm_diagnosis=llm_data.get("disease_name")
     )
 
-    # Step 4: Final Merge — clinical engine overrides risk and summary completely
+    # Step 3b: Symptom triage — the clinical engine scores vitals only, so read the
+    # symptoms for danger signs too and keep the higher of the two risk levels.
+    from .symptom_triage import symptom_triage, merge_risk
+    triage = symptom_triage(symptoms, patient_context)
+    risk_level = merge_risk(clinical["risk_level"], triage["level"])
+    if llm_data.get("refer_to_hospital") is True:
+        risk_level = merge_risk(risk_level, "MEDIUM")
+
+    recommendations = clinical["recommendations"]
+    summary = clinical["clinical_summary"]
+    red_flags = triage["red_flags"] + clinical["red_flags"]
+    if risk_level != clinical["risk_level"]:
+        # Symptoms drive the risk: lead with symptom advice, drop routine-checkup advice.
+        recommendations = triage["recommendations"] + (
+            clinical["recommendations"] if clinical["risk_level"] != "LOW" else []
+        )
+        found = "; ".join(triage["red_flags"]) or "symptoms that need a doctor's review"
+        summary = (
+            f"SYMPTOM ASSESSMENT: {risk_level} risk — {found}.\n\n" + summary
+        ).replace("RISK LEVEL: " + clinical["risk_level"], "VITALS RISK: " + clinical["risk_level"])
+
+    # Step 4: Final Merge
     result = {
-        "risk_level"           : clinical["risk_level"],
+        "risk_level"           : risk_level,
         "disease_name"         : clinical["safe_diagnosis"],
         "confidence_pct"       : clinical["confidence_pct"],
-        "clinical_summary"     : clinical["clinical_summary"],
-        "recommendations"      : clinical["recommendations"],
-        "red_flags"            : clinical["red_flags"],
+        "clinical_summary"     : summary,
+        "recommendations"      : recommendations,
+        "red_flags"            : red_flags,
         "interpreted_vitals"   : clinical["interpreted"],
-        "refer_to_hospital"    : (clinical["risk_level"] in ("HIGH", "EMERGENCY")),
+        "refer_to_hospital"    : (risk_level in ("HIGH", "EMERGENCY")),
         "medications_suggested": llm_data.get("medications_suggested", []),
-        "warning_signs"        : clinical["red_flags"] + llm_data.get("warning_signs", []),
-        "followup_days"        : 1 if clinical["risk_level"] == "HIGH" else 7,
+        "warning_signs"        : red_flags + llm_data.get("warning_signs", []),
+        "followup_days"        : 1 if risk_level in ("HIGH", "EMERGENCY") else (2 if risk_level == "MEDIUM" else 7),
         "sources"              : [
             "ICMR Standard Treatment Guidelines 2022",
             "WHO Clinical Protocols 2023",

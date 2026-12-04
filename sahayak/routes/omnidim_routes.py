@@ -127,7 +127,9 @@ def _parse_body(body: dict, tool_override: str = "") -> tuple[str, dict, dict]:
     if args_wrapped is not None:
         args = args_wrapped if isinstance(args_wrapped, dict) else {}
     else:
-        args = {k: v for k, v in body.items() if k not in _APPT_META_KEYS}
+        # With ?tool= in the URL, "name" is the caller's name, not the tool name.
+        skip = _APPT_META_KEYS - {"name"} if tool_override else _APPT_META_KEYS
+        args = {k: v for k, v in body.items() if k not in skip}
     call = body.get("call") or body.get("callInfo") or {}
     return name.strip(), args, call
 
@@ -225,7 +227,8 @@ async def _register_patient(args: dict, call: dict) -> str:
                 text(
                     "INSERT INTO patients "
                     "(name, phone, age, gender, share_code, share_code_active, created_at) "
-                    "VALUES (:n, :p, :a, 'Not specified', :sc, 1, :now)"
+                    "VALUES (:n, :p, :a, 'Not specified', :sc, TRUE, :now) "
+                    "RETURNING id"
                 ),
                 {
                     "n":   name,
@@ -235,7 +238,7 @@ async def _register_patient(args: dict, call: dict) -> str:
                     "now": dt.utcnow().isoformat(),
                 },
             )
-            pid = result.lastrowid
+            pid = result.scalar()
 
         logger.info("Omnidim: new patient id=%d name=%s phone=%s", pid, name, phone)
         return (
@@ -390,7 +393,8 @@ async def _book_appointment(args: dict, call: dict) -> str:
                     "INSERT INTO appointments "
                     "(doctor_id, patient_id, patient_name, patient_phone, "
                     " appt_date, time_slot, reason, status, created_at) "
-                    "VALUES (:did, :pid, :pn, :pp, :d, :t, :r, 'confirmed', :now)"
+                    "VALUES (:did, :pid, :pn, :pp, :d, :t, :r, 'confirmed', :now) "
+                    "RETURNING id"
                 ),
                 {
                     "did": doctor_id,
@@ -403,7 +407,7 @@ async def _book_appointment(args: dict, call: dict) -> str:
                     "now": dt.utcnow().isoformat(),
                 },
             )
-            appt_id = result.lastrowid
+            appt_id = result.scalar()
 
         logger.info(
             "Omnidim booked: appt_id=%d doctor=%d date=%s time=%s patient=%s",

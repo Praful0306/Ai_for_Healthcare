@@ -121,11 +121,14 @@ class ReferralRequest(BaseModel):
     referring_doctor: Optional[str] = "ASHA Worker"
     referred_to: Optional[str] = "District Hospital"
     notes: Optional[str] = None
+    urgency: Optional[str] = None
 
 
 class ReferralResponse(BaseModel):
     message: str
     file_path: str
+    referral_id: Optional[str] = None
+    pdf_url: Optional[str] = None
 
 
 # ── Medical Reports ───────────────────────────────────────────────────────────
