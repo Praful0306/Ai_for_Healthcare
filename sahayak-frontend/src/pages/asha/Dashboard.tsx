@@ -258,7 +258,6 @@ export default function AshaDashboard() {
   return (
     <div
       className="min-h-screen relative"
-      style={{ background: "#080810" }}
     >
       {/* Orange glow blob top-right */}
       <div
