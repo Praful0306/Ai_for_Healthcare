@@ -292,7 +292,7 @@ function spring(t, response) {
 
 export async function mountLiquidGlassLogoReveal(
   container: HTMLElement | null,
-  { signal }: { signal?: AbortSignal } = {}
+  { signal, dark = false }: { signal?: AbortSignal; dark?: boolean } = {}
 ): Promise<() => void> {
   if (!container || signal?.aborted) return () => {};
   const canvas = document.createElement("canvas");
@@ -431,9 +431,15 @@ export async function mountLiquidGlassLogoReveal(
     for (const [k, v] of Object.entries(vals)) {
       if (k !== "uCenter" && U[k]) gl.uniform1f(U[k], v);
     }
-    gl.uniform3f(U.uBg, 0.961, 0.965, 0.973);        // #f5f6f8 Light Porcelain
-    gl.uniform3f(U.uPlateCol, 1.0, 1.0, 1.0);        // #ffffff White Plate
-    gl.uniform3f(U.uLogoCol, 0.059, 0.463, 0.431);   // #0f766e Clinical Teal
+    if (dark) {
+      gl.uniform3f(U.uBg, 0.043, 0.067, 0.125);      // #0b1120 Night Ink
+      gl.uniform3f(U.uPlateCol, 0.118, 0.161, 0.231); // #1e293b Slate Plate
+      gl.uniform3f(U.uLogoCol, 0.176, 0.831, 0.749);  // #2dd4bf Bright Teal
+    } else {
+      gl.uniform3f(U.uBg, 0.961, 0.965, 0.973);      // #f5f6f8 Light Porcelain
+      gl.uniform3f(U.uPlateCol, 1.0, 1.0, 1.0);      // #ffffff White Plate
+      gl.uniform3f(U.uLogoCol, 0.059, 0.463, 0.431); // #0f766e Clinical Teal
+    }
 
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (T < 3.4) raf = requestAnimationFrame(frame);

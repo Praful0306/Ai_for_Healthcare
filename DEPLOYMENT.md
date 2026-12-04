@@ -9,6 +9,8 @@
 
 Order: **Neon → Render → Vercel → Omnidim check → test call.**
 
+**Fast path:** fill in `deploy/render.env.example` and `deploy/vercel.env.example` (blanks = your keys), then paste each file into Render → Environment → *Add from .env* and Vercel → Settings → Environment Variables (paste). Do not commit the filled-in copies.
+
 > Never paste real keys into git, README files or chat. Put them only in the Render and Vercel dashboards. Every value below is a placeholder.
 
 ---

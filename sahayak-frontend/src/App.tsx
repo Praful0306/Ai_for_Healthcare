@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom"
 import { lazy, Suspense, useEffect } from "react"
 import { isDemoMode, seedDemoData } from "@/lib/demoStore"
 import { Toaster } from "sonner"
@@ -6,6 +6,8 @@ import { AnimatePresence } from "framer-motion"
 import { useStore } from "@/store/useStore"
 import AppLayout from "@/components/layout/AppLayout"
 import SyncManager from "@/components/shared/SyncManager"
+import { ThemeRouteSync, ThemeToggle } from "@/components/shared/ThemeToggle"
+import { useTheme } from "@/lib/themeMode"
 
 // ── Lazy pages ────────────────────────────────────────────────────────────────
 const Landing      = lazy(() => import("@/pages/Landing"))
@@ -66,6 +68,20 @@ function PageLoader() {
   )
 }
 
+/** Sign-in pages have no top bar, so they get a floating theme switch. */
+function AuthThemeToggle() {
+  const { pathname } = useLocation()
+  return pathname.startsWith("/auth") ? <ThemeToggle floating /> : null
+}
+
+function ThemedToaster() {
+  const theme = useTheme()
+  const style = theme === "dark"
+    ? { background: "#1a1a22", border: "1px solid #2a2a35", color: "#f3f4f6" }
+    : { background: "#ffffff", border: "1px solid #e2e8f0", color: "#0f172a" }
+  return <Toaster position="top-right" toastOptions={{ style }} />
+}
+
 export default function App() {
   useEffect(() => {
     if (isDemoMode()) seedDemoData()
@@ -74,6 +90,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <SyncManager />
+      <ThemeRouteSync />
+      <AuthThemeToggle />
       <Suspense fallback={<PageLoader />}>
         <AnimatePresence mode="wait">
           <Routes>
@@ -126,12 +144,7 @@ export default function App() {
         </AnimatePresence>
       </Suspense>
 
-      <Toaster
-        position="top-right"
-        toastOptions={{
-          style: { background: "#1a1a22", border: "1px solid #2a2a35", color: "#f3f4f6" },
-        }}
-      />
+      <ThemedToaster />
     </BrowserRouter>
   )
 }

@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion"
 import { Wifi, WifiOff, Cpu, Bell, Sun, Moon, Menu, Zap, ChevronRight } from "lucide-react"
-import { useStore } from "@/store/useStore"
+import { toggleTheme, useTheme } from "@/lib/themeMode"
 import { useOffline } from "@/hooks/useOffline"
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
@@ -40,7 +40,7 @@ interface TopbarProps {
 }
 
 export function Topbar({ onMobileMenu }: TopbarProps) {
-  const { theme, toggleTheme, npuActive } = useStore()
+  const theme = useTheme()
   const { isOnline } = useOffline()
   const location = useLocation()
   const title = PAGE_TITLES[location.pathname] ?? "Sahayak AI"
@@ -102,28 +102,6 @@ export function Topbar({ onMobileMenu }: TopbarProps) {
       {/* ── Status pills ─────────────────────────────────────────────────────── */}
       <div className="hidden sm:flex items-center gap-2">
 
-        {/* NPU status */}
-        <div
-          className={`flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-full border transition-all duration-300 ${
-            npuActive
-              ? "text-brand-400"
-              : "text-gray-600"
-          }`}
-          style={{
-            background: npuActive ? "rgba(249,115,22,0.08)" : "rgba(255,255,255,0.025)",
-            border: npuActive ? "1px solid rgba(249,115,22,0.25)" : "1px solid rgba(255,255,255,0.06)",
-          }}
-        >
-          <Cpu className="w-3 h-3" />
-          <span className="hidden md:inline font-medium">AMD NPU</span>
-          {npuActive && (
-            <span
-              className="w-1.5 h-1.5 rounded-full animate-pulse"
-              style={{ background: "#f97316", boxShadow: "0 0 6px rgba(249,115,22,0.9)" }}
-            />
-          )}
-        </div>
-
         {/* Groq AI status */}
         <div
           className="hidden lg:flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-full"
@@ -163,6 +141,8 @@ export function Topbar({ onMobileMenu }: TopbarProps) {
           variant="ghost"
           size="icon"
           onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           className="w-8 h-8 rounded-xl text-gray-500 hover:text-white hover:bg-white/[0.06] transition-all duration-200"
         >
           {theme === "dark"

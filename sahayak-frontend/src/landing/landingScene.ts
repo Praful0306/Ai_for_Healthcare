@@ -38,6 +38,7 @@ import landingCss from "./landing.css?inline";
 import landingMarkup from "./markup.html?raw";
 import { mountLiquidGlassLogoReveal } from "./LiquidGlassLogoReveal";
 import { mountLiquidGlassTabBar, type LandingRole } from "./LiquidGlassTabBar";
+import { currentTheme, subscribeTheme, toggleTheme } from "@/lib/themeMode";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
@@ -114,6 +115,7 @@ const fragmentShader = /* glsl */ `
   uniform float uOpacity;
   uniform vec3 uColorA;
   uniform vec3 uColorD;
+  uniform vec3 uColorM;
 
   varying float vOpacity;
   varying float vScale;
@@ -149,7 +151,7 @@ const fragmentShader = /* glsl */ `
   void main() {
     float strength = smoothstep(0.7, 0.8, 1.0 - 2.0 * distance(gl_PointCoord, vec2(0.5)));
     float pct = clamp(noise3D((vPos + uTime * 0.35) * 0.35) * 1.8 - 0.35, 0.0, 1.0);
-    vec3 midCol = vec3(0.263, 0.220, 0.792); // Deep Indigo (#4338ca)
+    vec3 midCol = uColorM;
     vec3 grad = pct < 0.5
       ? mix(uColorD, midCol, pct * 2.0)
       : mix(midCol, uColorA, (pct - 0.5) * 2.0);
@@ -525,7 +527,8 @@ export function initLanding(root: HTMLElement, { navigate }: InitLandingOptions)
     uTime: { value: 0 },
     uCursor: { value: new THREE.Vector2(0, 0) },
     uColorA: { value: new THREE.Color("#0f766e") }, // Deep Clinical Teal
-    uColorD: { value: new THREE.Color("#be123c") }  // Rich Rose-Crimson
+    uColorD: { value: new THREE.Color("#be123c") }, // Rich Rose-Crimson
+    uColorM: { value: new THREE.Color("#4338ca") }  // Deep Indigo
   };
 
   // Background Dust (700 points)
@@ -620,6 +623,35 @@ export function initLanding(root: HTMLElement, { navigate }: InitLandingOptions)
   composer.addPass(renderPass);
   const grainPass = track(new ShaderPass(grainShader));
   composer.addPass(grainPass);
+
+  // Light / dark theme: the page colours come from CSS; the WebGL colours are set here.
+  const THEME_COLORS = {
+    light: {
+      bg: "#f5f6f8", a: "#0f766e", d: "#be123c", m: "#4338ca",
+      dust: ["#0f766e", "#be123c", "#4338ca", "#b45309", "#047857", "#1e293b"]
+    },
+    dark: {
+      bg: "#0b1120", a: "#5eead4", d: "#fda4af", m: "#a5b4fc",
+      dust: ["#2dd4bf", "#fb7185", "#818cf8", "#fbbf24", "#34d399", "#cbd5e1"]
+    }
+  };
+  function applySceneTheme() {
+    const c = THEME_COLORS[currentTheme()];
+    grainPass.uniforms.uBg.value.set(c.bg);
+    sharedUniforms.uColorA.value.set(c.a);
+    sharedUniforms.uColorD.value.set(c.d);
+    sharedUniforms.uColorM.value.set(c.m);
+    const col = new THREE.Color();
+    for (let i = 0; i < dustCount; i++) {
+      col.set(c.dust[i % c.dust.length]);
+      dustColor[i * 3] = col.r;
+      dustColor[i * 3 + 1] = col.g;
+      dustColor[i * 3 + 2] = col.b;
+    }
+    dustGeo.attributes.color.needsUpdate = true;
+  }
+  applySceneTheme();
+  const unsubscribeTheme = subscribeTheme(applySceneTheme);
 
   // Main Cloud
   let cloud = null;
@@ -745,6 +777,11 @@ export function initLanding(root: HTMLElement, { navigate }: InitLandingOptions)
 
   root.addEventListener("click", (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest?.("#landing-theme-toggle")) {
+      e.preventDefault();
+      toggleTheme();
+      return;
+    }
     const a = e.target.closest?.("a");
     if (!a || !root.contains(a)) return;
     const nav = a.getAttribute("data-nav");
@@ -1074,7 +1111,7 @@ export function initLanding(root: HTMLElement, { navigate }: InitLandingOptions)
   let disposeGlassLogo = null;
   async function bootstrap() {
     if (!reducedMotion) {
-      disposeGlassLogo = await mountLiquidGlassLogoReveal($("#loader-glass-logo"), { signal }).catch(() => null);
+      disposeGlassLogo = await mountLiquidGlassLogoReveal($("#loader-glass-logo"), { signal, dark: currentTheme() === "dark" }).catch(() => null);
       if (disposed) return;
     }
     // Make sure the self-hosted variable fonts are in before the title is measured.
@@ -1197,6 +1234,7 @@ export function initLanding(root: HTMLElement, { navigate }: InitLandingOptions)
 
   // ── Cleanup ────────────────────────────────────────────────────────────────
   return () => {
+    unsubscribeTheme();
     if (disposed) return;
     disposed = true;
 
