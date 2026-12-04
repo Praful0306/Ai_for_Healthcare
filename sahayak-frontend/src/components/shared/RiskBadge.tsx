@@ -10,8 +10,8 @@ interface RiskBadgeProps {
 const CONFIG = {
   EMERGENCY: { color: "bg-red-500/15 text-red-400 border-red-500/30",    icon: AlertCircle,   label: "Emergency" },
   HIGH:      { color: "bg-orange-500/15 text-orange-400 border-orange-500/30", icon: AlertTriangle, label: "High Risk" },
-  MEDIUM:    { color: "bg-amber-500/15 text-amber-400 border-amber-500/30", icon: Info,          label: "Medium"   },
-  LOW:       { color: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",    icon: CheckCircle,   label: "Low Risk" },
+  MEDIUM:    { color: "bg-yellow-500/15 text-yellow-400 border-yellow-500/30", icon: Info,          label: "Medium"   },
+  LOW:       { color: "bg-green-500/15 text-green-400 border-green-500/30",    icon: CheckCircle,   label: "Low Risk" },
 }
 
 export function RiskBadge({ level, size = "md", className }: RiskBadgeProps) {

@@ -63,12 +63,12 @@ export function VoiceButton({ onResult, compact = false, className }: VoiceButto
             "relative z-10 rounded-full flex items-center justify-center border-2 transition-colors",
             size,
             isRecording
-              ? "bg-red-500/20 border-red-500 text-red-600"
+              ? "bg-red-500/20 border-red-500 text-red-400"
               : isProcessing
-              ? "bg-brand-500/10 border-brand-500/50 text-brand-600 cursor-not-allowed"
+              ? "bg-brand-500/10 border-brand-500/50 text-brand-400 cursor-not-allowed"
               : isError
-              ? "bg-red-500/10 border-red-500/50 text-red-600 hover:border-red-500"
-              : "bg-brand-500/15 border-brand-500 text-brand-600 hover:bg-brand-500/25",
+              ? "bg-red-500/10 border-red-500/50 text-red-400 hover:border-red-500"
+              : "bg-brand-500/15 border-brand-500 text-brand-400 hover:bg-brand-500/25",
           )}
         >
           {isProcessing ? (
@@ -85,14 +85,14 @@ export function VoiceButton({ onResult, compact = false, className }: VoiceButto
 
       {!compact && (
         <div className="text-center max-w-xs">
-          <p className={cn("text-sm text-center", isError ? "text-red-600" : "text-muted-foreground")}>
+          <p className={cn("text-sm text-center", isError ? "text-red-400" : "text-muted-foreground")}>
             {LABELS[state]}
           </p>
 
           {/* Whisper model download progress */}
           {state === "loading_model" && modelProgress > 0 && (
             <div className="mt-2 space-y-1">
-              <div className="w-48 h-1.5 bg-surface-3 rounded-full overflow-hidden mx-auto">
+              <div className="w-48 h-1.5 bg-white/10 rounded-full overflow-hidden mx-auto">
                 <motion.div
                   className="h-full bg-brand-500 rounded-full"
                   initial={{ width: 0 }}
@@ -100,14 +100,14 @@ export function VoiceButton({ onResult, compact = false, className }: VoiceButto
                   transition={{ duration: 0.3 }}
                 />
               </div>
-              <p className="text-xs text-brand-600/70">
+              <p className="text-xs text-brand-400/70">
                 {modelProgress}% — downloading once, cached for offline use
               </p>
             </div>
           )}
 
           {isError && error && (
-            <p className="text-xs text-red-600/70 mt-1 leading-snug">
+            <p className="text-xs text-red-400/70 mt-1 leading-snug">
               {error.startsWith("Demo mode")
                 ? "🎯 You're in demo mode — type symptoms in the box below instead"
                 : error}

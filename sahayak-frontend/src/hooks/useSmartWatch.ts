@@ -169,9 +169,6 @@ export function useSmartWatch() {
     }
   }, [handleHrNotification])
 
-  // doReconnect and startKeepAlive call each other; the ref breaks the cycle.
-  const reconnectRef = useRef<() => void>(() => {})
-
   // ── Start keep-alive timer ─────────────────────────────────────────────────
   const startKeepAlive = useCallback(() => {
     // Clear any existing timers
@@ -184,7 +181,7 @@ export function useSmartWatch() {
       if (!serverRef.current?.connected) {
         // Connection lost silently — trigger reconnect
         console.log("[Watch] Keep-alive detected disconnect — reconnecting")
-        reconnectRef.current()
+        doReconnect()
         return
       }
       await pingDevice()
@@ -195,7 +192,7 @@ export function useSmartWatch() {
       if (!wantConnected.current) return
       if (deviceRef.current && !serverRef.current?.connected) {
         console.log("[Watch] Watchdog detected disconnect — reconnecting")
-        reconnectRef.current()
+        doReconnect()
       }
     }, 15_000)
   }, [pingDevice])
@@ -226,12 +223,10 @@ export function useSmartWatch() {
       console.log("[Watch] Reconnect failed:", err)
       // Retry again — never give up until user disconnects
       if (wantConnected.current) {
-        setTimeout(() => reconnectRef.current(), 2000)
+        setTimeout(() => doReconnect(), 2000)
       }
     }
   }, [subscribeServices, startKeepAlive])
-
-  useEffect(() => { reconnectRef.current = () => { void doReconnect() } }, [doReconnect])
 
   // ── Connect (initial user action) ──────────────────────────────────────────
   const connect = useCallback(async () => {
@@ -301,7 +296,7 @@ export function useSmartWatch() {
         setState(prev => ({ ...prev, status: "error", error: msg }))
         // Auto-retry if user wants connection
         if (wantConnected.current && deviceRef.current) {
-          setTimeout(() => reconnectRef.current(), 2000)
+          setTimeout(() => doReconnect(), 2000)
         }
       }
     }

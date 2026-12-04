@@ -160,8 +160,8 @@ export default function UploadReport() {
   return (
     <div className="p-6 max-w-2xl mx-auto space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-ink">Upload Medical Report</h2>
-        <p className="text-ink-3 mt-0.5">AI extracts values from your lab report automatically</p>
+        <h2 className="text-2xl font-bold text-white">Upload Medical Report</h2>
+        <p className="text-gray-500 mt-0.5">AI extracts values from your lab report automatically</p>
       </div>
 
       <AnimatePresence mode="wait">
@@ -169,28 +169,28 @@ export default function UploadReport() {
         {/* ── Step 1: Upload ──────────────────────────────────────────────────── */}
         {step === "upload" && (
           <motion.div key="upload" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-            <Card className="bg-surface border-line">
+            <Card className="bg-[#1a1a22] border-[#2a2a35]">
               <CardContent className="p-6">
                 <div
                   {...getRootProps()}
                   className={`border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer transition-all ${
                     isDragActive
                       ? "border-brand-500 bg-brand-500/5"
-                      : "border-line hover:border-brand-500/50 hover:bg-surface-2/60"
+                      : "border-white/10 hover:border-brand-500/50 hover:bg-white/[0.02]"
                   }`}
                 >
                   <input {...getInputProps()} />
                   <div className="flex flex-col items-center gap-3">
-                    <Upload className="w-10 h-10 text-ink-3" />
+                    <Upload className="w-10 h-10 text-gray-500" />
                     <div>
-                      <p className="font-semibold text-ink">
+                      <p className="font-semibold text-white">
                         {isDragActive ? "Drop it here!" : "Drag & drop your report"}
                       </p>
-                      <p className="text-sm text-ink-3 mt-1">JPEG, PNG, WebP, PDF — max 10 MB</p>
+                      <p className="text-sm text-gray-500 mt-1">JPEG, PNG, WebP, PDF — max 10 MB</p>
                     </div>
                     <Button
                       variant="outline"
-                      className="mt-2 border-line-strong hover:bg-surface-2 text-ink-2"
+                      className="mt-2 border-white/15 hover:bg-white/5 text-gray-300"
                     >
                       Browse Files
                     </Button>
@@ -199,17 +199,17 @@ export default function UploadReport() {
 
                 {/* File preview */}
                 {file && (
-                  <div className="mt-4 flex items-center gap-3 bg-surface-2 rounded-xl p-3 border border-line">
+                  <div className="mt-4 flex items-center gap-3 bg-white/5 rounded-xl p-3 border border-white/10">
                     {file.type.startsWith("image/") ? (
-                      <Image className="w-5 h-5 text-role-600 shrink-0" />
+                      <Image className="w-5 h-5 text-blue-400 shrink-0" />
                     ) : (
-                      <FileText className="w-5 h-5 text-red-600 shrink-0" />
+                      <FileText className="w-5 h-5 text-red-400 shrink-0" />
                     )}
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-ink truncate">{file.name}</p>
-                      <p className="text-xs text-ink-3">{(file.size / 1024).toFixed(0)} KB</p>
+                      <p className="text-sm font-medium text-white truncate">{file.name}</p>
+                      <p className="text-xs text-gray-500">{(file.size / 1024).toFixed(0)} KB</p>
                     </div>
-                    <button onClick={() => setFile(null)} className="text-ink-3 hover:text-ink">
+                    <button onClick={() => setFile(null)} className="text-gray-500 hover:text-white">
                       <X className="w-4 h-4" />
                     </button>
                   </div>
@@ -234,17 +234,17 @@ export default function UploadReport() {
         {/* ── Step 2: Review ──────────────────────────────────────────────────── */}
         {step === "review" && (
           <motion.div key="review" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-            <Card className="bg-surface border-line">
+            <Card className="bg-[#1a1a22] border-[#2a2a35]">
               <CardHeader className="pb-3">
-                <CardTitle className="text-base font-semibold text-ink">Review Extracted Values</CardTitle>
-                <p className="text-xs text-ink-3">Edit any incorrect values before saving</p>
+                <CardTitle className="text-base font-semibold text-white">Review Extracted Values</CardTitle>
+                <p className="text-xs text-gray-500">Edit any incorrect values before saving</p>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   {FIELDS.map(({ key, label, unit }) => (
                     <div key={key}>
-                      <Label className="text-ink-3 text-xs mb-1.5 block">
-                        {label} {unit && <span className="text-ink-3">({unit})</span>}
+                      <Label className="text-gray-400 text-xs mb-1.5 block">
+                        {label} {unit && <span className="text-gray-600">({unit})</span>}
                       </Label>
                       <Input
                         type="number"
@@ -255,32 +255,32 @@ export default function UploadReport() {
                             [key]: e.target.value ? parseFloat(e.target.value) : undefined,
                           }))
                         }
-                        className="bg-surface-2 border-line text-ink h-9"
+                        className="bg-white/5 border-white/10 text-white h-9"
                         placeholder="—"
                       />
                     </div>
                   ))}
                 </div>
 
-                <Separator className="bg-surface-2" />
+                <Separator className="bg-white/5" />
 
                 {/* Notes / Diagnosis */}
                 <div>
-                  <Label className="text-ink-3 text-xs mb-1.5 block">Diagnosis / Notes</Label>
+                  <Label className="text-gray-400 text-xs mb-1.5 block">Diagnosis / Notes</Label>
                   <Input
                     value={extracted.diagnosis ?? ""}
                     onChange={(e) => setExtracted((p) => ({ ...p, diagnosis: e.target.value }))}
-                    className="bg-surface-2 border-line text-ink h-9"
+                    className="bg-white/5 border-white/10 text-white h-9"
                     placeholder="As noted in the report…"
                   />
                 </div>
 
                 <div className="flex gap-3">
-                  <Button variant="outline" className="border-line text-ink-3 hover:text-ink" onClick={reset}>
+                  <Button variant="outline" className="border-white/10 text-gray-400 hover:text-white" onClick={reset}>
                     Upload another
                   </Button>
                   <Button
-                    className="flex-1 h-10 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold gap-2"
+                    className="flex-1 h-10 bg-green-600 hover:bg-green-700 text-white font-semibold gap-2"
                     onClick={handleSave}
                     disabled={saving}
                   >
@@ -296,13 +296,13 @@ export default function UploadReport() {
         {/* ── Step 3: Done ────────────────────────────────────────────────────── */}
         {step === "done" && (
           <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>
-            <Card className="bg-surface border-line">
+            <Card className="bg-[#1a1a22] border-[#2a2a35]">
               <CardContent className="p-12 flex flex-col items-center gap-4 text-center">
-                <CheckCircle2 className="w-16 h-16 text-emerald-500" />
-                <h3 className="text-xl font-bold text-ink">Report Saved!</h3>
-                <p className="text-ink-3">Your medical report has been added to your records.</p>
+                <CheckCircle2 className="w-16 h-16 text-green-500" />
+                <h3 className="text-xl font-bold text-white">Report Saved!</h3>
+                <p className="text-gray-400">Your medical report has been added to your records.</p>
                 <div className="flex gap-3 mt-2">
-                  <Button variant="outline" className="border-line text-ink-3 hover:text-ink" onClick={reset}>
+                  <Button variant="outline" className="border-white/10 text-gray-400 hover:text-white" onClick={reset}>
                     Upload Another
                   </Button>
                   <Button className="bg-brand-600 hover:bg-brand-700 text-white" onClick={() => navigate("/patient/reports")}>

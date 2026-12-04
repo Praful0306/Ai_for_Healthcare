@@ -27,14 +27,15 @@ function stepIndex(step: PipelineStep) {
 
 export function DiagPipeline({ currentStep, className }: DiagPipelineProps) {
   const current = stepIndex(currentStep)
-  // Remember which step went slow; the hint only shows while that step is still running.
-  const [slowStep, setSlowStep] = useState<string | null>(null)
-  const showSlow = currentStep === "analyze" && slowStep === currentStep
+  const [showSlow, setShowSlow] = useState(false)
 
   useEffect(() => {
-    if (currentStep !== "analyze") return
-    const t = setTimeout(() => setSlowStep(currentStep), 8_000)
-    return () => clearTimeout(t)
+    if (currentStep === "analyze") {
+      setShowSlow(false)
+      const t = setTimeout(() => setShowSlow(true), 8_000)
+      return () => clearTimeout(t)
+    }
+    setShowSlow(false)
   }, [currentStep])
 
   return (
@@ -62,8 +63,8 @@ export function DiagPipeline({ currentStep, className }: DiagPipelineProps) {
                 <motion.div
                   className={cn(
                     "w-10 h-10 rounded-full flex items-center justify-center border-2 transition-colors",
-                    status === "done"    && "bg-emerald-500/20 border-emerald-500 text-emerald-600",
-                    status === "active"  && "bg-brand-500/20 border-brand-500 text-brand-600",
+                    status === "done"    && "bg-green-500/20 border-green-500 text-green-400",
+                    status === "active"  && "bg-brand-500/20 border-brand-500 text-brand-400",
                     status === "pending" && "bg-surface-card border-surface-border text-muted-foreground",
                   )}
                   animate={status === "active" ? { scale: [1, 1.08, 1] } : { scale: 1 }}
@@ -77,7 +78,7 @@ export function DiagPipeline({ currentStep, className }: DiagPipelineProps) {
                 <AnimatePresence>
                   {status === "active" && (
                     <motion.span
-                      className="text-[9px] text-brand-600 text-center hidden sm:block"
+                      className="text-[9px] text-brand-400 text-center hidden sm:block"
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                     >
                       {step.desc}
@@ -90,7 +91,7 @@ export function DiagPipeline({ currentStep, className }: DiagPipelineProps) {
               {i < STEPS.length - 1 && (
                 <div className="h-0.5 w-4 flex-shrink-0 rounded-full overflow-hidden bg-surface-border">
                   <motion.div
-                    className="h-full bg-emerald-500 origin-left"
+                    className="h-full bg-green-500 origin-left"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: i < current ? 1 : 0 }}
                     transition={{ duration: 0.4, ease: "easeOut" }}
@@ -106,7 +107,7 @@ export function DiagPipeline({ currentStep, className }: DiagPipelineProps) {
         {showSlow && (
           <motion.p
             initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="text-center text-xs text-amber-700/80 mt-3 animate-pulse"
+            className="text-center text-xs text-amber-400/80 mt-3 animate-pulse"
           >
             ⏳ AI server warming up — please wait a moment…
           </motion.p>

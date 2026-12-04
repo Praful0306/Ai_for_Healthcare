@@ -1,37 +1,33 @@
 import { motion, AnimatePresence } from "framer-motion"
-import { WifiOff, RefreshCw } from "lucide-react"
+import { Wifi, WifiOff, RefreshCw } from "lucide-react"
 import { useOffline } from "@/hooks/useOffline"
 
-/** Thin status strip: only appears while offline or while a queue is syncing. */
 export function OfflineBar() {
   const { isOnline, queueCount } = useOffline()
-  const show = !isOnline || queueCount > 0
 
   return (
-    <AnimatePresence initial={false}>
-      {show && (
+    <AnimatePresence>
+      {(!isOnline || queueCount > 0) && (
         <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: "auto", opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="overflow-hidden"
-          role="status"
+          initial={{ y: -40, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -40, opacity: 0 }}
+          className="fixed top-0 inset-x-0 z-50"
         >
           <div
-            className={`flex items-center justify-center gap-2 py-1.5 text-[12px] font-semibold ${
-              isOnline ? "bg-care-600 text-white" : "bg-amber-100 text-amber-900"
-            }`}
+            className={`flex items-center justify-center gap-2 py-1.5 text-xs font-medium ${
+              isOnline ? "bg-green-500/90" : "bg-orange-500/90"
+            } text-white`}
           >
             {isOnline ? (
               <>
-                <RefreshCw className="h-3 w-3 animate-spin" />
-                Syncing {queueCount} saved {queueCount === 1 ? "record" : "records"}…
+                <RefreshCw className="w-3 h-3 animate-spin" />
+                Syncing {queueCount} offline {queueCount === 1 ? "record" : "records"}…
               </>
             ) : (
               <>
-                <WifiOff className="h-3 w-3" />
-                You are offline. Everything you enter is saved on this device and syncs later.
+                <WifiOff className="w-3 h-3" />
+                Offline mode — data saves locally
               </>
             )}
           </div>

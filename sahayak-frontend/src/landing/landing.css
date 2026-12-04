@@ -1,0 +1,823 @@
+/*
+ * Sahayak AI landing page styles, ported from the HEALTHCARE design (index.html <style>).
+ *
+ * Loaded with `?inline` and injected as a <style> element only while the landing is
+ * mounted (see landingScene.ts), so nothing here reaches the rest of the app.
+ * Every rule is scoped:
+ *   .sh-landing          the landing root element rendered by src/pages/Landing.tsx
+ *   html.sh-landing-html / body.sh-landing-body   classes added on mount, removed on unmount
+ *   canvas.webgl-bg      the WebGL background canvas (appended to <body>, removed on unmount)
+ * The design's custom properties are renamed --shl-* so they cannot clash with the app's
+ * shadcn tokens (the app also defines --muted). Fonts come from @fontsource-variable/*.
+ * The design's role-login modal (#auth-modal) styles are intentionally dropped.
+ */
+
+/* Neutralise app-wide base rules that would otherwise restyle the design's markup:
+   index.css upper-cases h1–h3 and adds letter-spacing/colour, and Tailwind's
+   `antialiased` thins the type compared with the original page. */
+.sh-landing :where(h1, h2, h3) {
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+}
+
+
+html.sh-landing-html {
+  --shl-bg: #f5f6f8;
+  --shl-head: #ffffff;
+  --shl-text: #0f172a;
+  --shl-muted: #475569;
+  --shl-body: #334155;
+}
+
+.sh-landing, .sh-landing * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+html.sh-landing-html {
+  scrollbar-width: thin;
+  scrollbar-color: #0f766e #f5f6f8;
+}
+
+html.sh-landing-html::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html.sh-landing-html::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+html.sh-landing-html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0f766e, #4338ca, #be123c);
+  border-radius: 999px;
+}
+
+html.sh-landing-html::-webkit-scrollbar-thumb:hover {
+  background: #0f172a;
+}
+
+.sh-landing ul {
+  list-style: none;
+}
+
+.sh-landing a {
+  color: inherit;
+  text-decoration: none;
+  cursor: none;
+}
+
+/* The page colour sits on <html> (and <body> stays transparent) so the fixed z-index:-1
+   WebGL canvas always paints above it, whatever background the app gives <body>. */
+html.sh-landing-html {
+  background: var(--shl-bg);
+}
+
+body.sh-landing-body {
+  background: transparent;
+  color: var(--shl-text);
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
+  cursor: none;
+  overflow-x: hidden;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+canvas.webgl-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sh-landing .container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 640px) { .sh-landing .container { max-width: 640px; } }
+@media (min-width: 768px) { .sh-landing .container { max-width: 768px; } }
+@media (min-width: 1024px) { .sh-landing .container { max-width: 1024px; } }
+@media (min-width: 1280px) { .sh-landing .container { max-width: 1280px; } }
+@media (min-width: 1536px) { .sh-landing .container { max-width: 1536px; } }
+
+.sh-landing .text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px #0f172a;
+}
+@media (min-width: 1024px) {
+  .sh-landing .text-outline {
+    -webkit-text-stroke: 2px #0f172a;
+  }
+}
+
+.sh-landing .title {
+  font-family: "Oswald Variable", sans-serif;
+  font-weight: 600;
+  line-height: 1em;
+  color: #0f172a;
+  margin-bottom: 1rem;
+  font-size: 50px;
+}
+@media (min-width: 768px) { .sh-landing .title { font-size: 84px; } }
+@media (min-width: 1280px) { .sh-landing .title { font-size: 104px; } }
+
+.sh-landing .subtitle {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--shl-body);
+}
+@media (min-width: 1024px) { .sh-landing .subtitle { font-size: 1.12rem; } }
+.sh-landing .subtitle strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Fixed Header */
+.sh-landing #main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 0.7rem 0;
+  opacity: 0;
+  transform: translateY(0);
+}
+
+.sh-landing #main-header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.5rem;
+}
+
+.sh-landing .nav-liquid-tabs {
+  display: none;
+  width: 348px;
+  flex: none;
+}
+@media (min-width: 1024px) {
+  .sh-landing .nav-liquid-tabs {
+    display: inline-flex;
+  }
+}
+
+.sh-landing .lg-tab-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 46px;
+  padding: 0 4px;
+  border-radius: 999px;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+.sh-landing .lg-tab-wrap:active { cursor: grabbing; }
+
+.sh-landing .lg-tab-base-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.72) 60%, rgba(255, 255, 255, 0.82) 100%);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.65),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+.sh-landing .lg-tab-spec {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  opacity: 0.45;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.55) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.sh-landing .lg-tab-base-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  pointer-events: none;
+}
+
+.sh-landing .lg-tab-grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+}
+
+.sh-landing .lg-tab-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 100%;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.sh-landing .lg-tab-item-active {
+  color: #0f766e;
+}
+
+.sh-landing .lg-tab-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.sh-landing .lg-tab-rest-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(245, 242, 235, 0.1);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.sh-landing .lg-tab-active-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.sh-landing .lg-tab-shell {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  opacity: 0;
+  backdrop-filter: saturate(1.75) contrast(1.06) brightness(1.06);
+  -webkit-backdrop-filter: saturate(1.75) contrast(1.06) brightness(1.06);
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.14) 86%, rgba(255,255,255,0.26) 100%);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.28),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.65);
+}
+
+.sh-landing .lg-tab-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  padding: 1.5px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.82) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.sh-landing .lg-tab-chroma {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  opacity: 0.65;
+  padding: 2px;
+  background: linear-gradient(90deg, rgba(45,212,191,0.65) 0%, transparent 20%, transparent 80%, rgba(251,146,60,0.55) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.sh-landing .nav-dash-cta {
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(34, 211, 238, 0.12);
+  color: #eef6ff;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sh-landing .nav-dash-cta:hover {
+  background: #22d3ee;
+  border-color: #22d3ee;
+  color: #04080f;
+}
+
+.sh-landing .logo {
+  font-family: "Montserrat Variable", sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  gap: 0.08em;
+}
+
+.sh-landing .logo i {
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: #0f766e;
+  box-shadow: 0 0 10px rgba(15, 118, 110, 0.35);
+  flex: none;
+  margin: 0 0.15em;
+}
+
+.sh-landing .nav-list {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.sh-landing .nav-list > li > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+/* Port fix (not in the design): below ~460px the logo + "Protocols" + "Guild" push the
+   burger off-screen (it was already clipped in the design, worse with the real Montserrat
+   logo). Both links are also in the burger menu, so hide them on very narrow screens. */
+@media (max-width: 459px) {
+  .sh-landing .nav-list > li:not(.has-dropdown) {
+    display: none;
+  }
+}
+
+.sh-landing .has-dropdown {
+  position: relative;
+}
+
+.sh-landing .burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: none;
+}
+
+.sh-landing .dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sh-landing .dropdown li {
+  transition: padding-right 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sh-landing .dropdown li:hover {
+  padding-right: 1rem;
+}
+
+.sh-landing .dropdown a {
+  display: block;
+  padding: 1rem 0;
+}
+
+.sh-landing .dropdown .close {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .sh-landing .dropdown {
+    position: fixed;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    padding-right: 1rem;
+    background: rgba(4, 8, 15, 0);
+  }
+
+  .sh-landing .dropdown .close {
+    display: block;
+    margin-top: 2.5rem;
+    text-decoration: underline;
+    padding: 1rem 0;
+    cursor: pointer;
+  }
+}
+
+/* Loader */
+.sh-landing #loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-weight: 300;
+  font-size: 20px;
+  letter-spacing: 4px;
+  color: #0f172a;
+  background: #f5f6f8;
+}
+
+.sh-landing #loader-glass-logo {
+  width: 240px;
+  height: 240px;
+}
+
+.sh-landing .loader-text {
+  display: flex;
+  align-items: center;
+}
+
+.sh-landing #loader h3 {
+  margin-right: 0.5rem;
+  font-weight: 200;
+  font-size: 20px;
+}
+
+/* Cursor */
+.sh-landing #cursor {
+  position: fixed;
+  width: 28px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid rgba(15, 118, 110, 0.85);
+  background: rgba(15, 118, 110, 0.08);
+  box-shadow: 0 0 14px rgba(15, 118, 110, 0.22);
+  z-index: 100;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  left: -40px;
+  top: -40px;
+  display: none;
+}
+.sh-landing #cursor::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #be123c;
+  transform: translate(-50%, -50%);
+}
+.sh-landing #cursor.is-hover {
+  border-color: rgba(190, 18, 60, 0.9);
+  background: rgba(190, 18, 60, 0.08);
+  box-shadow: 0 0 18px rgba(190, 18, 60, 0.24);
+}
+@media (min-width: 1024px) {
+  .sh-landing #cursor {
+    display: block;
+  }
+}
+
+/* Scroll Content */
+.sh-landing #content {
+  opacity: 0;
+}
+
+/* Section 1: Hero */
+.sh-landing #home {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 5rem 0 4rem;
+}
+@media (min-width: 1024px) {
+  .sh-landing #home {
+    padding: 0 0 9vh;
+    margin-bottom: 50vh;
+  }
+}
+
+.sh-landing #home .container {
+  max-width: none;
+  padding: 0 1rem;
+}
+
+.sh-landing #main-title {
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 0.9;
+  margin-bottom: 0.12em;
+  letter-spacing: 0.005em;
+  opacity: 0;
+  font-size: var(--fit, 100px);
+}
+
+.sh-landing #main-description {
+  max-width: 520px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  opacity: 0;
+}
+@media (min-width: 1024px) {
+  .sh-landing #main-description {
+    font-size: 1.12rem;
+  }
+}
+@media (min-width: 1920px) {
+  .sh-landing #main-description {
+    font-size: 1.3rem;
+    max-width: 640px;
+  }
+}
+
+.sh-landing .hero-details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 2rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.14);
+  max-width: 920px;
+  opacity: 0;
+}
+@media (min-width: 768px) {
+  .sh-landing .hero-details {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.sh-landing .hero-detail-item h4 {
+  font-family: "Oswald Variable", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0f766e;
+  margin-bottom: 0.25rem;
+}
+.sh-landing .hero-detail-item:nth-child(1) h4 { color: #0f766e; }
+.sh-landing .hero-detail-item:nth-child(2) h4 { color: #b45309; }
+.sh-landing .hero-detail-item:nth-child(3) h4 { color: #4338ca; }
+.sh-landing .hero-detail-item p {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--shl-muted);
+  font-weight: 400;
+}
+
+/* Section 2: Expertise */
+.sh-landing #craft {
+  min-height: 100vh;
+  padding: 6rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (min-width: 1024px) {
+  .sh-landing #craft {
+    padding: 7rem 0;
+    margin-bottom: 50vh;
+  }
+}
+
+.sh-landing .ov {
+  overflow: hidden;
+  width: 100%;
+}
+
+.sh-landing .strip {
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+}
+
+.sh-landing .marquee {
+  font-family: "Oswald Variable", sans-serif;
+  font-weight: 600;
+  line-height: 1.05;
+  font-size: 60px;
+  margin-bottom: 16rem;
+}
+@media (min-width: 768px) { .sh-landing .marquee { font-size: 100px; } }
+@media (min-width: 1280px) {
+  .sh-landing .marquee {
+    font-size: 140px;
+    margin-bottom: 22rem;
+  }
+}
+
+.sh-landing .marquee span {
+  margin-right: 2rem;
+}
+@media (min-width: 768px) { .sh-landing .marquee span { margin-right: 2.5rem; } }
+@media (min-width: 1280px) { .sh-landing .marquee span { margin-right: 5rem; } }
+
+.sh-landing .cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+@media (min-width: 768px) {
+  .sh-landing .cols {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .sh-landing .cols {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.sh-landing .cols h3 {
+  font-family: "Oswald Variable", sans-serif;
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.2;
+  border-bottom: 1px solid #38bdf8;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+}
+.sh-landing .cols > div:nth-child(1) h3 { color: #0f766e; border-bottom-color: #0f766e; }
+.sh-landing .cols > div:nth-child(2) h3 { color: #b45309; border-bottom-color: #b45309; }
+.sh-landing .cols > div:nth-child(3) h3 { color: #047857; border-bottom-color: #047857; }
+.sh-landing .cols > div:nth-child(4) h3 { color: #4338ca; border-bottom-color: #4338ca; }
+
+.sh-landing .cols li {
+  position: relative;
+  z-index: 10;
+  padding: 0.3rem 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--shl-muted);
+}
+
+.sh-landing .cols li::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  right: -0.5rem;
+  bottom: 0.3rem;
+  top: 100%;
+  background: #0f172a;
+  transition: all 0.7s cubic-bezier(0, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.sh-landing .cols li:hover::before {
+  top: 0;
+}
+
+.sh-landing .cols li > div {
+  position: relative;
+  z-index: 1;
+  transition: color 0.35s ease;
+}
+
+.sh-landing .cols li:hover > div {
+  color: #f5f6f8;
+}
+
+/* Section 3: Team */
+.sh-landing #guild {
+  min-height: 100vh;
+  padding: 5rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (min-width: 1024px) {
+  .sh-landing #guild {
+    padding: 10rem 0;
+  }
+}
+
+.sh-landing .guild-copy {
+  max-width: 460px;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.sh-landing .guild-copy .subtitle {
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.sh-landing .strip-row {
+  font-family: "Oswald Variable", sans-serif;
+  font-weight: 600;
+  line-height: 1em;
+  font-size: 48px;
+}
+@media (min-width: 1024px) { .sh-landing .strip-row { font-size: 80px; } }
+@media (min-width: 1536px) { .sh-landing .strip-row { font-size: 92px; } }
+
+.sh-landing .strip-row.first {
+  margin-top: 4rem;
+}
+@media (min-width: 1024px) {
+  .sh-landing .strip-row.first {
+    margin-top: 6rem;
+  }
+}
+
+.sh-landing .strip-row:not(.first) {
+  margin-top: 2.25rem;
+}
+
+.sh-landing .member {
+  display: inline-flex;
+  align-items: flex-start;
+  margin-right: 2rem;
+}
+@media (min-width: 768px) { .sh-landing .member { margin-right: 2.5rem; } }
+@media (min-width: 1024px) { .sh-landing .member { margin-right: 3rem; } }
+
+.sh-landing .member::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0f766e;
+  margin: 0.5em 0 0 2rem;
+  flex: none;
+}
+@media (min-width: 768px) { .sh-landing .member::after { margin-left: 2.5rem; } }
+@media (min-width: 1024px) { .sh-landing .member::after { margin-left: 3rem; } }
+
+.sh-landing .who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sh-landing .role {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-weight: 400;
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+  color: var(--shl-muted);
+}
+@media (min-width: 1024px) { .sh-landing .role { font-size: 1rem; } }
+
+.sh-landing a.in {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f766e;
+  padding: 0.25rem 0.4rem;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (min-width: 1024px) { .sh-landing a.in { font-size: 1rem; } }
+
+.sh-landing #end {
+  height: 30vh;
+}
+

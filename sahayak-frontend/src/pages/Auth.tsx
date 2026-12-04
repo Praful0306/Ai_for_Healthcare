@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import { useForm } from "react-hook-form"
@@ -6,23 +6,50 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { toast } from "sonner"
 import {
-  Stethoscope, HeartHandshake, UserRound, ArrowLeft, ArrowRight, Loader2, Eye, EyeOff, Zap, Mail, Check, ShieldCheck, WifiOff, Languages,
+  Users, Stethoscope, Heart, Mic, Brain, Shield,
+  ArrowLeft, Loader2, Eye, EyeOff, Zap, Mail
 } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 import { storeSession } from "@/lib/auth"
 import { emailLogin, registerUser } from "@/lib/api"
 import { useStore } from "@/store/useStore"
-import { applyRole } from "@/lib/theme"
-import { Logo } from "@/components/brand/Logo"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type Role = "patient" | "doctor" | "asha"
 type AuthMode = "select-role" | "login" | "register"
 
 const ROLES = [
-  { id: "asha" as Role, label: "ASHA worker", hindi: "आशा कार्यकर्ता", sub: "Visits, mothers, children and village reports", icon: HeartHandshake, featured: true },
-  { id: "patient" as Role, label: "Patient", hindi: "मरीज़", sub: "Check symptoms, keep your reports", icon: UserRound, featured: false },
-  { id: "doctor" as Role, label: "Doctor", hindi: "डॉक्टर", sub: "Triaged cases and full histories", icon: Stethoscope, featured: false },
+  {
+    id: "patient" as Role,
+    label: "Patient",
+    sub: "Track your health",
+    icon: Users,
+    color: "from-blue-500/20 to-blue-600/5",
+    border: "border-blue-500/30",
+    active: "ring-2 ring-blue-500 border-blue-500",
+  },
+  {
+    id: "asha" as Role,
+    label: "ASHA Worker",
+    sub: "Community health guardian",
+    icon: Heart,
+    color: "from-brand-500/20 to-brand-600/5",
+    border: "border-brand-500/30",
+    active: "ring-2 ring-brand-500 border-brand-500",
+    featured: true,
+  },
+  {
+    id: "doctor" as Role,
+    label: "Doctor",
+    sub: "Expert medical oversight",
+    icon: Stethoscope,
+    color: "from-green-500/20 to-green-600/5",
+    border: "border-green-500/30",
+    active: "ring-2 ring-green-500 border-green-500",
+  },
 ]
 
 const loginSchema = z.object({
@@ -49,13 +76,19 @@ const registerSchema = z.object({
 type LoginForm    = z.infer<typeof loginSchema>
 type RegisterForm = z.infer<typeof registerSchema>
 
+// ── Features panel (left side) ────────────────────────────────────────────────
+const FEATURES = [
+  { icon: Mic,    text: "Voice diagnosis in Hindi + English" },
+  { icon: Brain,  text: "Clinical API for village diagnosis" },
+  { icon: Shield, text: "12 ICMR disease protocols validated" },
+]
+
 export default function Auth() {
   const navigate      = useNavigate()
   const [params]      = useSearchParams()
   const { setAuth }   = useStore()
 
-  const qRole = params.get("role")
-  const initialRole: Role | null = qRole === "patient" || qRole === "doctor" || qRole === "asha" ? qRole : null
+  const initialRole = (params.get("role") as Role) ?? null
   const [role,     setRole]   = useState<Role | null>(initialRole)
   const [mode,     setMode]   = useState<AuthMode>(initialRole ? "login" : "select-role")
   const [loading,  setLoading]= useState(false)
@@ -130,10 +163,6 @@ export default function Auth() {
   // ── Email register (simple — any @gmail.com works) ──────────────────────
   async function handleRegister(data: RegisterForm) {
     if (!role) return
-    if (role === "asha" && (data.phone ?? "").replace(/\D/g, "").length < 10) {
-      toast.error("Enter your 10-digit mobile. Patients who ask for you are transferred to it.")
-      return
-    }
     setLoading(true)
     try {
       // Call backend register
@@ -149,7 +178,7 @@ export default function Auth() {
       const displayName = res.full_name ?? res.name ?? data.name
       storeSession(res.access_token, res.role, { name: displayName, id: res.user_id })
       setAuth(
-        { id: res.user_id, name: displayName, email: data.email, role: res.role as Role, patient_id: res.patient_id ?? null, phone: res.phone ?? (data.phone || null) },
+        { id: res.user_id, name: displayName, email: data.email, role: res.role as Role, patient_id: res.patient_id ?? null },
         res.access_token
       )
       toast.success(`Account created! Welcome, ${displayName}!`)
@@ -161,273 +190,374 @@ export default function Auth() {
     }
   }
 
-
-  useEffect(() => {
-    applyRole(role ?? "patient")
-  }, [role])
-
-  function startDemo() {
-    if (!role) return
-    const demoNames = { patient: "Priya Devi", doctor: "Dr. Arjun Sharma", asha: "Sunita ASHA Worker" }
-    // clear any real-user token so the demo never sends a stale JWT
-    localStorage.removeItem("sahayak_token")
-    localStorage.removeItem("sahayak_role")
-    localStorage.removeItem("sahayak_user")
-    sessionStorage.removeItem("sahayak_patient_id")
-    const typed = (loginForm.getValues("phone") || regForm.getValues("phone") || "").replace(/\D/g, "")
-    const phone = role === "asha" && typed.length >= 10 ? `+91${typed.slice(-10)}` : null
-    setAuth({ id: 999, name: demoNames[role] ?? "Demo User", role, isDemo: true, phone }, "demo_token")
-    navigate("/" + role)
-  }
-
   const selectedRole = ROLES.find((r) => r.id === role)
-  const emailError = mode === "login" ? loginForm.formState.errors.email : regForm.formState.errors.email
-  const pwdError = mode === "login" ? loginForm.formState.errors.password : regForm.formState.errors.password
-  const field =
-    "h-12 w-full rounded-xl border border-line-strong bg-white px-4 text-[15px] text-ink shadow-[inset_0_1px_2px_rgb(11_31_36/0.04)] outline-none transition-[border-color,box-shadow] placeholder:text-ink-4 focus:border-role-500 focus:shadow-ring"
-  const label = "mb-1.5 block text-[13px] font-semibold text-ink-2"
 
   return (
-    <div className="flex min-h-[100dvh] bg-canvas">
-      {/* ── Story panel ─────────────────────────────────────────────────── */}
-      <aside className="relative hidden w-[44%] max-w-[640px] overflow-hidden bg-role-800 p-12 text-white transition-colors duration-700 lg:flex lg:flex-col">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full bg-role-500/50 blur-[120px] transition-colors duration-700" />
-          <div className="absolute -bottom-48 -right-24 h-[460px] w-[460px] rounded-full bg-saffron-500/30 blur-[120px]" />
-          <div className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:22px_22px]" />
-          <svg viewBox="0 0 600 120" className="absolute top-[24%] left-0 h-24 w-full text-white/25" preserveAspectRatio="none">
-            <path d="M0 60 H220 l12 -14 l10 14 h18 l10 -40 l14 80 l12 -60 l10 20 h30 l10 -10 l10 10 H600" fill="none" stroke="currentColor" strokeWidth="2" />
-          </svg>
-        </div>
+    <div className="min-h-screen bg-[#0f0f13] flex flex-col lg:flex-row">
 
-        <button onClick={() => navigate("/")} className="relative flex w-fit items-center gap-2.5" aria-label="Back to home">
-          <span className="flex h-9 w-9 items-center justify-center rounded-[30%] bg-white text-role-700">
-            <svg viewBox="0 0 64 64" className="h-[70%] w-[70%]" fill="none"><path d="M6 34h12l5-10 8 21 7-28 5 17h15" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="49" cy="34" r="4" fill="#FF9F72" /></svg>
-          </span>
-          <span className="font-display text-[19px] font-semibold tracking-[-0.02em]">Sahayak.</span>
+      {/* ── Left panel ──────────────────────────────────────────────────────── */}
+      <div className="hidden lg:flex flex-col justify-between w-[45%] bg-gradient-to-br from-brand-900/30 via-[#0f0f13] to-purple-900/20 p-12 border-r border-white/5">
+        {/* Logo */}
+        <button onClick={() => navigate("/")} className="flex items-center gap-2 group">
+          <div className="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center">
+            <Heart className="w-5 h-5 text-white" />
+          </div>
+          <span className="text-xl font-bold text-white group-hover:text-brand-300 transition-colors">Sahayak AI</span>
         </button>
 
-        <div className="relative mt-auto">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={role ?? "none"}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <p lang="hi" className="font-devanagari text-[15px] text-white/70">{selectedRole?.hindi ?? "सहायक"}</p>
-              <h2 className="mt-3 max-w-md font-display text-[44px] font-semibold leading-[1.02] tracking-[-0.03em]">
-                {role === "asha" ? "The first responder for her whole village." : role === "doctor" ? "Every case arrives with its full story." : role === "patient" ? "Your health record, in your language." : "Care that keeps working when the signal doesn't."}
-              </h2>
-            </motion.div>
-          </AnimatePresence>
-          <ul className="mt-10 space-y-3.5 text-[15px] text-white/85">
-            <li className="flex items-center gap-3"><ShieldCheck className="h-4 w-4 text-saffron-300" />Checked against 12 ICMR and WHO protocols</li>
-            <li className="flex items-center gap-3"><Languages className="h-4 w-4 text-saffron-300" />Speak in Hindi, English or both</li>
-            <li className="flex items-center gap-3"><WifiOff className="h-4 w-4 text-saffron-300" />Saves on the device when offline</li>
-          </ul>
+        {/* Hero text */}
+        <div>
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+            className="text-5xl font-extrabold text-white leading-tight mb-4"
+          >
+            Healthcare<br />
+            <span className="gradient-text">Without Barriers</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
+            className="text-gray-400 text-lg mb-10 leading-relaxed"
+          >
+            AI-powered clinical support for ASHA workers serving rural India — offline-first, voice-first.
+          </motion.p>
+          <div className="space-y-4">
+            {FEATURES.map((f, i) => {
+              const Icon = f.icon
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.5 + i * 0.1 }}
+                  className="flex items-center gap-3 text-gray-300"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-brand-500/15 border border-brand-500/25 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4 text-brand-400" />
+                  </div>
+                  {f.text}
+                </motion.div>
+              )
+            })}
+          </div>
         </div>
-        <p className="relative mt-14 text-[12px] text-white/50">Sahayak supports health workers. It does not replace a doctor&rsquo;s diagnosis.</p>
-      </aside>
 
-      {/* ── Form side ───────────────────────────────────────────────────── */}
-      <main className="relative flex flex-1 items-center justify-center overflow-y-auto px-5 py-12 sm:px-10">
-        <div className="pointer-events-none absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,black,transparent)]" aria-hidden="true" />
-        <div className="relative w-full max-w-[440px]">
-          <button onClick={() => navigate("/")} className="mb-10 lg:hidden" aria-label="Back to home">
-            <Logo />
+        <p className="text-gray-600 text-sm">Team DreamAlpha · Asteria 2026</p>
+      </div>
+
+      {/* ── Right panel ─────────────────────────────────────────────────────── */}
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 min-h-screen lg:min-h-0">
+        <div className="w-full max-w-md">
+          {/* Mobile logo */}
+          <button onClick={() => navigate("/")} className="flex items-center gap-2 mb-8 lg:hidden">
+            <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center">
+              <Heart className="w-4 h-4 text-white" />
+            </div>
+            <span className="font-bold text-white">Sahayak AI</span>
           </button>
 
           <AnimatePresence mode="wait">
-            {mode === "select-role" ? (
-              <motion.div key="roles" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
-                <h1 className="font-display text-[34px] font-semibold leading-tight tracking-[-0.03em] text-ink">Who&rsquo;s signing in?</h1>
-                <p className="mt-2 text-[15px] text-ink-3">Pick your role. You can switch later.</p>
-                <div className="mt-8 space-y-3">
-                  {ROLES.map((r, i) => {
+
+            {/* ── Step 1: Role selection ─────────────────────────────────────── */}
+            {mode === "select-role" && (
+              <motion.div
+                key="roles"
+                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
+              >
+                <h1 className="text-3xl font-bold text-white mb-2">Sign In</h1>
+                <p className="text-gray-400 mb-8">Choose your role to continue</p>
+
+                <div className="space-y-3">
+                  {ROLES.map((r) => {
                     const Icon = r.icon
-                    const tone = r.id === "asha" ? "bg-saffron-500" : r.id === "doctor" ? "bg-cobalt-600" : "bg-care-600"
                     return (
                       <motion.button
                         key={r.id}
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.06 + i * 0.07, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                         onClick={() => handleRoleSelect(r.id)}
-                        className="group flex w-full items-center gap-4 rounded-2xl border border-line bg-white p-4 text-left shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift"
+                        whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.98 }}
+                        className={cn(
+                          "w-full flex items-center gap-4 p-4 rounded-xl border bg-gradient-to-br transition-all text-left",
+                          r.color, r.border,
+                          "hover:brightness-110"
+                        )}
                       >
-                        <span className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white", tone)}>
-                          <Icon className="h-5 w-5" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="flex items-center gap-2">
-                            <span className="text-[16px] font-semibold text-ink">{r.label}</span>
-                            {r.featured && <span className="rounded-full bg-saffron-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-saffron-700">Most used</span>}
-                          </span>
-                          <span className="mt-0.5 block truncate text-[13px] text-ink-3">{r.sub}</span>
-                        </span>
-                        <ArrowRight className="h-4 w-4 text-ink-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink" />
+                        <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                          <Icon className="w-5 h-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-semibold text-white flex items-center gap-2">
+                            {r.label}
+                            {r.featured && (
+                              <span className="text-[10px] font-bold bg-brand-500/30 text-brand-300 px-1.5 py-0.5 rounded border border-brand-500/30">
+                                PRIMARY
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-xs text-gray-400 mt-0.5">{r.sub}</div>
+                        </div>
+                        <ArrowLeft className="w-4 h-4 text-gray-500 rotate-180" />
                       </motion.button>
                     )
                   })}
                 </div>
+
+                <p className="text-center text-sm text-gray-600 mt-8">
+                  By signing in you agree to our terms of service and privacy policy.
+                </p>
               </motion.div>
-            ) : (
-              <motion.form
-                key={mode}
-                onSubmit={mode === "login" ? loginForm.handleSubmit(handleLogin) : regForm.handleSubmit(handleRegister)}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                noValidate
+            )}
+
+            {/* ── Step 2: Login / Register ───────────────────────────────────── */}
+            {(mode === "login" || mode === "register") && role && (
+              <motion.div
+                key="form"
+                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
               >
+                {/* Back button */}
                 <button
-                  type="button"
                   onClick={() => { setMode("select-role"); setRole(null) }}
-                  className="mb-6 flex w-fit items-center gap-1.5 text-[13px] font-semibold text-ink-3 transition-colors hover:text-ink"
+                  className="flex items-center gap-2 text-sm text-gray-500 hover:text-white mb-6 transition-colors"
                 >
-                  <ArrowLeft className="h-4 w-4" /> Change role
+                  <ArrowLeft className="w-4 h-4" />
+                  Change role
                 </button>
 
+                {/* Role badge */}
                 {selectedRole && (
-                  <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-role-50 px-3 py-1.5 text-[12.5px] font-semibold text-role-700 ring-1 ring-inset ring-role-200">
-                    <selectedRole.icon className="h-3.5 w-3.5" /> {selectedRole.label}
-                  </span>
+                  <div className={cn(
+                    "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-sm mb-6",
+                    selectedRole.border,
+                    `bg-gradient-to-r ${selectedRole.color}`
+                  )}>
+                    <selectedRole.icon className="w-4 h-4 text-white" />
+                    <span className="text-white font-medium">{selectedRole.label}</span>
+                  </div>
                 )}
-                <h1 className="font-display text-[34px] font-semibold leading-tight tracking-[-0.03em] text-ink">
-                  {mode === "login" ? "Welcome back" : "Create your account"}
+
+                <h1 className="text-3xl font-bold text-white mb-1">
+                  {mode === "login" ? "Welcome Back" : "Create Account"}
                 </h1>
-                <p className="mt-2 text-[15px] text-ink-3">{mode === "login" ? "Sign in to continue." : "It takes under a minute."}</p>
+                <p className="text-gray-400 mb-2">
+                  {mode === "login" ? "Sign in to your account" : "Get started in minutes"}
+                </p>
 
-                <div className="mt-6 flex items-center gap-2.5 rounded-xl bg-cobalt-50 px-3.5 py-2.5 text-[13px] text-cobalt-800">
-                  <Mail className="h-4 w-4 shrink-0" />
-                  Use a <span className="font-semibold">@gmail.com</span> address.
+                {/* Gmail notice */}
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-500/10 border border-blue-500/20 mb-6">
+                  <Mail className="w-4 h-4 text-blue-400 shrink-0" />
+                  <p className="text-xs text-blue-300">Use any <span className="font-semibold">@gmail.com</span> email to sign in instantly</p>
                 </div>
 
-                <div className="mt-6 space-y-4">
-                  {mode === "register" && (
-                    <>
-                      <div>
-                        <label htmlFor="name" className={label}>Full name</label>
-                        <input id="name" autoComplete="name" placeholder={role === "doctor" ? "Dr. Arjun Sharma" : role === "asha" ? "Sunita Devi" : "Priya Sharma"} className={field} {...regForm.register("name")} />
-                        {regForm.formState.errors.name && <p className="mt-1.5 text-[12.5px] font-medium text-red-600">{regForm.formState.errors.name.message}</p>}
-                      </div>
-                      <div>
-                        <label htmlFor="phone" className={label}>Mobile number {role === "asha" ? <span className="font-normal text-ink-4">(patients are transferred here)</span> : <span className="font-normal text-ink-4">(optional)</span>}</label>
-                        <div className="flex gap-2">
-                          <span className="flex h-12 items-center rounded-xl border border-line-strong bg-surface-2 px-3 text-[14px] font-medium text-ink-2">+91</span>
-                          <input id="phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="9876543210" maxLength={10} className={field} {...regForm.register("phone")} />
-                        </div>
-                      </div>
-                      {role === "doctor" && (
-                        <div>
-                          <label htmlFor="specialization" className={label}>Specialisation</label>
-                          <input id="specialization" placeholder="General medicine, paediatrics…" className={field} {...regForm.register("specialization")} />
-                        </div>
-                      )}
-                      {role === "asha" && (
-                        <div>
-                          <label htmlFor="district" className={label}>District / block</label>
-                          <input id="district" placeholder="Sitapur, Uttar Pradesh" className={field} {...regForm.register("district")} />
-                        </div>
-                      )}
-                    </>
-                  )}
-
-                  {mode === "login" && role === "asha" && (
+                {/* Register extra fields */}
+                {mode === "register" && (
+                  <div className="space-y-3 mb-4">
+                    {/* Full name */}
                     <div>
-                      <label htmlFor="asha-phone" className={label}>ASHA mobile number</label>
-                      <div className="flex gap-2">
-                        <span className="flex h-12 items-center rounded-xl border border-line-strong bg-surface-2 px-3 text-[14px] font-medium text-ink-2">+91</span>
-                        <input id="asha-phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="9876543210" maxLength={10} className={field} {...loginForm.register("phone")} />
-                      </div>
-                      <p className="mt-1.5 text-[12.5px] text-ink-3">Patients who ask for you are connected to this number.</p>
-                    </div>
-                  )}
-
-                  <div>
-                    <label htmlFor="email" className={label}>Email</label>
-                    <input id="email" type="email" autoComplete="email" placeholder="you@gmail.com" className={field} {...(mode === "login" ? loginForm.register("email") : regForm.register("email"))} />
-                    {emailError && <p className="mt-1.5 text-[12.5px] font-medium text-red-600">{emailError.message}</p>}
-                  </div>
-
-                  <div>
-                    <label htmlFor="password" className={label}>Password</label>
-                    <div className="relative">
-                      <input
-                        id="password"
-                        type={showPwd ? "text" : "password"}
-                        autoComplete={mode === "login" ? "current-password" : "new-password"}
-                        placeholder="At least 6 characters"
-                        className={cn(field, "pr-12")}
-                        {...(mode === "login" ? loginForm.register("password") : regForm.register("password"))}
+                      <Label htmlFor="name" className="text-gray-300 text-sm mb-1.5 block">Full Name *</Label>
+                      <Input
+                        id="name"
+                        placeholder={role === "doctor" ? "Dr. Arjun Sharma" : role === "asha" ? "Sunita Devi" : "Priya Sharma"}
+                        className="bg-white/5 border-white/15 text-white placeholder:text-gray-600 h-11"
+                        {...regForm.register("name")}
                       />
-                      <button
-                        type="button"
-                        onClick={() => setShowPwd((v) => !v)}
-                        className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-3 hover:bg-surface-2 hover:text-ink"
-                        aria-label={showPwd ? "Hide password" : "Show password"}
-                      >
-                        {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                      </button>
+                      {regForm.formState.errors.name && (
+                        <p className="text-xs text-red-400 mt-1">{regForm.formState.errors.name.message}</p>
+                      )}
                     </div>
-                    {pwdError && <p className="mt-1.5 text-[12.5px] font-medium text-red-600">{pwdError.message}</p>}
+
+                    {/* Phone — optional */}
+                    <div>
+                      <Label htmlFor="phone" className="text-gray-300 text-sm mb-1.5 block">
+                        Mobile Number
+                        <span className="text-gray-600 font-normal ml-1.5">(optional)</span>
+                      </Label>
+                      <div className="flex gap-2">
+                        <span className="flex items-center px-3 bg-white/5 border border-white/15 rounded-lg text-gray-400 text-sm whitespace-nowrap">🇮🇳 +91</span>
+                        <Input
+                          id="phone"
+                          type="tel"
+                          placeholder="9876543210"
+                          maxLength={10}
+                          className="bg-white/5 border-white/15 text-white placeholder:text-gray-600 h-11"
+                          {...regForm.register("phone")}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Doctor-specific: specialization */}
+                    {role === "doctor" && (
+                      <div>
+                        <Label htmlFor="specialization" className="text-gray-300 text-sm mb-1.5 block">Specialization</Label>
+                        <Input
+                          id="specialization"
+                          placeholder="General Medicine / Paediatrics…"
+                          className="bg-white/5 border-white/15 text-white placeholder:text-gray-600 h-11"
+                          {...regForm.register("specialization")}
+                        />
+                      </div>
+                    )}
+
+                    {/* ASHA-specific: district */}
+                    {role === "asha" && (
+                      <div>
+                        <Label htmlFor="district" className="text-gray-300 text-sm mb-1.5 block">District / Block</Label>
+                        <Input
+                          id="district"
+                          placeholder="Sitapur, Uttar Pradesh"
+                          className="bg-white/5 border-white/15 text-white placeholder:text-gray-600 h-11"
+                          {...regForm.register("district")}
+                        />
+                      </div>
+                    )}
                   </div>
+                )}
+
+                {mode === "login" && role === "asha" && (
+                  <div className="mb-4">
+                    <Label htmlFor="asha-phone" className="text-gray-300 text-sm mb-1.5 block">
+                      ASHA mobile number
+                    </Label>
+                    <div className="flex gap-2">
+                      <span className="flex items-center px-3 bg-white/5 border border-white/15 rounded-lg text-gray-400 text-sm whitespace-nowrap">+91</span>
+                      <Input
+                        id="asha-phone"
+                        type="tel"
+                        placeholder="9876543210"
+                        maxLength={10}
+                        className="bg-white/5 border-white/15 text-white placeholder:text-gray-600 h-11"
+                        {...loginForm.register("phone")}
+                      />
+                    </div>
+                    <p className="text-[11px] text-gray-500 mt-1">Patients who ask to speak to you are connected to this number.</p>
+                  </div>
+                )}
+
+                <div className="mb-4">
+                  <Label htmlFor="email" className="text-gray-300 text-sm mb-1.5 block">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="you@gmail.com"
+                    className="bg-white/5 border-white/15 text-white placeholder:text-gray-600 h-11"
+                    {...(mode === "login" ? loginForm.register("email") : regForm.register("email"))}
+                  />
+                  {(mode === "login" ? loginForm.formState.errors.email : regForm.formState.errors.email) && (
+                    <p className="text-xs text-red-400 mt-1">
+                      {(mode === "login" ? loginForm.formState.errors.email : regForm.formState.errors.email)?.message}
+                    </p>
+                  )}
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="mt-7 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-role-600 text-[15px] font-semibold text-white shadow-[0_12px_24px_-12px_rgb(var(--role-600)/0.8)] transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-role-700 disabled:translate-y-0 disabled:opacity-60"
-                >
-                  {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Please wait…</> : mode === "login" ? "Sign in" : "Create account"}
-                </button>
-
-                {mode === "login" && role && (
-                  <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-dashed border-line-strong bg-white/70 px-4 py-3">
-                    <div className="text-[12.5px] leading-relaxed text-ink-3">
-                      Test account
-                      <br />
-                      <span className="num text-ink">{role}@gmail.com</span> · <span className="num text-ink">123456</span>
-                    </div>
+                <div className="mb-6">
+                  <Label htmlFor="password" className="text-gray-300 text-sm mb-1.5 block">Password</Label>
+                  <div className="relative">
+                    <Input
+                      id="password"
+                      type={showPwd ? "text" : "password"}
+                      placeholder="••••••••"
+                      className="bg-white/5 border-white/15 text-white placeholder:text-gray-600 h-11 pr-10"
+                      {...(mode === "login" ? loginForm.register("password") : regForm.register("password"))}
+                    />
                     <button
                       type="button"
-                      onClick={() => { loginForm.setValue("email", `${role}@gmail.com`); loginForm.setValue("password", "123456") }}
-                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-[12.5px] font-semibold text-ink-2 hover:text-ink"
+                      onClick={() => setShowPwd((v) => !v)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
                     >
-                      <Check className="h-3.5 w-3.5" /> Fill in
+                      {showPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
+                  </div>
+                </div>
+
+                <Button
+                  className="w-full h-11 bg-brand-600 hover:bg-brand-700 text-white font-semibold"
+                  disabled={loading}
+                  onClick={
+                    mode === "login"
+                      ? loginForm.handleSubmit(handleLogin)
+                      : regForm.handleSubmit(handleRegister)
+                  }
+                >
+                  {loading ? (
+                    <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Please wait…</>
+                  ) : mode === "login" ? "Sign In" : "Create Account"}
+                </Button>
+
+                {/* ── Quick login for each role ───────────────────── */}
+                {mode === "login" && (
+                  <div className="mt-3 p-3 rounded-xl bg-brand-500/8 border border-brand-500/20">
+                    <p className="text-[11px] text-brand-300/70 font-medium mb-2 uppercase tracking-wide">
+                      🎯 Quick Login
+                    </p>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-xs text-gray-400 leading-relaxed">
+                        <span className="text-gray-300 font-mono">{role}@gmail.com</span>
+                        <br />
+                        <span className="text-gray-500">Password: </span>
+                        <span className="text-gray-300 font-mono">123456</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          loginForm.setValue("email", `${role}@gmail.com`)
+                          loginForm.setValue("password", "123456")
+                        }}
+                        className="shrink-0 text-xs text-brand-400 hover:text-brand-300 border border-brand-500/30 hover:border-brand-400/50 px-2.5 py-1 rounded-lg transition-colors"
+                      >
+                        Auto-fill
+                      </button>
+                    </div>
                   </div>
                 )}
 
-                <div className="my-6 flex items-center gap-3">
-                  <span className="h-px flex-1 bg-line" />
-                  <span className="text-[12px] font-medium text-ink-4">or</span>
-                  <span className="h-px flex-1 bg-line" />
+                <div className="relative flex items-center gap-3 my-3">
+                  <div className="flex-1 h-px bg-gray-700" />
+                  <span className="text-xs text-gray-500">or instant demo</span>
+                  <div className="flex-1 h-px bg-gray-700" />
                 </div>
-
                 <button
                   type="button"
-                  onClick={startDemo}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line-strong bg-white text-[14.5px] font-semibold text-ink transition-colors hover:bg-surface-2"
+                  onClick={() => {
+                    const demoNames = {
+                      patient: "Priya Devi",
+                      doctor:  "Dr. Arjun Sharma",
+                      asha:    "Sunita ASHA Worker",
+                    }
+                    // Clear any old real-user token so demo doesn't use wrong JWT
+                    localStorage.removeItem("sahayak_token")
+                    localStorage.removeItem("sahayak_role")
+                    localStorage.removeItem("sahayak_user")
+                    sessionStorage.removeItem("sahayak_patient_id")
+                    setAuth(
+                      {
+                        id: 999,
+                        name: demoNames[role as keyof typeof demoNames] ?? "Demo User",
+                        role: role as "patient" | "doctor" | "asha",
+                        isDemo: true,
+                      },
+                      "demo_token"
+                    )
+                    navigate("/" + role)
+                  }}
+                  className="w-full flex items-center justify-center gap-2 border border-dashed border-orange-500/50 text-orange-400 hover:bg-orange-500/10 rounded-xl py-2.5 text-sm font-medium transition-colors"
                 >
-                  <Zap className="h-4 w-4 text-saffron-500" />
-                  Explore the demo (no backend needed)
+                  <Zap className="w-4 h-4" />
+                  Try Demo (No Backend Needed)
                 </button>
 
-                <p className="mt-6 text-center text-[14px] text-ink-3">
-                  {mode === "login" ? "New here? " : "Already have an account? "}
-                  <button type="button" className="font-semibold text-role-700 hover:underline" onClick={() => setMode(mode === "login" ? "register" : "login")}>
-                    {mode === "login" ? "Create an account" : "Sign in"}
+                <p className="text-center text-sm text-gray-500 mt-5">
+                  {mode === "login" ? "No account? " : "Already have one? "}
+                  <button
+                    type="button"
+                    className="text-brand-400 hover:text-brand-300 font-medium transition-colors"
+                    onClick={() => setMode(mode === "login" ? "register" : "login")}
+                  >
+                    {mode === "login" ? "Create one" : "Sign in"}
                   </button>
                 </p>
-              </motion.form>
+              </motion.div>
             )}
+
           </AnimatePresence>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

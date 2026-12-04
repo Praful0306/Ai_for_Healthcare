@@ -57,13 +57,10 @@ function RequireAuth({ role, children }: { role?: string; children: React.ReactN
 
 function PageLoader() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas" role="status" aria-live="polite">
+    <div className="min-h-screen bg-[#0f0f13] flex items-center justify-center">
       <div className="flex flex-col items-center gap-4">
-        <div className="relative h-11 w-11">
-          <span className="absolute inset-0 rounded-full border-2 border-line" />
-          <span className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-role-600" />
-        </div>
-        <p className="text-sm font-medium text-ink-3">Loading…</p>
+        <div className="w-10 h-10 rounded-full border-2 border-brand-500 border-t-transparent animate-spin" />
+        <p className="text-gray-500 text-sm">Loading…</p>
       </div>
     </div>
   )
@@ -132,14 +129,7 @@ export default function App() {
       <Toaster
         position="top-right"
         toastOptions={{
-          style: {
-            background: "#FFFFFF",
-            border: "1px solid #E1E7E5",
-            color: "#0B1F24",
-            borderRadius: 14,
-            boxShadow: "0 18px 40px -16px rgba(11,31,36,0.22)",
-            fontFamily: "Figtree, sans-serif",
-          },
+          style: { background: "#1a1a22", border: "1px solid #2a2a35", color: "#f3f4f6" },
         }}
       />
     </BrowserRouter>

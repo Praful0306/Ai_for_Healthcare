@@ -13,10 +13,10 @@ export default function AuthCallback() {
   }, [navigate])
 
   return (
-    <div className="min-h-screen bg-canvas flex items-center justify-center">
+    <div className="min-h-screen bg-[#0f0f13] flex items-center justify-center">
       <div className="text-center space-y-3">
         <div className="w-10 h-10 border-2 border-brand-500 border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-ink-3 text-sm">Redirecting…</p>
+        <p className="text-gray-400 text-sm">Redirecting…</p>
       </div>
     </div>
   )

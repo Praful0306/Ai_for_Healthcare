@@ -197,7 +197,7 @@ export function downloadPatientReportPDF(
     doc.setFontSize(7)
     doc.setTextColor(150, 150, 150)
     doc.text(
-      "Sahayak AI · ICMR-grounded clinical engine · Confidential Medical Record",
+      "Sahayak AI — Powered by AMD Ryzen AI NPU · ICMR-Grounded Clinical Engine · Confidential Medical Record",
       w / 2,
       293,
       { align: "center" }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react"
+import { useEffect } from "react"
 import { useStore } from "@/store/useStore"
 import { getQueueLength } from "@/lib/offline"
 import { useState } from "react"
@@ -6,11 +6,6 @@ import { useState } from "react"
 export function useOffline() {
   const { isOnline, setOnline } = useStore()
   const [queueCount, setQueueCount] = useState(0)
-
-  const refreshQueue = useCallback(async () => {
-    const count = await getQueueLength()
-    setQueueCount(count)
-  }, [])
 
   useEffect(() => {
     const handleOnline  = () => { setOnline(true);  refreshQueue() }
@@ -23,9 +18,14 @@ export function useOffline() {
       window.removeEventListener("online",  handleOnline)
       window.removeEventListener("offline", handleOffline)
     }
-  }, [setOnline, refreshQueue])
+  }, [setOnline])
 
-  useEffect(() => { void Promise.resolve().then(refreshQueue) }, [isOnline, refreshQueue])
+  async function refreshQueue() {
+    const count = await getQueueLength()
+    setQueueCount(count)
+  }
+
+  useEffect(() => { refreshQueue() }, [isOnline])
 
   return { isOnline, queueCount }
 }
