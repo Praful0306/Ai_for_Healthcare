@@ -379,7 +379,6 @@ export default function PatientDashboard() {
   return (
     <div
       className="min-h-screen px-4 py-6 max-w-6xl mx-auto space-y-5"
-      style={{ background: "linear-gradient(135deg, #080810 0%, #0a0812 100%)" }}
     >
 
       {/* ── AMBIENT BACKGROUND BLOBS ── */}

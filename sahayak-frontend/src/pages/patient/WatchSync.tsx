@@ -203,7 +203,7 @@ export default function WatchSync() {
   const spo2Abnormal = v.spo2 != null && v.spo2 < 94
 
   return (
-    <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-5" style={{ background: "#080810" }}>
+    <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-5">
       {/* Ambient blobs */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
         <div className="absolute top-[-15%] right-[-5%] w-[400px] h-[400px] rounded-full opacity-[0.06] blur-[100px]"
