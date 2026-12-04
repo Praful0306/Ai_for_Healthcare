@@ -242,7 +242,7 @@ export default function Auth() {
           </div>
         </div>
 
-        <p className="text-gray-600 text-sm">Team DreamAlpha · Asteria 2026</p>
+        <p className="text-gray-600 text-sm">Ignitron 2026</p>
       </div>
 
       {/* ── Right panel ─────────────────────────────────────────────────────── */}
