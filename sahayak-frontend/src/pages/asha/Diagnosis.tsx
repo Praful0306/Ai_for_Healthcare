@@ -11,7 +11,8 @@ import { Separator } from "@/components/ui/separator"
 import { RiskBadge } from "@/components/shared/RiskBadge"
 import { DiagPipeline, type PipelineStep } from "@/components/shared/DiagPipeline"
 import { VoiceButton } from "@/components/shared/VoiceButton"
-import { apiUrl, diagnose, getMyPatients, generateReferral, saveReport, type Patient, type DiagnosisResult } from "@/lib/api"
+import { diagnose, getMyPatients, saveReport, type Patient, type DiagnosisResult } from "@/lib/api"
+import { downloadHtmlAsPdf, escapeHtml, SAHAYAK_PDF_CSS, RISK_COLORS } from "@/lib/htmlToPdf"
 import { speakText, stopSpeaking } from "@/lib/browserTts"
 import { localDiagnose } from "@/lib/localDiagnose"
 import { ollamaDiagnose } from "@/lib/ollamaDiagnose"
@@ -41,7 +42,7 @@ const RESULT_LABELS = {
     community: "Community Alert:",
     speak: "Speak",
     speaking: "Speaking...",
-    saveReport: "Save Report",
+    saveReport: "Save & Download PDF",
   },
   kn: {
     summary: "ವೈದ್ಯಕೀಯ ಸಾರಾಂಶ",
@@ -132,17 +133,15 @@ export default function AshaDiagnosis() {
   }
 
   async function handleReferral() {
-    if (!result?.diagnosis || !patientId) { toast.error("Select a patient first"); return }
+    if (!result) { toast.error("Run diagnosis first"); return }
     setReferring(true)
     try {
-      const ref = await generateReferral({
-        patient_id: parseInt(patientId),
-        diagnosis:  result.diagnosis ?? result.disease_name ?? "Unknown",
-        urgency:    result.risk_level,
-        notes:      result.clinical_summary ?? "",
+      const refId = await downloadReferralPdf({
+        result, symptoms, vitals,
+        patient: selectedPatient ?? null,
+        ashaName: user?.name ?? "ASHA worker",
       })
-      toast.success(`Referral letter ready (${ref.referral_id})`)
-      if (ref.pdf_url) window.open(apiUrl(ref.pdf_url), "_blank", "noopener")
+      toast.success(`Referral ${refId} created for ${DEMO_DOCTOR.name} (PDF downloaded)`)
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Referral failed")
     } finally {
@@ -174,15 +173,19 @@ export default function AshaDiagnosis() {
       }
     }
 
-    downloadDiagnosisReport({
-      result,
-      symptoms,
-      vitals,
-      lang,
-      patientName: selectedPatient?.name ?? user?.name ?? "Patient",
-      model: localModel,
-    })
-    toast.success(saved ? "Report saved and downloaded" : "Report downloaded")
+    try {
+      await downloadDiagnosisReport({
+        result,
+        symptoms,
+        vitals,
+        lang,
+        patientName: selectedPatient?.name ?? user?.name ?? "Patient",
+        model: localModel,
+      })
+      toast.success(saved ? "Report saved and PDF downloaded" : "PDF downloaded")
+    } catch {
+      toast.error("Could not create the PDF")
+    }
   }
 
   const isLoading = step !== "idle" && step !== "result"
@@ -371,17 +374,15 @@ export default function AshaDiagnosis() {
                 <Separator className="bg-white/5" />
 
                 <div className="flex flex-wrap gap-3">
-                  {patientId && (
-                    <Button
-                      variant="outline"
-                      className="gap-2 border-red-500/30 text-red-400 hover:bg-red-500/10"
-                      onClick={handleReferral}
-                      disabled={referring}
-                    >
-                      <FileOutput className="w-4 h-4" />
-                      {referring ? "Generating…" : "Create Referral"}
-                    </Button>
-                  )}
+                  <Button
+                    variant="outline"
+                    className="gap-2 border-red-500/30 text-red-400 hover:bg-red-500/10"
+                    onClick={handleReferral}
+                    disabled={referring}
+                  >
+                    <FileOutput className="w-4 h-4" />
+                    {referring ? "Creating PDF…" : `Refer to ${DEMO_DOCTOR.name}`}
+                  </Button>
                   <Button variant="outline" className="gap-2 border-white/10 text-gray-400 hover:text-white" onClick={handleSaveReport}>
                     <Download className="w-4 h-4" /> {labels.saveReport}
                   </Button>
@@ -417,21 +418,36 @@ async function _runLocalAI(
   }
 }
 
-function escapeHtml(value: unknown): string {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;")
+// Demo doctor used for referrals until real doctor selection is added.
+const DEMO_DOCTOR = {
+  name: "Dr. Arjun Sharma",
+  role: "General Physician (Demo)",
+  place: "District Hospital, Hubballi (Demo)",
+}
+
+const URGENCY: Record<string, string> = {
+  EMERGENCY: "IMMEDIATE - send now (call 108)",
+  HIGH: "URGENT - see a doctor within 24 hours",
+  MEDIUM: "SOON - see a doctor within 2-3 days",
+  LOW: "ROUTINE - next OPD visit",
 }
 
 function listHtml(items?: string[] | null): string {
-  if (!items?.length) return "<p>None</p>"
+  if (!items?.length) return "<p class='muted'>None</p>"
   return `<ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
 }
 
-function downloadDiagnosisReport(args: {
+function riskPill(level: string) {
+  const c = RISK_COLORS[level] ?? "#64748b"
+  return `<span class="risk" style="background:${c}">${escapeHtml(level)} RISK</span>`
+}
+
+const today = () => new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+const fileDate = () => new Date().toISOString().slice(0, 10)
+const safeName = (n: string) => n.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "Patient"
+
+/** AI diagnosis report as a real PDF (was an .html download before). */
+async function downloadDiagnosisReport(args: {
   result: DiagnosisResult
   symptoms: string
   vitals: string
@@ -442,71 +458,89 @@ function downloadDiagnosisReport(args: {
   const { result, symptoms, vitals, lang, patientName, model } = args
   const title = result.disease_name ?? result.diagnosis ?? "AI Diagnosis"
   const labels = RESULT_LABELS[lang as keyof typeof RESULT_LABELS] ?? RESULT_LABELS.en
-  const html = `<!doctype html>
-<html lang="${escapeHtml(lang)}">
-<head>
-  <meta charset="utf-8" />
-  <title>Sahayak AI Report - ${escapeHtml(title)}</title>
-  <style>
-    body { font-family: system-ui, -apple-system, "Nirmala UI", "Segoe UI", sans-serif; margin: 32px; color: #172033; line-height: 1.5; }
-    .header { border-bottom: 3px solid #f97316; padding-bottom: 12px; margin-bottom: 20px; }
-    h1 { margin: 0 0 6px; font-size: 24px; }
-    h2 { margin-top: 22px; font-size: 16px; color: #334155; }
-    .meta { color: #64748b; font-size: 13px; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #fff7ed; color: #c2410c; font-weight: 700; }
-    .section { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
-    ul { margin-top: 8px; padding-left: 22px; }
-    li { margin: 6px 0; }
-    @media print { body { margin: 18mm; } }
-  </style>
-</head>
-<body>
-  <div class="header">
-    <h1>Sahayak AI Diagnosis Report</h1>
-    <div class="meta">Generated: ${escapeHtml(new Date().toLocaleString("en-IN"))}</div>
-    <div class="meta">Patient: ${escapeHtml(patientName)} | Language: ${escapeHtml(lang)}${model ? ` | Model: ${escapeHtml(model)}` : ""}</div>
-  </div>
+  const body = `
+    <div class="band">
+      <div><h1>Sahayak AI - Diagnosis Report</h1><div class="sub">AI clinical decision support for ASHA workers</div></div>
+      <span class="tag">AI REPORT</span>
+    </div>
+    <div class="grid">
+      <div><span class="k">Patient</span>${escapeHtml(patientName)}</div>
+      <div><span class="k">Generated</span>${escapeHtml(today())}</div>
+      <div><span class="k">Language</span>${escapeHtml(lang)}</div>
+      <div><span class="k">Engine</span>${escapeHtml(model ?? "Sahayak AI")}</div>
+    </div>
+    <h2>Assessment</h2>
+    <p class="title">${escapeHtml(title)}</p>
+    <p>${riskPill(result.risk_level)} ${result.confidence_pct != null ? `<span class="muted">&nbsp; ${escapeHtml(result.confidence_pct)}% confidence</span>` : ""}
+       ${result.followup_days ? `<span class="muted">&nbsp; Follow up in ${escapeHtml(result.followup_days)} day(s)</span>` : ""}</p>
+    <h2>Symptoms</h2><div class="box">${escapeHtml(symptoms) || "<span class='muted'>Not recorded</span>"}</div>
+    ${vitals ? `<h2>Vitals</h2><div class="box">${escapeHtml(vitals)}</div>` : ""}
+    <h2>${escapeHtml(labels.summary)}</h2><div class="box">${escapeHtml(result.clinical_summary) || "<span class='muted'>-</span>"}</div>
+    <h2>${escapeHtml(labels.actions)}</h2><div class="box">${listHtml(result.recommendations ?? result.action_items)}</div>
+    <h2>${escapeHtml(labels.medications)}</h2><div class="box">${listHtml(result.medications_suggested)}</div>
+    <h2>${escapeHtml(labels.redFlags)}</h2><div class="alert">${listHtml(result.warning_signs)}</div>
+    ${result.community_alert ? `<h2>${escapeHtml(labels.community)}</h2><div class="box">${escapeHtml(result.community_alert)}</div>` : ""}
+    <div class="foot">Generated by Sahayak AI. AI decision support only - a qualified doctor must confirm the diagnosis and treatment.</div>
+  `
+  await downloadHtmlAsPdf({
+    bodyHtml: body,
+    css: SAHAYAK_PDF_CSS,
+    filename: `Sahayak_Diagnosis_${safeName(patientName)}_${fileDate()}.pdf`,
+  })
+}
 
-  <h2>${escapeHtml(title)}</h2>
-  <p><span class="badge">${escapeHtml(result.risk_level)}</span> ${result.confidence_pct != null ? `${escapeHtml(result.confidence_pct)}% confidence` : ""}</p>
-
-  <div class="section">
-    <h2>Symptoms</h2>
-    <p>${escapeHtml(symptoms)}</p>
-    ${vitals ? `<h2>Vitals</h2><p>${escapeHtml(vitals)}</p>` : ""}
-  </div>
-
-  <div class="section">
-    <h2>${escapeHtml(labels.summary)}</h2>
-    <p>${escapeHtml(result.clinical_summary)}</p>
-  </div>
-
-  <div class="section">
-    <h2>${escapeHtml(labels.actions)}</h2>
-    ${listHtml(result.recommendations ?? result.action_items)}
-  </div>
-
-  <div class="section">
-    <h2>${escapeHtml(labels.medications)}</h2>
-    ${listHtml(result.medications_suggested)}
-  </div>
-
-  <div class="section">
-    <h2>${escapeHtml(labels.redFlags)}</h2>
-    ${listHtml(result.warning_signs)}
-  </div>
-
-  ${result.community_alert ? `<div class="section"><h2>${escapeHtml(labels.community)}</h2><p>${escapeHtml(result.community_alert)}</p></div>` : ""}
-</body>
-</html>`
-
-  const blob = new Blob([html], { type: "text/html;charset=utf-8" })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement("a")
-  a.href = url
-  a.download = `sahayak_report_${new Date().toISOString().slice(0, 10)}.html`
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  URL.revokeObjectURL(url)
+/** Referral letter from the ASHA worker to the (demo) doctor, as a PDF. Returns the referral ID. */
+async function downloadReferralPdf(args: {
+  result: DiagnosisResult
+  symptoms: string
+  vitals: string
+  patient: Patient | null
+  ashaName: string
+}): Promise<string> {
+  const { result, symptoms, vitals, patient, ashaName } = args
+  const d = new Date()
+  const refId = `REF-${d.toISOString().slice(0, 10).replace(/-/g, "")}-${String(d.getTime()).slice(-4)}`
+  const diagnosis = result.disease_name ?? result.diagnosis ?? "Under evaluation"
+  const name = patient?.name ?? "Patient"
+  const body = `
+    <div class="band">
+      <div><h1>Referral Letter</h1><div class="sub">Sahayak AI - ASHA to doctor referral</div></div>
+      <span class="tag">${escapeHtml(refId)}</span>
+    </div>
+    <div class="grid">
+      <div><span class="k">Referral ID</span>${escapeHtml(refId)}</div>
+      <div><span class="k">Date</span>${escapeHtml(today())}</div>
+      <div><span class="k">Referred to</span><b>${escapeHtml(DEMO_DOCTOR.name)}</b></div>
+      <div><span class="k">Department</span>${escapeHtml(DEMO_DOCTOR.role)}</div>
+      <div><span class="k">Facility</span>${escapeHtml(DEMO_DOCTOR.place)}</div>
+      <div><span class="k">Referred by</span>${escapeHtml(ashaName)} (ASHA worker)</div>
+    </div>
+    <h2>Patient</h2>
+    <div class="grid">
+      <div><span class="k">Name</span><b>${escapeHtml(name)}</b></div>
+      <div><span class="k">Age / Sex</span>${patient ? `${escapeHtml(patient.age)} / ${escapeHtml(patient.gender)}` : "-"}</div>
+      <div><span class="k">Village</span>${escapeHtml(patient?.village ?? "-")}</div>
+      <div><span class="k">Phone</span>${escapeHtml(patient?.phone ?? "-")}</div>
+    </div>
+    <h2>Urgency</h2>
+    <p>${riskPill(result.risk_level)} &nbsp;<b>${escapeHtml(URGENCY[result.risk_level] ?? URGENCY.LOW)}</b></p>
+    <h2>Reason for referral</h2>
+    <div class="box"><b>${escapeHtml(diagnosis)}</b>${result.confidence_pct != null ? ` <span class="muted">(AI confidence ${escapeHtml(result.confidence_pct)}%)</span>` : ""}</div>
+    <h2>Presenting symptoms</h2><div class="box">${escapeHtml(symptoms) || "<span class='muted'>Not recorded</span>"}</div>
+    ${vitals ? `<h2>Vitals recorded by ASHA</h2><div class="box">${escapeHtml(vitals)}</div>` : ""}
+    <h2>Clinical summary</h2><div class="box">${escapeHtml(result.clinical_summary) || "<span class='muted'>-</span>"}</div>
+    <h2>Danger signs to check</h2><div class="alert">${listHtml(result.warning_signs)}</div>
+    <h2>Care already advised</h2><div class="box">${listHtml(result.recommendations ?? result.action_items)}</div>
+    <div class="sign">
+      <div>${escapeHtml(ashaName)}<br/><span class="muted">ASHA worker - signature</span></div>
+      <div>${escapeHtml(DEMO_DOCTOR.name)}<br/><span class="muted">Received by - signature &amp; date</span></div>
+    </div>
+    <div class="foot">Created with Sahayak AI. Doctor and facility are demo placeholders. AI findings must be confirmed by the receiving doctor.</div>
+  `
+  await downloadHtmlAsPdf({
+    bodyHtml: body,
+    css: SAHAYAK_PDF_CSS,
+    filename: `Sahayak_Referral_${safeName(name)}_${refId}.pdf`,
+  })
+  return refId
 }
