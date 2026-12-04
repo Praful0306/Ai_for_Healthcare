@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect, useCallback } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Send, Loader2, Volume2, VolumeX, Bot, User as UserIcon, Mic, Cpu } from "lucide-react"
+import { useState, useRef, useEffect } from "react"
+import { motion } from "framer-motion"
+import { Send, Volume2, Bot, User as UserIcon, Cpu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -221,6 +221,24 @@ const QUICK_PROMPTS: Record<string, string[]> = {
 }
 
 /* ── Main component ──────────────────────────────────────────────────────── */
+/** Shown only when neither the cloud AI nor a local model can be reached. */
+function offlineReply(lang: string, reason: string): string {
+  const busy = reason.includes("Rate limit")
+  if (lang === "hi") {
+    return busy
+      ? "अभी बहुत सारे सवाल आ रहे हैं। कृपया एक मिनट बाद फिर पूछें। आपात स्थिति में 108 पर कॉल करें।"
+      : "अभी AI से जुड़ नहीं पा रहे हैं। कृपया थोड़ी देर बाद फिर कोशिश करें। तेज़ बुखार, सांस लेने में तकलीफ़ या बेहोशी हो तो तुरंत 108 पर कॉल करें या नज़दीकी PHC जाएँ।"
+  }
+  if (lang === "kn") {
+    return busy
+      ? "ಈಗ ಹೆಚ್ಚು ಪ್ರಶ್ನೆಗಳು ಬರುತ್ತಿವೆ. ದಯವಿಟ್ಟು ಒಂದು ನಿಮಿಷದ ನಂತರ ಮತ್ತೆ ಕೇಳಿ. ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ."
+      : "ಈಗ AI ಸಂಪರ್ಕ ಸಿಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ತೀವ್ರ ಜ್ವರ, ಉಸಿರಾಟದ ತೊಂದರೆ ಅಥವಾ ಪ್ರಜ್ಞೆ ತಪ್ಪಿದರೆ ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ."
+  }
+  return busy
+    ? "Many questions are coming in right now. Please ask again in a minute. In an emergency, call 108."
+    : "I can't reach the AI right now. Please try again in a moment. For high fever, trouble breathing or fainting, call 108 or visit the nearest PHC straight away."
+}
+
 export default function Chatbot() {
   const { user, lang, setLang } = useStore()
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -261,27 +279,22 @@ export default function Chatbot() {
     try {
       let res: { response: string }
       let currentModel: string | null = null
+      const history = [...messages, userMsg]
 
-      if (isDemoMode()) {
-        const { response, _model } = await ollamaChat([...messages, userMsg], role, lang)
-        res = { response }
-        currentModel = _model
-      } else {
+      // Order: cloud AI (works for demo logins too) → local Ollama → built-in reply.
+      // Ollama only exists on a laptop that runs it, so it can never be the only option.
+      try {
+        res = await chat(history, role, lang)
+      } catch (cloudErr) {
         try {
-          res = await chat([...messages, userMsg], role, lang)
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : ""
-          const isOffline = msg.includes("Failed to fetch") || msg.includes("NetworkError") ||
-            msg.includes("net::ERR") || msg.includes("timed out") ||
-            msg.includes("Backend is starting") || msg.includes("Demo mode")
-          if (isOffline) {
-            toast.warning("Backend offline — switching to local AI (AMD NPU)", { duration: 4000 })
-            const localRes = await ollamaChat([...messages, userMsg], role, lang)
-            res = { response: localRes.response }
-            currentModel = localRes._model
-          } else {
-            throw err
-          }
+          const localRes = await ollamaChat(history, role, lang)
+          res = { response: localRes.response }
+          currentModel = localRes._model
+          toast.warning("Cloud AI unreachable — answered by local AI", { duration: 4000 })
+        } catch {
+          const reason = cloudErr instanceof Error ? cloudErr.message : ""
+          res = { response: offlineReply(lang, reason) }
+          if (!isDemoMode()) toast.warning("AI is unreachable right now", { duration: 4000 })
         }
       }
 

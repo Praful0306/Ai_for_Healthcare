@@ -740,11 +740,33 @@ async def chat_proxy(request: Request):
     try:
         from services.bedrock_service import call_llm
 
-        system_prompt = payload.get("system", "You are Sahayak AI, a clinical assistant for rural India. Provide medically accurate, ICMR-guideline-based advice. Always recommend seeing a doctor for diagnosis.")
         messages      = payload.get("messages", [])
         max_tokens    = min(int(payload.get("max_tokens", 800)), 1500)
         chat_role     = payload.get("role", "unknown")
         lang          = payload.get("lang", "en")
+
+        role_prompts = {
+            "patient": "You are Sahayak AI, a friendly health assistant for a patient in rural India. "
+                       "Answer simply and kindly. Do not give a final diagnosis; tell them when to see "
+                       "a doctor or their ASHA worker, and to call 108 in an emergency.",
+            "asha":    "You are Sahayak AI, a clinical decision-support assistant for ASHA health workers. "
+                       "Follow ICMR, WHO and NVBDCP guidelines. Give short, practical, step-by-step advice "
+                       "and say clearly when to refer to the PHC or call 108.",
+            "doctor":  "You are Sahayak AI, a medical assistant for doctors. Give concise, evidence-based "
+                       "clinical information with ICMR/WHO references where relevant.",
+        }
+        lang_names = {"en": "English", "hi": "Hindi", "kn": "Kannada", "ta": "Tamil",
+                      "te": "Telugu", "mr": "Marathi", "bn": "Bengali"}
+        system_prompt = payload.get("system") or role_prompts.get(
+            chat_role,
+            "You are Sahayak AI, a clinical assistant for rural India. Provide medically accurate, "
+            "ICMR-guideline-based advice. Always recommend seeing a doctor for diagnosis.",
+        )
+        system_prompt += (
+            f"\nAlways reply in {lang_names.get(lang, 'English')}, whatever language the user writes in. "
+            "If the message is only a greeting, greet back in one line and ask how you can help. "
+            "Otherwise answer the question directly, without a greeting."
+        )
         logger.info("Chat proxy: role=%s, messages=%d", chat_role, len(messages))
 
         if not messages:
