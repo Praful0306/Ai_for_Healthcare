@@ -12,7 +12,7 @@ export function ThemeRouteSync() {
   return null
 }
 
-/** Sun / moon switch. `floating` pins it to the bottom-left corner (pages without a top bar). */
+/** Sun / moon switch. `floating` pins it to the bottom-right corner (pages without a top bar). */
 export function ThemeToggle({ floating = false }: { floating?: boolean }) {
   const theme = useTheme()
   const dark = theme === "dark"
@@ -29,7 +29,7 @@ export function ThemeToggle({ floating = false }: { floating?: boolean }) {
         dark
           ? "border-white/10 bg-white/[0.06] hover:bg-white/[0.1]"
           : "border-slate-200 bg-white hover:bg-slate-50 shadow-sm",
-        floating ? "fixed bottom-5 left-5 z-[60] shadow-lg" : "relative",
+        floating ? "fixed bottom-5 right-5 z-[60] shadow-lg" : "relative",
       ].join(" ")}
     >
       <span

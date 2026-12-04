@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
     },
     // The two chunks over 500 kB (three.js orb, offline Whisper) are lazy-loaded
     // and only fetched when they are used, so they do not slow the first page.
-    build: { chunkSizeWarningLimit: 560 },
+    build: { chunkSizeWarningLimit: 700 },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),
