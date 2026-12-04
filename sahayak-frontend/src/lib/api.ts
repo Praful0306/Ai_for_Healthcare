@@ -438,16 +438,30 @@ export interface SaveReportPayload {
 /** Save report — throws if backend returns success:false (e.g. DB error).
  *  Deliberately omits the Authorization header: patient_id is already resolved
  *  securely by resolvePatientId(). Sending an expired token would cause 401. */
-export const saveReport = async (data: SaveReportPayload): Promise<{ success: boolean; db_id?: number | null }> => {
+export const saveReport = async (data: SaveReportPayload): Promise<{ success: boolean; db_id?: number | null; queued?: boolean }> => {
   if (getToken() === "demo_token") {
     // Demo mode: pretend to save successfully
     return new Promise(resolve => setTimeout(() => resolve({ success: true, db_id: 999 }), 800))
   }
-  const res = await fetch(`${BASE}/reports/save-full`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  })
+  // Offline: keep the report on the device (IndexedDB) and send it to the
+  // cloud database automatically when the network comes back.
+  const queueOffline = async () => {
+    const { queueRequest } = await import("@/lib/offline")
+    await queueRequest(`${BASE}/reports/save-full`, "POST", data)
+    return { success: true, db_id: null, queued: true }
+  }
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return queueOffline()
+  let res: Response
+  try {
+    res = await fetch(`${BASE}/reports/save-full`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    })
+  } catch {
+    return queueOffline()   // network error: server unreachable
+  }
+  if (res.status === 502 || res.status === 503 || res.status === 504) return queueOffline()   // server down / waking up
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: res.statusText }))
     throw new Error(String(err.detail ?? `HTTP ${res.status}`))

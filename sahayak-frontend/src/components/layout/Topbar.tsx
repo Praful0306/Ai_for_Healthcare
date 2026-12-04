@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { useLocation } from "react-router-dom"
+import { SosButton } from "@/components/shared/SosButton"
 
 const PAGE_TITLES: Record<string, string> = {
   "/patient":              "Dashboard",
@@ -135,6 +136,13 @@ export function Topbar({ onMobileMenu }: TopbarProps) {
 
       {/* ── Action buttons ────────────────────────────────────────────────────── */}
       <div className="flex items-center gap-1">
+
+        {/* SOS: emergency 108 (ASHA and patient dashboards only) */}
+        {(section === "Asha" || section === "Patient") && (
+          <div className="mr-1.5">
+            <SosButton role={section === "Asha" ? "asha" : "patient"} />
+          </div>
+        )}
 
         {/* Theme toggle */}
         <Button

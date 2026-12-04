@@ -45,34 +45,57 @@ export async function queueRequest(
   })
 }
 
-async function flushQueue() {
-  const db = await getDB()
-  const tx = db.transaction("queue", "readwrite")
-  const store = tx.objectStore("queue")
-  const all = await store.getAll()
-  const keys = await store.getAllKeys()
+let flushing = false
 
-  for (let i = 0; i < all.length; i++) {
-    const item = all[i] as QueuedRequest & { id?: number }
+export async function flushQueue() {
+  if (flushing) return
+  flushing = true
+  try {
+    await flushQueueOnce()
+  } finally {
+    flushing = false
+  }
+}
+
+async function flushQueueOnce() {
+  const db = await getDB()
+  const keys = await db.getAllKeys("queue")
+
+  for (const key of keys) {
+    // Claim the item atomically (read + delete in one transaction), so two
+    // tabs or two flushes can never upload the same report twice.
+    const tx = db.transaction("queue", "readwrite")
+    const item = (await tx.store.get(key)) as (QueuedRequest & { id?: number }) | undefined
+    if (item) await tx.store.delete(key)
+    await tx.done
+    if (!item) continue
+
+    let sent = false
     try {
       const res = await fetch(item.url, {
         method: item.method,
         headers: { "Content-Type": "application/json", ...item.headers },
         body: JSON.stringify(item.body),
       })
-      if (res.ok) {
-        await db.delete("queue", keys[i])
-      }
+      // 4xx (bad data) will never succeed on retry; only keep it for network / server errors
+      sent = res.ok || (res.status >= 400 && res.status < 500)
     } catch {
-      // still offline — leave in queue
+      sent = false   // still offline
+    }
+    if (!sent) {
+      const { id: _id, ...rest } = item
+      void _id
+      await db.add("queue", rest)
+      break          // server still unreachable: stop and retry later
     }
   }
 }
 
-// Replay on reconnect
+// Replay on reconnect, and when the app opens with a network
 window.addEventListener("online", () => {
   flushQueue()
 })
+if (navigator.onLine) setTimeout(() => { flushQueue() }, 3000)
 
 export async function getQueueLength(): Promise<number> {
   try {
